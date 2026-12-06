@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# Environment & secrets
+.env
+.env.local
+*.pem
+*.key
+
+# Database & local runtime artifacts
+*.db
+*.sqlite
+*.sqlite3
+data/*.db
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS & editor
+.DS_Store
+.vscode/
+.idea/

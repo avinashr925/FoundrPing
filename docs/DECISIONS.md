@@ -1,0 +1,45 @@
+# Architecture & Product Decisions Log (`docs/DECISIONS.md`)
+
+This document records key engineering, data, and product trade-offs made while building **FoundrPing** on zero budget.
+
+---
+
+## 1. Product Name & Identity
+- **Decision:** Name the application **FoundrPing** with a clean, custom editorial-tech UI (indigo/emerald/amber accents, light & dark modes).
+- **Why:** Hard constraint forbids copying `mpped.com` branding or assets. Naming it FoundrPing highlights its purpose (targeted, respectful founder outreach for engineering students in India).
+
+## 2. Backend & Runtime Stack
+- **Decision:** Python 3.11+ (in Docker) / FastAPI / SQLite via SQLAlchemy / Pydantic v2.
+- **Alternatives Considered:** Node/Express + Prisma, or Django + Postgres.
+- **Why:** Python gives direct access to PDF/DOCX parsing (`pypdf`, `python-docx`), `scikit-learn`, `sentence-transformers`, and `dnspython` in one lightweight process without needing an external database server or paid managed Postgres. SQLite runs in-process and fits comfortably inside Hugging Face Spaces' free 16GB RAM / 2 vCPU container.
+
+## 3. Embeddings & Matching Fallback Strategy
+- **Decision:** Primary semantic scorer uses `sentence-transformers` (`all-MiniLM-L6-v2`), with automatic fallback to `scikit-learn` TF-IDF cosine similarity if `torch`/`sentence-transformers` is unavailable or fails to load (for example, in minimal environments or newer Python runtimes without prebuilt `torch` wheels).
+- **Alternatives Considered:** Calling an OpenAI/Gemini embeddings API (rejected: violates zero-paid-APIs / no-keys constraint) or relying solely on keyword matching (rejected: misses semantic links like "distributed KV store" <-> "systems/infra").
+- **Why:** Dual-mode scorer guarantees the app boots quickly and works everywhere with zero keys while still leveraging dense embeddings when available.
+
+## 4. Email Generation: Grounded Template-and-Facts Engine First, Optional Ollama Second
+- **Decision:** Build a deterministic, slot-based template-and-facts generator as the default engine, paired with a strict post-generation **Grounding & Quality Validator**. Optionally support a local Ollama model (`OLLAMA_URL`, e.g. `qwen2.5:1.5b`) that must pass the exact same validator.
+- **Alternatives Considered:** Requiring an LLM for every email (rejected: Hugging Face free CPU cannot run an interactive 3B+ LLM alongside FastAPI fast enough, and free hosted LLM APIs require keys).
+- **Why:** Guarantees sub-50ms email generation, zero hallucinations by construction, predictable 90–130 word length, and full offline functionality, while demonstrating how an open-weight local LLM plugs into the same grounding guardrail.
+
+## 5. Safe Sending & Privacy Guardrails
+- **Decision:** Never send email to real founders. Offer three safe actions:
+  1. **Test send to myself** via user-configured SMTP env vars (disabled gracefully by default).
+  2. **Open in mail client** (`mailto:` URL with pre-filled subject/body).
+  3. **Copy email** to clipboard.
+- **Privacy:** Uploaded CVs are parsed in memory and never written permanently to disk; profile and outreach state are scoped by an ephemeral browser `X-Session-Id` stored in SQLite (with an honest notice that HF Spaces container storage resets on restart).
+
+## 6. Startup & Founder Database Curation Strategy
+- **Decision:** Curate a verified seed dataset of Indian startups and founders in `data_pipeline/seed_startups.csv` and `data_pipeline/seed_founders.csv` using only publicly verifiable sources (official company websites/About pages, Y Combinator public company directory, Wikipedia, official GitHub organizations, and public funding press releases) collected manually/with polite URL checks, rather than scraping LinkedIn or Crunchbase.
+- **Alternatives Considered:** Scraping LinkedIn/Crunchbase/Wellfound (rejected: violates ToS/`robots.txt` and causes fragile/blocked scrapers).
+- **Why:** Honesty, ToS compliance, and verifiability beat raw row count. Unknown fields (like unverified personal emails or undisclosed funding stages) are stored as `null`, every record carries `source_urls` and `verified`, and uncertain items are flagged in `REVIEW_ME.md`.
+
+## 7. Email Finder & Verification Ladder
+- **Decision:** Implement a cheap-first verification ladder (`syntax -> MX lookup via dnspython -> disposable/role filter -> catch-all heuristic -> optional rate-limited SMTP RCPT TO default OFF`) and explicitly label every email candidate as `verified-public`, `pattern+MX-ok`, or `unverified`.
+- **Why:** Port 25 is blocked on most cloud/residential networks and Google Workspace/M365 frequently act as catch-alls or throttle probes, which hurts sender IP reputation. Pretending a guessed pattern is "verified" is misleading; surfacing honest confidence scores is defensible engineering.
+
+## 8. Single-Container Deployment (FastAPI serving Vite React Build)
+- **Decision:** Build the React + Vite + TypeScript + Tailwind frontend into static assets (`frontend/dist`) and mount it inside FastAPI (`app.mount("/", StaticFiles(...))`).
+- **Alternatives Considered:** Separate Vercel frontend + Render backend (rejected: cold starts, CORS complexity, two deployment targets for reviewers).
+- **Why:** One Docker container (`port 7860` for Hugging Face Spaces, `port 8000` locally) means reviewers run one command (`docker compose up` or `uvicorn`) with zero CORS issues.
