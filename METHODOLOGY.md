@@ -5,19 +5,21 @@
 When I read the prompt, I realized the hardest part of a cold-email tool for students isn't generating pretty prose—it's earning trust. On zero budget, an AI tool can easily hallucinate a founder's college, invent a startup's tech stack, or blast unverified email guesses that ruin a student's Gmail reputation.
 
 So I designed FoundrPing around three principles:
-1. Grounded facts only: nothing enters a match reason or cold email unless it traces back to a confirmed field in the student's profile or a cited record in our startup database.
-2. Honest uncertainty: unknown fields stay null, unverified records are flagged and hidden by default, and email guesses are explicitly labeled as pattern+MX-ok rather than pretending they are confirmed.
+1. Grounded facts only: nothing enters a match reason or cold email unless it traces back to a confirmed field in the student's profile or a verified record in our startup database.
+2. Honest uncertainty: unknown fields stay null, unconfirmed records are removed or clearly badged as unverified, and email guesses are explicitly labeled `pattern+MX-ok` rather than pretending they are confirmed mailboxes.
 3. Safe-send by default: real email sending to founders is disabled in code. The product helps a student prepare thoughtful, single-ask emails and send them intentionally through their own mail client.
 
-I broke the build into nine milestones, starting with the database schema and curation pipeline, followed by CV parsing, the explainable matcher, the email generator and validator, the outreach tracker, the email-finder module, the React UI, and finally documentation and end-to-end tests.
+I built the system milestone by milestone: database schema and verification pipeline, CV parser, explainable ranker, grounded email generator and validator, session tracker, email finder CLI/API, React frontend, and Docker/pytest/E2E checks.
 
 ## Data sourcing
 
-Instead of scraping LinkedIn or Crunchbase against their terms of service, I curated a seed dataset of 114 Indian startups and 185 founders across Seed (21), Series A (38), Series B (35), and Series C (20) stages, spanning Bengaluru (73), Delhi NCR (14), Mumbai (8), Chennai (7), Pune (6), Hyderabad (5), and Remote (1). Every startup had to pass explicit "engineering-led student fit" criteria: interesting technical problem, clear stack relevance, and traction or hiring signals.
+Instead of scraping LinkedIn or Crunchbase against their terms of service, I curated and strictly audited a dataset of **82 verified Indian startups** and **135 verified founders** across Seed (10), Series A (26), Series B (28), and Series C (18), spanning Bengaluru (55), Delhi NCR (7), Mumbai (6), Chennai (6), Pune (4), Hyderabad (3), and Remote (1). Every startup targets "engineering-led student fit": interesting technical systems problems, clear stack relevance, and active hiring or product traction.
 
-I sourced records from public company websites, Y Combinator's public company directory, Wikipedia, and public funding announcements, storing `source_urls` and a `verified` flag per row. Out of 114 startups, 107 are marked `verified=true` (179 of 185 founders). Seven startups and six founders where a domain, founder name, or India hub needed double-checking were deliberately flagged `verified=false` and logged in `REVIEW_ME.md`. I also refused to invent LinkedIn URLs (`public_profile_url` is 0/185 rather than guessed) or guess missing founding years (kept null for 100/114 startups).
+I adopted a strict verification standard (`docs/DATA_REPORT.md` and `docs/VERIFICATION_LOG.md`): a record is `verified=true` ONLY if (1) the startup's own website resolves (HTTP 2xx/3xx), and (2) the founder's exact **name AND role** appear on an opened HTTP 200 public page (`About`/`Team`/`Company`, Y Combinator company page, Wikipedia, or official investor portfolio page) fetched politely while respecting `robots.txt`. Every verified record stores the supporting URL(s) in `source_urls` and `last_verified_at` (`2026-12-06`).
 
-To keep the database reproducible, `data_pipeline/validate.py` runs schema checks, duplicate domain/name detection, and a polite rate-limited HTTP check (0.25s delay, honoring `robots.txt`). On the live check, 109 of 114 startup URLs returned HTTP 2xx/3xx; the remaining five (WAF 403/429 blocks or timeouts) were automatically surfaced in `docs/DATA_REPORT.md` and `REVIEW_ME.md`.
+Because automated verification is my standard for credibility, I pruned **32 startups** that could not pass HTTP 200 static confirmation (`6` placeholder/ConnectError domains, `2` WAF/rate-limited HTTP 403/429 blocks on Sprinto and DevRev, and `24` JS-SPA/marketing sites without crawlable static founder-role text) plus **12 misattributed or unconfirmed secondary founder rows**. Likewise, `education` (`25/135`) and `past_companies` (`32/135`) are populated ONLY when verified verbatim on an opened cited URL; `founded_year` stays null for 71/82 startups, and `public_profile_url` stays `0/135` rather than guessing LinkedIn slugs.
+
+For reproducibility, `data_pipeline/validate.py --check-links` checks schemas, duplicate domains/names, and live URL reachability (81/82 sites returned HTTP 2xx/3xx cleanly; Scapia returned HTTP 403 to the `FoundrPingLinkChecker` user agent after resolving 200 to standard UA in `verify_sources.py`).
 
 ## Email-finding method
 
@@ -25,62 +27,80 @@ I built a standalone `email_finder` module (CLI + API) using a cheapest-first ve
 1. Domain resolution from the startup's website.
 2. Polite public-page check (`/`, `/contact`, `/about`) honoring `robots.txt` to catch any publicly listed email.
 3. Pattern generation ordered by startup prior likelihood (`first@`, `first.last@`, `firstlast@`, `f.last@`, `first_last@`, `flast@`).
-4. Syntax regex validation and a disposable/role filter (separating `info@`, `privacy@`, `careers@` from personal founder candidates).
+4. Syntax regex validation and a disposable/role filter (separating `info@`, `privacy@`, `help@`, `partners@` from personal founder candidates).
 5. Live DNS MX lookup via `dnspython`, classifying the mail provider (Google Workspace, Microsoft 365, Zoho, etc.).
 6. Optional rate-limited SMTP `RCPT TO` catch-all probe, kept OFF by default because cloud hosts block port 25, Workspace/M365 often accept or throttle probes, and probing hurts IP reputation.
 
 Running the pipeline on 20 verified founders (`docs/EMAIL_SAMPLE_RESULTS.md`) without sending any emails produced:
-- 19/20 `pattern+MX-ok` (16 Google Workspace, 1 Microsoft 365, 1 Zoho/Custom MX, 1 Enterprise Gateway)
-- 1/20 `unverified` (`chat.olakrutrim.com` — a real-world reminder that subdomains often lack MX records)
-- 0/20 `verified-public` personal founder emails (public pages only listed role addresses like `privacy@clueso.io` and `partners@neysa.ai`, which our role filter properly ignored).
+- 20/20 `pattern+MX-ok` (19 Google Workspace, 1 Microsoft 365)
+- 0/20 `verified-public` personal founder emails (public pages only listed role addresses such as `privacy@clueso.io`, `partners@neysa.ai`, `enterprise@murf.ai`, and `help@spotdraft.com`, which the role filter properly ignored)
+- 0/20 `unverified`
 
-For 1,000 founders (`docs/EMAIL_COST.md`), the in-house ladder costs near $0 (compute + DNS) versus ~$9–$45 for multi-pattern paid verification APIs or ~$30–$150+ for paid B2B enrichment seats, while making the catch-all ceiling explicit so students don't burn their Gmail domain with 20%+ hard-bounce blasts.
+In `docs/EMAIL_COST.md`, the hit-rate and catch-all ranges shown for 1,000 founders are explicit planning assumptions—not empirical delivery rates—so readers clearly distinguish observed MX checks from hypothetical mailbox verification yields.
 
 ## Matching and personalisation
 
-Ranking weights live in `backend/config/matching_weights.yaml` so they can be tuned without touching code:
-- Semantic similarity (32%): cosine similarity between student profile text and founder/startup text. It loads `sentence-transformers` (`all-MiniLM-L6-v2`) when available and falls back automatically to `scikit-learn` bigram TF-IDF when running in minimal environments.
-- Skill and stack overlap (28%): exact normalized match between extracted CV/project skills and startup `stack_tags`.
+Ranking weights live in `backend/config/matching_weights.yaml` so they can be tuned without changing Python code:
+- Semantic similarity (32%): cosine similarity between student profile text and founder/startup text. The deployed Hugging Face Docker image bundles CPU-only PyTorch and `sentence-transformers` (`all-MiniLM-L6-v2`) by default (`Scorer backend: minilm-l6-v2`). On minimal builds (`INSTALL_MINILM=false`) or Python 3.14 local environments without PyTorch wheels, it falls back automatically to `scikit-learn` bigram TF-IDF (`tfidf-fallback`).
+- Skill and stack overlap (28%): normalized match between extracted CV/project skills and startup `stack_tags`.
 - Warm path overlap (16%): shared college/alma mater (45% of warm subscore), preferred city/remote alignment (30%), and sector-interest match (25%).
 - Role fit (14%): overlap between student target roles and startup hiring roles.
-- Startup quality signals (10%): verified status, engineering-led flag, public hiring URL, and traction signal.
+- Startup quality signals (10%): verified flag, engineering-led indicator, public hiring URL, and traction signal.
 
-I evaluated the ranker on three distinct student profiles in `docs/MATCHING_EVAL.md`:
-- Backend/Systems (BITS Pilani, Go/ClickHouse/K8s) surfaced SigNoz (69.6), Factors.ai (60.1), and Setu (59.0).
-- ML/AI (IIT Madras, PyTorch/Speech/CV) surfaced Sarvam AI with IIT Madras warm-path boost (76.3), Qure.ai (70.4), and GreyLabs AI (69.9).
-- Frontend/Product (DTU, React/TS/Extensions) surfaced Requestly (68.5), Toddle (66.6), and ToolJet (65.2).
+Evaluating the ranker across three distinct student profiles (`docs/MATCHING_EVAL.md`) surfaced domain-relevant founders cleanly:
+- Backend/Systems (BITS Pilani, Go/ClickHouse/K8s): SigNoz (70.8), Factors.ai (60.2), Atlan (58.3).
+- ML/AI (IIT Madras, PyTorch/Speech/CV): Sarvam AI with IIT Madras alma mater boost (76.2), Qure.ai (69.9), Smallest.ai (67.8).
+- Frontend/Product (DTU, React/TS/Extensions): Requestly (68.6), Toddle (67.5), Zeda.io (60.7).
 
-For personalisation, I built a deterministic template-and-facts generator (with `friendly`, `formal`, and `concise` tones) plus an optional local Ollama hook (`OLLAMA_URL`). Both pass through `email_validator.py`, which enforces: subject under 8 words, 90–130 word target, maximum one ask, zero banned flattery/spam phrases, no unverified "I've been using your product" claims, and an entity grounding check verifying that every proper noun in the draft traces back to the confirmed student profile or founder record.
+For personalisation, I built a deterministic template-and-facts generator (`friendly`, `formal`, `concise` tones) plus an optional local Ollama hook (`OLLAMA_URL`). Every draft passes through `email_validator.py`, enforcing subject under 8 words, 90–130 word target, maximum one clear ask, zero banned flattery/spam phrases, no unverified "I've been using your product" claims, and an entity grounding check verifying that every proper noun traces back to confirmed student or founder/startup facts.
 
 ## Tools and AI used
 
-I used Antigravity (AI coding assistant) for accelerating boilerplate generation, scaffolding the React/Tailwind UI components, structuring pytest test cases, and organizing web-search verification batches for Indian startups.
+I built this project using Antigravity (AI coding assistant) for accelerating FastAPI/React scaffolding, structuring pytest tests, running concurrent public-page verification scripts, and tightening documentation consistency.
 
-The engineering and product decisions were mine: choosing a deterministic template-and-facts default over an external LLM API, designing the strict post-generation entity grounding validator, keeping `public_profile_url` and unknown founding years null rather than guessing, separating `verified=false` records into `REVIEW_ME.md`, designing the `X-Session-Id` ephemeral storage model for Hugging Face Spaces, and choosing a graceful TF-IDF fallback alongside `all-MiniLM-L6-v2` so the app runs reliably without heavy GPU/PyTorch dependencies on Python 3.14 or small containers.
+[FILL IN: Total hours you spent personally across planning, source verification, coding, debugging, and writing — e.g., "~11 hours total: 2h architecture & data verification, 5h backend/UI, 2h debugging Docker/tests, 2h docs".]
+
+My own product and engineering calls:
+- Defining the strict public-page verification bar and pruning 32 unconfirmable startups and 12 unconfirmed/wrong founder entries rather than keeping padded rows.
+- Keeping real founder email sending disabled, using a deterministic template-and-facts generator + strict post-generation entity validator as the guaranteed baseline, and labeling MX lookups honestly as `pattern+MX-ok`.
+- Bundling CPU-only `all-MiniLM-L6-v2` directly in the Hugging Face Docker image while retaining `tfidf-fallback` for fast local iteration.
+- [FILL IN: Confirm or adjust which architectural/product decisions were yours vs AI-assisted.]
+
+Two concrete bugs/problems I hit and solved:
+- [FILL IN: Problem 1 you actually debugged — e.g., Hugging Face Spaces runs containers as non-root UID 1000, which would have caused SQLite `readonly database` failures at runtime; fixed by chowning `/app` & `/app/data` to UID 1000 and adding `tests/test_nonroot_writes.py` + `scripts/smoke_e2e.sh` tested with `docker run --user 1000:1000`.]
+- [FILL IN: Problem 2 you actually debugged — e.g., auditing seed records revealed subtle wrong co-founders (e.g., HyperVerge, TrueFoundry, Akto typo) and uncited college/company strings; built `data_pipeline/verify_sources.py` + YC `data-page` JSON parsing to confirm every `verified` founder and enrichment verbatim on HTTP 200 opened pages.]
 
 ## Tech stack and architecture
 
-- Backend: Python, FastAPI, SQLAlchemy + SQLite, Pydantic v2.
-- CV Parsing: `pypdf` and `python-docx` running completely in memory (5 MB upload cap, `.pdf`/`.docx` only), paired with regex section detection and a curated 319-skill taxonomy with alias normalization.
-- Matching & Email Finder: `scikit-learn` TF-IDF + optional `sentence-transformers`, `dnspython` for DNS MX lookups, `httpx` + `urllib.robotparser` for polite link checks.
-- Frontend: React 18, Vite, TypeScript, Tailwind CSS, `lucide-react`, built into `frontend/dist` and served directly by FastAPI as a single container on port 7860 (Hugging Face Spaces) or 8000 locally.
-- Tests: 13 `pytest` unit and end-to-end API smoke tests covering parsing, matching, grounding validation, mocked MX logic, and the full 4-step workflow.
+- Backend: Python 3.11 (Docker), FastAPI, SQLAlchemy + SQLite, Pydantic v2.
+- CV Parsing: `pypdf` and `python-docx` running purely in memory (5 MB cap, `.pdf`/`.docx` only) with regex section detection and a curated 319-skill taxonomy with aliases.
+- Matching & Email Finder: CPU-only PyTorch + `sentence-transformers` (`all-MiniLM-L6-v2` default in Docker) with `scikit-learn` TF-IDF fallback, `dnspython` for DNS MX lookups, `httpx` + `urllib.robotparser` for polite page checks.
+- Frontend: React 18, Vite, TypeScript, Tailwind CSS, `lucide-react`, built into `frontend/dist` and served by FastAPI as one container on port 7860 (Hugging Face Spaces / Docker) or port 8000 locally.
+- Tests: 15 `pytest` unit and API smoke tests (including non-root SQLite write verification) plus `scripts/smoke_e2e.sh` end-to-end container verification.
 
 ## Costs
 
-- Development & hosting runtime cost: $0.
-- Paid APIs or API keys required: 0.
-- Optional extensions: if a user wants local LLM rewriting via Ollama (`qwen2.5:1.5b`) or self-preview SMTP test-sending, they bring their own local Ollama instance or personal SMTP credentials via `.env`.
+Current build & runtime cost:
+- Direct dollar cost to build, host (Hugging Face Spaces free CPU), and run: **$0** (zero paid APIs, zero API keys required).
+- Optional user-brought add-ons (`OLLAMA_URL`, personal preview `SMTP_*` env vars) remain off by default.
+
+Cost at scale (~10,000 active students/month, rough order-of-magnitude assumptions):
+- Assumptions: ~10,000 monthly active students, average 3 ranking queries and 20 generated cold-email drafts/student/month (~200,000 drafts/month, <400 words/draft), startup corpus (~1,000–2,000 startups) pre-embedded once on update, profile embeddings computed once per student upload. Check current vendor pricing before budgeting.
+- Hosting & Database (Backend + Postgres + `pgvector`): **~\$75–\$250/month** *(check current pricing)* for 2–4 small app containers + managed Postgres with `pgvector` and automated backups (~10–20 GB storage).
+- Embeddings & LLM Inference: Startup & student `MiniLM` vectors are tiny (<10k queries/day CPU) — **~\$20–\$50/month** self-hosted on CPU instances *(or pennies via hosted embedding APIs, check current pricing)*. For email drafting: keeping deterministic templates costs **\$0** extra; upgrading all 200k drafts/month to an LLM ranges from **~\$40–\$150/month** on a small quantized open-weights GPU node (`qwen2.5:3b`/`llama3.2`) down to roughly similar order-of-magnitude spend on low-cost hosted mini models *(check current pricing)*.
+- Email Verification Credits (if added beyond free DNS MX): At ~1,000 new startup/founder checks/month (~3 candidate patterns each = 3,000 checks), verification APIs run **~\$10–\$50/month** *(check current pricing)* and still return catch-all/unknown for most Google Workspace domains.
+- Sending Infrastructure & Monitoring: Using per-user OAuth Gmail/Outlook sending pushes delivery onto the student's own quota (no bulk ESP domain cost; **\$0** relay fee, though Google OAuth CASA security audit is a major one-time compliance cost if requesting restricted Gmail scopes — check current Google Workspace verification fees). If app-managed transactional relays, custom sending subdomains, warm-up pools, and managed error/log monitoring (e.g., Sentry/metrics) were used instead, budget **~\$50–\$150/month** *(check current pricing)*.
+- Combined rough production baseline at 10,000 users (templates/CPU MiniLM + OAuth/client send): **~\$100–\$350/month** excluding optional paid enrichment APIs and OAuth audit costs *(check current pricing)*.
 
 ## Limitations and trade-offs
 
-- Template default vs. LLM creativity: Without Ollama enabled, emails are crisp and strictly grounded but share a clean structural rhythm across founders. I chose 100% factual safety and sub-50ms latency over creative LLM prose that risks hallucinating on free CPU tiers.
-- TF-IDF fallback on Python 3.14 / minimal Docker builds: Prebuilt `torch` wheels for Python 3.14 were unavailable locally, and bundling `torch` + `sentence-transformers` balloons the Docker image by ~1.5 GB. Keeping `sentence-transformers` optional (`INSTALL_MINILM=true`) keeps the default container fast and lean while preserving the exact embedding interface.
-- Ephemeral storage on Hugging Face Spaces: Free Spaces reset local disk on restart. FastAPI auto-reseeds the startup database on boot, while user session profiles and tracker rows live only for the container's uptime unless exported via CSV.
-- Email confidence ceiling: Because 16/20 sampled domains use Google Workspace, `pattern+MX-ok` only proves the domain accepts mail, not that a specific founder mailbox won't bounce.
+- Recall vs. verification precision: Pruning 32 startups whose websites blocked bots (403/429) or rendered founder names solely inside client-side JavaScript shrank the dataset from 114 to 82, trading breadth for zero-hallucination evidence (`100%` of retained records verifiable via `docs/VERIFICATION_LOG.md`).
+- Container footprint for MiniLM: Bundling CPU PyTorch + `all-MiniLM-L6-v2` increases the Docker image from `747 MB` (`tfidf-fallback` build in 67s) to `2.42 GB` (~150s build), though it still fits comfortably inside Hugging Face Spaces free CPU limits and works out of the box as UID 1000.
+- Ephemeral storage on free Hugging Face Spaces: Container disk resets on Space sleep/restart. FastAPI automatically re-seeds the 82 startups / 135 founders on boot, while user session profiles and tracker rows only persist during uptime unless exported via CSV.
+- Email confidence ceiling: Because 19/20 sampled domains use Google Workspace and 1/20 uses Microsoft 365, `pattern+MX-ok` only confirms the domain accepts mail, not that an individual founder inbox won't bounce.
 
 ## Beyond the product
 
-Inside the app today, I added three lightweight differentiators: Warm Path Hints (highlighting shared college, city, or open-source repo entry points), an interactive Referral Readiness Checklist in the founder profile drawer, and a 5–7 day Follow-Up Scheduler that suggests a polite bump template for stale `Sent` entries.
+Inside FoundrPing today, I included three differentiating student-first features: Warm Path Hints (alma mater, city alignment, and open-source contribution entry points), an interactive Referral Readiness Checklist inside the founder profile drawer, and a 5–7 day Follow-Up Scheduler suggesting a polite single-ask bump template for stale `Sent` entries.
 
-If I took this to production for thousands of students (detailed in `docs/BEYOND.md`), I would move embeddings to Postgres + `pgvector` with an async Redis/ARQ job queue, require per-user OAuth Gmail sending with strict 10–15/day caps and automatic bounce-rate circuit breakers (>2% pauses sending), add a hashed founder opt-out suppression list, and enforce India's DPDP Act (2023) data-minimization and one-click erasure rules.
+If taken to production (`docs/BEYOND.md`), the roadmap moves to Postgres + `pgvector`, Redis/ARQ background jobs, per-user OAuth Gmail sending with strict 10–15/day rate caps and automatic >2% bounce-rate circuit breakers, a hashed founder opt-out suppression list, and compliance with India's DPDP Act (2023) data minimization and one-click deletion rules.
