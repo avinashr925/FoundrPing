@@ -1,0 +1,9 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .animate-bar {
+    transition: width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
