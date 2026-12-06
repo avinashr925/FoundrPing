@@ -3,7 +3,7 @@ services:
     build:
       context: .
       args:
-        INSTALL_MINILM: "false"
+        INSTALL_MINILM: "true"
     ports:
       - "8000:7860"
     env_file:

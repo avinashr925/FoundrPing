@@ -1,2 +1,4 @@
-# Optional semantic embeddings (used automatically if available; TF-IDF fallback if not)
+# Optional semantic embeddings (CPU-only PyTorch wheel index + sentence-transformers)
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch>=2.4.0
 sentence-transformers>=3.2.0
