@@ -1,0 +1,120 @@
+{
+  "categories": {
+    "languages": [
+      "Python", "TypeScript", "JavaScript", "Java", "Go", "Rust", "C++", "C",
+      "C#", "Kotlin", "Swift", "Ruby", "PHP", "Scala", "Haskell", "PureScript",
+      "Elixir", "Erlang", "Dart", "R", "MATLAB", "SQL", "Bash", "Shell",
+      "PowerShell", "Perl", "Lua", "Zig", "Solidity", "Groovy", "Clojure",
+      "OCaml", "Julia", "Verilog", "VHDL", "Assembly"
+    ],
+    "backend_web": [
+      "FastAPI", "Django", "Flask", "Starlette", "Tornado", "Celery",
+      "Node.js", "Express.js", "NestJS", "Fastify", "Hono", "Deno", "Bun",
+      "Spring Boot", "Spring Framework", "Hibernate", "Quarkus", "Micronaut",
+      "Gin", "Fiber", "Echo", "gRPC", "GraphQL", "REST APIs", "WebSockets",
+      "WebRTC", "tRPC", "OpenAPI", "Swagger", "Ruby on Rails", "Laravel",
+      "ASP.NET", ".NET", "Actix Web", "Axum", "Tokio", "Microservices",
+      "Event-Driven Architecture", "OAuth", "JWT", "OIDC", "SAML"
+    ],
+    "frontend_mobile": [
+      "React", "Next.js", "Remix", "Vite", "Vue.js", "Nuxt.js", "Angular",
+      "Svelte", "SvelteKit", "SolidJS", "Astro", "Tailwind CSS", "CSS3",
+      "HTML5", "Sass", "Redux", "Zustand", "React Query", "TanStack Query",
+      "Webpack", "esbuild", "Rollup", "WebAssembly", "WebGL", "Three.js",
+      "D3.js", "Chart.js", "Recharts", "Figma", "Storybook", "PWA",
+      "React Native", "Flutter", "Expo", "Android", "Jetpack Compose",
+      "iOS", "SwiftUI", "UIKit", "Electron", "Tauri", "Chrome Extensions"
+    ],
+    "databases_storage": [
+      "PostgreSQL", "MySQL", "SQLite", "MariaDB", "MongoDB", "Redis",
+      "Elasticsearch", "OpenSearch", "ClickHouse", "Cassandra", "DynamoDB",
+      "CockroachDB", "DuckDB", "Snowflake", "BigQuery", "Redshift",
+      "Databricks", "Supabase", "Firebase", "Firestore", "Neo4j",
+      "TimescaleDB", "InfluxDB", "Prometheus", "MinIO", "S3",
+      "Pinecone", "Weaviate", "Qdrant", "Milvus", "ChromaDB", "pgvector",
+      "FAISS", "SQLAlchemy", "Prisma", "TypeORM", "Drizzle ORM", "Alembic"
+    ],
+    "ai_ml_data": [
+      "PyTorch", "TensorFlow", "Keras", "JAX", "scikit-learn", "XGBoost",
+      "LightGBM", "CatBoost", "NumPy", "Pandas", "Polars", "SciPy",
+      "Hugging Face", "Transformers", "SentenceTransformers", "LangChain",
+      "LangGraph", "LlamaIndex", "RAG", "LLM", "Fine-Tuning", "LoRA",
+      "QLoRA", "vLLM", "Ollama", "ONNX", "TensorRT", "OpenAI API",
+      "Prompt Engineering", "AI Agents", "Agentic Workflows", "NLP",
+      "Computer Vision", "OpenCV", "YOLO", "OCR", "Speech AI", "ASR",
+      "TTS", "Whisper", "Audio ML", "Reinforcement Learning", "MLOps",
+      "LLMOps", "MLflow", "Weights & Biases", "Ray", "Apache Spark",
+      "PySpark", "Airflow", "dbt", "Kafka", "RabbitMQ", "Flink",
+      "Feature Store", "Data Pipelines", "ETL", "Time-Series Forecasting"
+    ],
+    "devops_cloud": [
+      "Docker", "Kubernetes", "Helm", "Terraform", "Ansible", "Pulumi",
+      "AWS", "GCP", "Azure", "Cloudflare", "Vercel", "Netlify",
+      "Heroku", "DigitalOcean", "Linux", "Ubuntu", "Nginx", "Caddy",
+      "HAProxy", "Envoy", "Git", "GitHub Actions", "GitLab CI", "Jenkins",
+      "CircleCI", "ArgoCD", "CI/CD", "OpenTelemetry", "Grafana",
+      "Datadog", "Sentry", "Jaeger", "ELK Stack", "Loki", "Serverless",
+      "AWS Lambda", "EC2", "ECS", "EKS", "CloudFront", "IAM"
+    ],
+    "systems_security_testing": [
+      "Distributed Systems", "System Design", "Operating Systems",
+      "Computer Networks", "TCP/IP", "DNS", "HTTP/2", "Compilers",
+      "Concurrency", "Multithreading", "Caching", "Load Balancing",
+      "Message Queues", "Consensus Algorithms", "Raft", "Cryptography",
+      "Application Security", "API Security", "Penetration Testing",
+      "OWASP", "SOC 2", "ISO 27001", "Zero Trust", "Pytest", "Jest",
+      "Vitest", "Playwright", "Cypress", "Selenium", "JUnit", "Load Testing",
+      "k6", "Locust", "TDD", "Performance Engineering"
+    ],
+    "hardware_robotics_iot": [
+      "ROS", "ROS2", "Embedded C", "Embedded Systems", "Arduino",
+      "Raspberry Pi", "ESP32", "STM32", "RTOS", "FreeRTOS", "Firmware",
+      "Bluetooth LE", "MQTT", "OCPP", "CAN Bus", "IoT", "IoT Telemetry",
+      "Signal Processing", "Control Systems", "Simulink", "CAD", "SLAM",
+      "Photogrammetry", "Robotics", "Sensor Fusion", "FPGA", "FFmpeg"
+    ]
+  },
+  "aliases": {
+    "py": "Python",
+    "python3": "Python",
+    "ts": "TypeScript",
+    "js": "JavaScript",
+    "golang": "Go",
+    "cpp": "C++",
+    "c plus plus": "C++",
+    "csharp": "C#",
+    "postgres": "PostgreSQL",
+    "psql": "PostgreSQL",
+    "mongo": "MongoDB",
+    "k8s": "Kubernetes",
+    "reactjs": "React",
+    "react.js": "React",
+    "nextjs": "Next.js",
+    "next.js": "Next.js",
+    "vuejs": "Vue.js",
+    "vue": "Vue.js",
+    "nodejs": "Node.js",
+    "node": "Node.js",
+    "express": "Express.js",
+    "fastapi": "FastAPI",
+    "tailwind": "Tailwind CSS",
+    "tailwindcss": "Tailwind CSS",
+    "sklearn": "scikit-learn",
+    "scikit learn": "scikit-learn",
+    "tf": "TensorFlow",
+    "huggingface": "Hugging Face",
+    "llms": "LLM",
+    "large language models": "LLM",
+    "generative ai": "LLM",
+    "genai": "LLM",
+    "cv": "Computer Vision",
+    "otel": "OpenTelemetry",
+    "gh actions": "GitHub Actions",
+    "rest": "REST APIs",
+    "rest api": "REST APIs",
+    "rails": "Ruby on Rails",
+    "dotnet": ".NET",
+    "spark": "Apache Spark",
+    "ble": "Bluetooth LE"
+  }
+}

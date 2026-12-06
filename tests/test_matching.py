@@ -1,0 +1,56 @@
+"""Tests for explainable founder matching and ranking engine."""
+
+from sqlalchemy.orm import joinedload
+
+from backend.database import SessionLocal
+from backend.models import Founder
+from backend.schemas import ProjectItem, UserProfilePayload
+from backend.services.matcher import rank_founders
+from data_pipeline.load_db import load_database
+
+
+def _load_founders():
+    load_database()
+    db = SessionLocal()
+    try:
+        return db.query(Founder).options(joinedload(Founder.startup)).all()
+    finally:
+        db.close()
+
+
+def test_matching_filters_unverified_by_default():
+    founders = _load_founders()
+    profile = UserProfilePayload(
+        name="Test Student",
+        college="IIT Madras",
+        skills=["Python", "Go", "Kubernetes"],
+        interests=["AI / ML", "DevTools"],
+        target_roles=["Backend Engineer Intern"],
+        preferred_cities=["Bengaluru"],
+    )
+    verified_only = rank_founders(profile, founders, include_unverified=False)
+    assert len(verified_only) > 50
+    assert all(m.founder.verified and m.founder.startup.verified for m in verified_only)
+
+    with_unverified = rank_founders(profile, founders, include_unverified=True)
+    assert len(with_unverified) > len(verified_only)
+
+
+def test_matching_rewards_warm_path_and_stack():
+    founders = _load_founders()
+    ml_profile = UserProfilePayload(
+        name="Ananya",
+        college="IIT Madras",
+        skills=["Python", "PyTorch", "LLM", "Speech AI", "Kubernetes"],
+        interests=["AI / ML"],
+        target_roles=["ML Engineer Intern"],
+        projects=[ProjectItem(name="IndicSpeech", description="Indic ASR", tech_stack=["Python", "PyTorch", "Speech AI"])],
+        preferred_cities=["Bengaluru"],
+    )
+    ranked = rank_founders(ml_profile, founders)
+    top_names = [m.founder.startup.name for m in ranked[:10]]
+    assert "Sarvam AI" in top_names
+
+    sarvam_match = next(m for m in ranked if m.founder.startup.name == "Sarvam AI")
+    assert sarvam_match.score_breakdown.total_score > 50
+    assert any("Shared" in w or "Matches" in w or "Alma mater" in w for w in sarvam_match.why_this_person)

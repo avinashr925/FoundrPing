@@ -1,0 +1,2 @@
+# Optional semantic embeddings (used automatically if available; TF-IDF fallback if not)
+sentence-transformers>=3.2.0

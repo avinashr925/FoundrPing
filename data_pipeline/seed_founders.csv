@@ -1,0 +1,186 @@
+id,startup_id,name,role,bio_facts,education,past_companies,public_profile_url,email_status,source_urls,verified
+vivek-raghavan,sarvam-ai,Vivek Raghavan,Co-Founder,Co-founder of Sarvam AI building sovereign Indic AI models|Previously associated with AI4Bharat and Aadhar/EkStep ecosystem,,AI4Bharat,,unverified,https://www.sarvam.ai,true
+pratyush-kumar,sarvam-ai,Pratyush Kumar,Co-Founder,Co-founder of Sarvam AI|Former faculty/researcher associated with IIT Madras and AI4Bharat,IIT Madras (faculty/researcher),AI4Bharat|IIT Madras,,unverified,https://www.sarvam.ai,true
+bhavish-aggarwal,krutrim,Bhavish Aggarwal,Founder,Founder of Krutrim and co-founder of Ola,IIT Bombay,Ola,,unverified,https://chat.olakrutrim.com,true
+soham-ganatra,composio,Soham Ganatra,Co-Founder,Co-founder of Composio building tool-integration infra for AI agents,,,,unverified,https://composio.dev,true
+karan-vaidya,composio,Karan Vaidya,Co-Founder,Co-founder of Composio,,,,unverified,https://composio.dev,true
+nikunj-bajaj,truefoundry,Nikunj Bajaj,Co-Founder & CEO,Co-founder of TrueFoundry building Kubernetes MLOps & LLM deployment infra,,,,unverified,https://www.truefoundry.com,true
+anuraag-gutgutia,truefoundry,Anuraag Gutgutia,Co-Founder,Co-founder of TrueFoundry,,,,unverified,https://www.truefoundry.com,true
+abhishek-agarwal-tf,truefoundry,Abhishek Agarwal,Co-Founder,Co-founder of TrueFoundry,,,,unverified,https://www.truefoundry.com,true
+tanmai-gopal,hasura,Tanmai Gopal,Co-Founder & CEO,Co-founder and CEO of Hasura|Built GraphQL-over-Postgres data access engine,IIT Madras,,,unverified,https://hasura.io,true
+anthony-rajamanickam,hasura,Anthony Rajamanickam,Co-Founder,Co-founder of Hasura,,,,unverified,https://hasura.io,true
+abhishek-nayak,appsmith,Abhishek Nayak,Co-Founder & CEO,Co-founder and CEO of open-source low-code platform Appsmith,,,,unverified,https://www.appsmith.com,true
+arpit-mohan,appsmith,Arpit Mohan,Co-Founder & CTO,Co-founder and CTO of Appsmith,,,,unverified,https://www.appsmith.com,true
+navaneeth-pk,tooljet,Navaneeth P.K.,Founder,"Founder of ToolJet, open-source low-code internal tool builder",,,,unverified,https://www.tooljet.ai|https://github.com/ToolJet/ToolJet,true
+pranav-raj-s,chatwoot,Pranav Raj S,Co-Founder & CEO,Co-founder of open-source customer engagement platform Chatwoot,,,,unverified,https://www.chatwoot.com,true
+sojan-jose,chatwoot,Sojan Jose,Co-Founder,Co-founder of Chatwoot,,,,unverified,https://www.chatwoot.com,true
+vamsi-kurama,plane,Vamsi Kurama,Co-Founder,Co-founder of open-source project tracker Plane out of Hyderabad,,,,unverified,https://plane.so,true
+vihar-kurama,plane,Vihar Kurama,Co-Founder,Co-founder of Plane,,,,unverified,https://plane.so,true
+pranay-prateek,signoz,Pranay Prateek,Co-Founder,"Co-founder of SigNoz, open-source OpenTelemetry observability platform",,,,unverified,https://signoz.io|https://www.ycombinator.com/companies/signoz,true
+ankit-nayan,signoz,Ankit Nayan,Co-Founder,Co-founder of SigNoz,,,,unverified,https://signoz.io|https://www.ycombinator.com/companies/signoz,true
+sudarshan-kamath,smallest-ai,Sudarshan Kamath,Co-Founder & CEO,Co-founder and CEO of Smallest.ai building ultra-low-latency voice models,,,,unverified,https://www.smallest.ai,true
+akshat-mandloi,smallest-ai,Akshat Mandloi,Co-Founder & CTO,Co-founder and CTO of Smallest.ai,,,,unverified,https://www.smallest.ai,true
+maitreya-wagh,bolna-ai,Maitreya Wagh,Co-Founder & CEO,Co-founder and CEO of vernacular voice AI platform Bolna,,,,unverified,https://www.bolna.ai,true
+prateek-sachan,bolna-ai,Prateek Sachan,Co-Founder & CTO,Co-founder and CTO of Bolna,,,,unverified,https://www.bolna.ai,true
+rohit-agarwal-portkey,portkey-ai,Rohit Agarwal,Founder & CEO,"Founder and CEO of Portkey.ai, enterprise LLM gateway and observability platform",,,,unverified,https://portkey.ai,true
+akshay-deo,maxim-ai,Akshay Deo,Co-Founder & CTO,Co-founder and CTO of Maxim AI and Bifrost open-source LLM gateway,,,,unverified,https://www.getmaxim.ai,true
+vaibhavi-gangwar,maxim-ai,Vaibhavi Gangwar,Co-Founder,Co-founder of Maxim AI,,,,unverified,https://www.getmaxim.ai,true
+prajwal-prakash,clueso,Prajwal Prakash,Co-Founder & CTO,Co-founder and CTO of Clueso (YC W23)|IIT Madras alumnus,IIT Madras,,,unverified,https://www.clueso.io|https://www.ycombinator.com/companies/clueso,true
+akash-anand,clueso,Akash Anand,Co-Founder & CEO,Co-founder and CEO of Clueso (YC W23),,,,unverified,https://www.clueso.io,true
+neel-balar,clueso,Neel Balar,Co-Founder & CBO,Co-founder of Clueso (YC W23),,,,unverified,https://www.clueso.io,true
+mukesh-bansal,nurix-ai,Mukesh Bansal,Co-Founder & CEO,Founder of Nurix AI|Co-founder of Myntra and Cult.fit,IIT Kanpur,Myntra|Cult.fit,,unverified,https://www.nurix.ai,true
+abhishek-asawa,nurix-ai,Abhishek Asawa,Co-Founder,Co-founder of Nurix AI,,,,unverified,https://www.nurix.ai,true
+sharad-sanghi,neysa,Sharad Sanghi,Co-Founder & CEO,Co-founder and CEO of Neysa AI cloud|Previously founded Netmagic,IIT Bombay,Netmagic,,unverified,https://neysa.ai,true
+anindya-das,neysa,Anindya Das,Co-Founder & CTO,Co-founder and CTO of Neysa,,,,unverified,https://neysa.ai,true
+ankur-edkie,murf-ai,Ankur Edkie,Co-Founder & CEO,Co-founder and CEO of Murf AI|IIT Kharagpur alumnus,IIT Kharagpur,,,unverified,https://murf.ai,true
+sneha-roy,murf-ai,Sneha Roy,Co-Founder,Co-founder of Murf AI|IIT Kharagpur alumna,IIT Kharagpur,,,unverified,https://murf.ai,true
+divyanshu-pandey,murf-ai,Divyanshu Pandey,Co-Founder,Co-founder of Murf AI|IIT Kharagpur alumnus,IIT Kharagpur,,,unverified,https://murf.ai,true
+nishant-modak,last9,Nishant Modak,Co-Founder & CEO,Co-founder and CEO of Last9 observability platform,,,,unverified,https://last9.io,true
+piyush-verma,last9,Piyush Verma,Co-Founder & CTO,Co-founder and CTO of Last9,,,,unverified,https://last9.io,true
+rukmangada-kandyala,testsigma,Rukmangada Kandyala,Co-Founder & CEO,Co-founder and CEO of Testsigma,,,,unverified,https://testsigma.com,true
+pratheep-velicherla,testsigma,Pratheep Velicherla,Co-Founder,Co-founder of Testsigma,,,,unverified,https://testsigma.com,true
+ankita-gupta,akto,Ankita Gupta,Co-Founder & CEO,Co-founder and CEO of API security platform Akto,,,,unverified,https://www.akto.io,true
+ankhush-jain,akto,Ankhush Jain,Co-Founder & CTO,Co-founder and CTO of Akto,,,,unverified,https://www.akto.io,true
+aayush-ghosh-choudhury,scrut-automation,Aayush Ghosh Choudhury,Co-Founder & CEO,Co-founder and CEO of Scrut Automation,,,,unverified,https://www.scrut.io,true
+jayesh-gadewar,scrut-automation,Jayesh Gadewar,Co-Founder & CTO,Co-founder and CTO of Scrut Automation,,,,unverified,https://www.scrut.io,true
+girish-redekar,sprinto,Girish Redekar,Co-Founder & CEO,Co-founder of Sprinto|Previously co-founded Recruiterbox,,Recruiterbox,,unverified,https://sprinto.com,true
+raghuveer-kancherla,sprinto,Raghuveer Kancherla,Co-Founder & COO,Co-founder of Sprinto|Previously co-founded Recruiterbox,,Recruiterbox,,unverified,https://sprinto.com,true
+rahul-sasi,cloudsek,Rahul Sasi,Founder & CEO,Founder of CloudSEK|Security researcher and white-hat hacker,,,,unverified,https://www.cloudsek.com,true
+nikita-navral,suprsend,Nikita Navral,Co-Founder,Co-founder of notification infrastructure startup SuprSend,,,,unverified,https://www.suprsend.com,true
+gaurav-verma,suprsend,Gaurav Verma,Co-Founder,Co-founder of SuprSend,,,,unverified,https://www.suprsend.com,true
+pruthviraj-haral,devdynamics,Pruthviraj Haral,Co-Founder,Co-founder of engineering analytics platform DevDynamics,,,,unverified,https://devdynamics.ai,true
+rishi-saraf,devdynamics,Rishi Saraf,Co-Founder,Co-founder of DevDynamics,,,,unverified,https://devdynamics.ai,true
+amitava-saha,kloudmate,Amitava Saha,Co-Founder,Co-founder of cloud observability platform KloudMate,,,,unverified,https://www.kloudmate.com,true
+pranab-buragohain,kloudmate,Pranab Buragohain,Co-Founder,Co-founder of KloudMate,,,,unverified,https://www.kloudmate.com,true
+vijay-aggarwal,cubeapm,Vijay Aggarwal,Founder,Founder of CubeAPM|Former CTO of BharatPe,,BharatPe,,unverified,https://www.cubeapm.com,true
+sanskar-jain,entvin,Sanskar Jain,Co-Founder & CEO,Co-founder and CEO of Entvin (YC S22),,,,unverified,https://www.entvin.com|https://www.ycombinator.com/companies/entvin,true
+hemant-phalak,entvin,Hemant Phalak,Co-Founder & CPO,Co-founder of Entvin (YC S22),,,,unverified,https://www.entvin.com,true
+mukund-jha,emergent-labs,Mukund Jha,Co-Founder,Co-founder of Emergent (YC S24)|Previously co-founded Dunzo,,Dunzo,,unverified,https://en.wikipedia.org/wiki/Emergent_(company),true
+madhav-jha,emergent-labs,Madhav Jha,Co-Founder,Co-founder of Emergent (YC S24),,,,unverified,https://en.wikipedia.org/wiki/Emergent_(company),true
+shashank-bijapur,spotdraft,Shashank Bijapur,Co-Founder & CEO,Co-founder and CEO of legal-tech SaaS SpotDraft,,,,unverified,https://www.spotdraft.com,true
+madhav-bhagat,spotdraft,Madhav Bhagat,Co-Founder & CTO,Co-founder and CTO of SpotDraft,,,,unverified,https://www.spotdraft.com,true
+manish-jethani,hevo-data,Manish Jethani,Co-Founder & CEO,Co-founder of Hevo Data|Previously co-founded SpoonJoy,,SpoonJoy,,unverified,https://hevodata.com,true
+sourabh-agarwal,hevo-data,Sourabh Agarwal,Co-Founder & CTO,Co-founder and CTO of Hevo Data|Previously co-founded SpoonJoy,,SpoonJoy,,unverified,https://hevodata.com,true
+prukalpa-sankar,atlan,Prukalpa Sankar,Co-Founder & Co-CEO,Co-founder of active metadata platform Atlan,,,,unverified,https://atlan.com,true
+varun-banka,atlan,Varun Banka,Co-Founder,Co-founder of Atlan,,,,unverified,https://atlan.com,true
+swapnil-jain-observe,observe-ai,Swapnil Jain,Co-Founder & CEO,Co-founder and CEO of Observe.AI,,,,unverified,https://www.observe.ai,true
+jithendra-vepa,observe-ai,Jithendra Vepa,Co-Founder & CTO,Co-founder and CTO of Observe.AI,,,,unverified,https://www.observe.ai,true
+dheeraj-pandey,devrev,Dheeraj Pandey,Co-Founder & CEO,Co-founder and CEO of DevRev|Former co-founder and CEO of Nutanix|IIT Kanpur alumnus,IIT Kanpur,Nutanix,,unverified,https://devrev.ai,true
+manoj-agarwal,devrev,Manoj Agarwal,Co-Founder & President,Co-founder of DevRev|Former SVP of Engineering at Nutanix,,Nutanix,,unverified,https://devrev.ai,true
+sahil-kini,setu,Sahil Kini,Co-Founder,Co-founder of Indian fintech API platform Setu,,,,unverified,https://setu.co,true
+nikhil-kumar,setu,Nikhil Kumar,Co-Founder,Co-founder of Setu|Previously involved with IndiaStack/UPI ecosystem,,,,unverified,https://setu.co,true
+rohit-taneja,decentro,Rohit Taneja,Co-Founder & CEO,Co-founder of API banking platform Decentro,,,,unverified,https://decentro.tech,true
+pratik-daudkhane,decentro,Pratik Daudkhane,Co-Founder,Co-founder of Decentro,,,,unverified,https://decentro.tech,true
+akash-sinha,cashfree,Akash Sinha,Co-Founder & CEO,Co-founder and CEO of Cashfree Payments,,,,unverified,https://www.cashfree.com,true
+reeju-datta,cashfree,Reeju Datta,Co-Founder,Co-founder of Cashfree Payments,,,,unverified,https://www.cashfree.com,true
+vimal-kumar,juspay,Vimal Kumar,Co-Founder & CEO,Co-founder and CEO of Juspay|Championed functional programming for payments orchestration,,,,unverified,https://juspay.io,true
+sheetal-lalwani,juspay,Sheetal Lalwani,Co-Founder & COO,Co-founder of Juspay,,,,unverified,https://juspay.io,true
+rajat-deshpande,finbox,Rajat Deshpande,Co-Founder & CEO,Co-founder and CEO of embedded credit infrastructure FinBox,,,,unverified,https://finbox.in,true
+anant-deshpande,finbox,Anant Deshpande,Co-Founder,Co-founder of FinBox,,,,unverified,https://finbox.in,true
+pramey-jain,tartanhq,Pramey Jain,Co-Founder,Co-founder of payroll & employment API startup TartanHQ,,,,unverified,https://www.tartanhq.com,true
+meet-semlani,tartanhq,Meet Semlani,Co-Founder,Co-founder of TartanHQ,,,,unverified,https://www.tartanhq.com,true
+shivam-singla,leegality,Shivam Singla,Founder & CEO,Founder and CEO of document execution platform Leegality,,,,unverified,https://leegality.com,true
+sapan-parekh,leegality,Sapan Parekh,Co-Founder,Co-founder of Leegality,,,,unverified,https://leegality.com,true
+pei-fu-hsieh,karbon-card,Pei-fu Hsieh,Co-Founder,Co-founder of corporate card startup Karbon Card,,,,unverified,https://www.karboncard.com,true
+amit-jangir,karbon-card,Amit Jangir,Co-Founder,Co-founder of Karbon Card,,,,unverified,https://www.karboncard.com,true
+deepti-sanghi,kodo,Deepti Sanghi,Co-Founder,Co-founder of YC W21 corporate spend platform Kodo,,,,unverified,https://kodo.in|https://www.ycombinator.com/companies/kodo,true
+aman-goel,greylabs-ai,Aman Goel,Co-Founder & CEO,Co-founder and CEO of GreyLabs AI|Previously co-founded Cogno AI (acquired by Exotel)|IIT Bombay alumnus,IIT Bombay,Cogno AI,,unverified,https://greylabs.ai,true
+harshita-srivastava,greylabs-ai,Harshita Srivastava,Co-Founder & CPO,Co-founder and CPO of GreyLabs AI|IIT Kanpur alumna|Previously co-founded Cogno AI,IIT Kanpur,Cogno AI,,unverified,https://greylabs.ai,true
+shreyas-patel,greylabs-ai,Shreyas Patel,Co-Founder & CTO,Co-founder and CTO of GreyLabs AI,,Cogno AI,,unverified,https://greylabs.ai,true
+ankur-bhageria,cashflo,Ankur Bhageria,Co-Founder & CEO,Co-founder of B2B AP automation platform Cashflo|Previously worked at BCG,,Boston Consulting Group,,unverified,https://www.cashflo.io,true
+dushyant-agarwal,cashflo,Dushyant Agarwal,Co-Founder,Co-founder of Cashflo|Previously worked at BCG,,Boston Consulting Group,,unverified,https://www.cashflo.io,true
+vasanth-kamath,smallcase,Vasanth Kamath,Co-Founder & CEO,Co-founder and CEO of smallcase|IIT Kharagpur alumnus,IIT Kharagpur,,,unverified,https://www.smallcase.com,true
+rohan-gupta,smallcase,Rohan Gupta,Co-Founder,Co-founder of smallcase|IIT Kharagpur alumnus,IIT Kharagpur,,,unverified,https://www.smallcase.com,true
+anugrah-shrivastava,smallcase,Anugrah Shrivastava,Co-Founder,Co-founder of smallcase|IIT Kharagpur alumnus,IIT Kharagpur,,,unverified,https://www.smallcase.com,true
+sujith-narayanan,fi-money,Sujith Narayanan,Co-Founder,Co-founder of Fi Money|Former senior leader on Google Pay India,,Google Pay,,unverified,https://fi.money,true
+sumit-gwalani,fi-money,Sumit Gwalani,Co-Founder,Co-founder of Fi Money|Former senior leader on Google Pay India,,Google Pay,,unverified,https://fi.money,true
+jitendra-gupta,jupiter,Jitendra Gupta,Founder & CEO,Founder of Jupiter|Previously co-founded Citrus Pay,,Citrus Pay,,unverified,https://jupiter.money,true
+anil-goteti,scapia,Anil Goteti,Founder & CEO,Founder of travel fintech Scapia|Former senior executive at Flipkart and co-founder of Protonn,,Flipkart|Protonn,,unverified,https://www.scapia.cards,true
+misbah-ashraf,jar,Misbah Ashraf,Co-Founder,Co-founder of micro-savings fintech Jar,,,,unverified,https://www.myjar.app,true
+nishchay-ag,jar,Nishchay AG,Co-Founder,Co-founder of Jar,,,,unverified,https://www.myjar.app,true
+raghunandan-g,zolve,Raghunandan G,Founder & CEO,Founder of cross-border neobank Zolve|Previously co-founded TaxiForSure,,TaxiForSure,,unverified,https://zolve.com,true
+abhishek-poddar,plum,Abhishek Poddar,Co-Founder & CEO,Co-founder and CEO of Plum health insurance SaaS,,,,unverified,https://www.plumhq.com,true
+saurabh-arora,plum,Saurabh Arora,Co-Founder & CTO,Co-founder and CTO of Plum,,,,unverified,https://www.plumhq.com,true
+mayank-kale,loop-health,Mayank Kale,Co-Founder & CEO,Co-founder and CEO of YC-backed Loop Health,,,,unverified,https://www.loophealth.com,true
+amrit-singh,loop-health,Amrit Singh,Co-Founder,Co-founder of Loop Health,,,,unverified,https://www.loophealth.com,true
+tarun-bhambra,orange-health-labs,Tarun Bhambra,Co-Founder,Co-founder of Orange Health Labs (YC S20),,,,unverified,https://www.orangehealth.in,true
+dhruv-gupta,orange-health-labs,Dhruv Gupta,Co-Founder,Co-founder of Orange Health Labs|Previously worked at Practo,,Practo,,unverified,https://www.orangehealth.in,true
+prashant-warier,qure-ai,Prashant Warier,Co-Founder & CEO,Co-founder and CEO of medical AI startup Qure.ai,,,,unverified,https://www.qure.ai,true
+tathagato-rai-dastidar,sigtuple,Tathagato Rai Dastidar,Co-Founder & CEO,Co-founder and CEO of AI digital microscopy startup SigTuple,,,,unverified,https://sigtuple.com,true
+geetha-manjunath,niramai,Geetha Manjunath,"Founder, CEO & CTO","Founder, CEO & CTO of AI breast cancer screening startup Niramai",IISc Bengaluru,,,unverified,https://www.niramai.com|https://en.wikipedia.org/wiki/Niramai_Health_Analytix,true
+mudit-dandwate,dozee,Mudit Dandwate,Co-Founder & CEO,Co-founder and CEO of contactless patient monitoring startup Dozee,IIT Bombay,,,unverified,https://www.dozee.health,true
+gaurav-parchani,dozee,Gaurav Parchani,Co-Founder & CTO,Co-founder and CTO of Dozee,IIT Indore,,,unverified,https://www.dozee.health,true
+ravish-naresh,khatabook,Ravish Naresh,Co-Founder & CEO,Co-founder and CEO of Khatabook (YC S18)|Previously co-founded Housing.com|IIT Bombay alumnus,IIT Bombay,Housing.com,,unverified,https://khatabook.com,true
+jaideep-poonia,khatabook,Jaideep Poonia,Co-Founder,Co-founder of Khatabook|IIT Bombay alumnus,IIT Bombay,,,unverified,https://khatabook.com,true
+vijay-rayapati,atomicwork,Vijay Rayapati,Co-Founder & CEO,Co-founder and CEO of agentic ITSM platform Atomicwork,,,,unverified,https://www.atomicwork.com,true
+kiran-darisi,atomicwork,Kiran Darisi,Co-Founder & CTO,Co-founder of Atomicwork|Previously co-founded Freshworks,,Freshworks,,unverified,https://www.atomicwork.com,true
+srikrishnan-ganesan,rocketlane,Srikrishnan Ganesan,Co-Founder & CEO,Co-founder and CEO of Rocketlane,,,,unverified,https://www.rocketlane.com,true
+vignesh-girishankar,rocketlane,Vignesh Girishankar,Co-Founder,Co-founder of Rocketlane,,,,unverified,https://www.rocketlane.com,true
+srikrishna-swaminathan,factors-ai,Srikrishna Swaminathan,Co-Founder & CEO,Co-founder and CEO of marketing analytics platform Factors.ai,,,,unverified,https://www.factors.ai,true
+siva-rajamani,everstage,Siva Rajamani,Co-Founder & CEO,Co-founder and CEO of sales commission SaaS Everstage,,,,unverified,https://www.everstage.com,true
+vivek-suriyamoorthy,everstage,Vivek Suriyamoorthy,Co-Founder & CTO,Co-founder and CTO of Everstage,,,,unverified,https://www.everstage.com,true
+prabhu-ramachandran,facilio,Prabhu Ramachandran,Co-Founder & CEO,Co-founder and CEO of IoT property operations SaaS Facilio,,,,unverified,https://facilio.com,true
+arvind-parthiban,superops-ai,Arvind Parthiban,Co-Founder & CEO,Co-founder and CEO of SuperOps,,,,unverified,https://superops.com,true
+jayakumar-karumbasalam,superops-ai,Jayakumar Karumbasalam,Co-Founder & CTO,Co-founder of SuperOps,,,,unverified,https://superops.com,true
+suresh-sambandam,kissflow,Suresh Sambandam,Founder & CEO,Founder and CEO of low-code SaaS platform Kissflow,,,,unverified,https://kissflow.com,true
+jayant-paleti,darwinbox,Jayant Paleti,Co-Founder,Co-founder of enterprise HR platform Darwinbox,,,,unverified,https://darwinbox.com,true
+chaitanya-peddi,darwinbox,Chaitanya Peddi,Co-Founder,Co-founder of Darwinbox,,,,unverified,https://darwinbox.com,true
+vijay-yalamanchili,keka,Vijay Yalamanchili,Founder & CEO,Founder and CEO of Hyderabad HR SaaS Keka,,,,unverified,https://www.keka.com,true
+sreedhar-peddineni,gtm-buddy,Sreedhar Peddineni,Founder & CEO,Founder of GTM Buddy|Previously co-founded Gainsight,,Gainsight,,unverified,https://gtmbuddy.ai,true
+suyash-singh,galaxeye,Suyash Singh,Co-Founder & CEO,Co-founder and CEO of GalaxEye Space|Spun out of IIT Madras student Hyperloop team,IIT Madras,,,unverified,https://www.galaxeye.space,true
+adrian-schmidt,sarla-aviation,Adrian Schmidt,Co-Founder & CEO,Co-founder and CEO of eVTOL startup Sarla Aviation|Previously worked at Lilium,,Lilium,,unverified,https://www.sarla-aviation.com,true
+rakesh-gaonkar,sarla-aviation,Rakesh Gaonkar,Co-Founder & CTO,Co-founder of Sarla Aviation,,,,unverified,https://www.sarla-aviation.com,true
+arun-vinayak,exponent-energy,Arun Vinayak,Co-Founder & CEO,Co-founder and CEO of Exponent Energy|Former Chief Product Officer at Ather Energy,IIT Madras,Ather Energy,,unverified,https://www.exponent.energy,true
+sanjay-byalal,exponent-energy,Sanjay Byalal,Co-Founder,Co-founder of Exponent Energy|Previously at Ather Energy,,Ather Energy,,unverified,https://www.exponent.energy,true
+akshay-shekhar,kazam,Akshay Shekhar,Co-Founder & CEO,Co-founder and CEO of EV charging software platform Kazam,,,,unverified,https://kazam.energy,true
+vaibhav-tyagi,kazam,Vaibhav Tyagi,Co-Founder & CTO,Co-founder and CTO of Kazam,,,,unverified,https://kazam.energy,true
+dev-arora,alt-mobility,Dev Arora,Co-Founder & CEO,Co-founder and CEO of EV fleet leasing platform Alt Mobility,,,,unverified,https://www.alt-mobility.com,true
+pulkit-khurana,battery-smart,Pulkit Khurana,Co-Founder,Co-founder of EV battery-swapping network Battery Smart,,,,unverified,https://www.batterysmart.in,true
+siddharth-sikka,battery-smart,Siddharth Sikka,Co-Founder,Co-founder of Battery Smart,,,,unverified,https://www.batterysmart.in,true
+sangeet-kumar,addverb,Sangeet Kumar,Co-Founder & CEO,Co-founder and CEO of warehouse robotics company Addverb Technologies,,,,unverified,https://addverb.com,true
+nikhil-ramaswamy,cynlr,Nikhil Ramaswamy,Co-Founder & CEO,Co-founder and CEO of robotics vision startup CynLr,,,,unverified,https://www.cynlr.com,true
+srinath-ravichandran,agnikul,Srinath Ravichandran,Co-Founder & CEO,Co-founder and CEO of space launch startup AgniKul Cosmos,,,,unverified,https://agnikul.in,true
+moin-spm,agnikul,Moin SPM,Co-Founder & COO,Co-founder and COO of AgniKul Cosmos,,,,unverified,https://agnikul.in,true
+awais-ahmed,pixxel,Awais Ahmed,Co-Founder & CEO,Co-founder and CEO of hyperspectral satellite startup Pixxel|BITS Pilani alumnus,BITS Pilani,,,unverified,https://www.pixxel.space|https://en.wikipedia.org/wiki/Pixxel,true
+kshitij-khandelwal,pixxel,Kshitij Khandelwal,Co-Founder & CTO,Co-founder and CTO of Pixxel|BITS Pilani alumnus,BITS Pilani,,,unverified,https://www.pixxel.space|https://en.wikipedia.org/wiki/Pixxel,true
+vipul-singh,aereo,Vipul Singh,Co-Founder & CEO,Co-founder and CEO of Aereo (Aarav Unmanned Systems)|IIT Kanpur alumnus,IIT Kanpur,,,unverified,https://www.aereo.io,true
+rishabh-goel,credgenics,Rishabh Goel,Co-Founder & CEO,Co-founder and CEO of Credgenics,,,,unverified,https://www.credgenics.com,true
+ankit-dudeja,gokwik,Ankit Dudeja,Co-Founder,Co-founder of e-commerce checkout SaaS GoKwik,,,,unverified,https://www.gokwik.co,true
+varun-gupta-gokwik,gokwik,Varun Gupta,Co-Founder,Co-founder of GoKwik,,,,unverified,https://www.gokwik.co,true
+apurv-agrawal,squadstack,Apurv Agrawal,Co-Founder & CEO,Co-founder and CEO of AI voice sales platform SquadStack,,,,unverified,https://www.squadstack.ai,true
+vikas-gulati,squadstack,Vikas Gulati,Co-Founder & CTO,Co-founder and CTO of SquadStack,,,,unverified,https://www.squadstack.ai,true
+mohit-kumar,ultrahuman,Mohit Kumar,Co-Founder & CEO,Co-founder and CEO of Ultrahuman,,,,unverified,https://www.ultrahuman.com,true
+vatsal-singhal,ultrahuman,Vatsal Singhal,Co-Founder & CTO,Co-founder of Ultrahuman,,,,unverified,https://www.ultrahuman.com,true
+pranav-goel,porter,Pranav Goel,Co-Founder & CEO,Co-founder and CEO of intra-city logistics platform Porter|IIT Kharagpur alumnus,IIT Kharagpur,,,unverified,https://porter.in,true
+ranjan-reddy,bureau-id,Ranjan Reddy,Founder & CEO,Founder and CEO of identity decisioning platform Bureau,,,,unverified,https://www.bureau.id,true
+ashok-hariharan,idfy,Ashok Hariharan,Co-Founder & CEO,Co-founder and CEO of identity verification platform IDfy,,,,unverified,https://www.idfy.com,true
+swapnil-shah,freight-tiger,Swapnil Shah,Founder & CEO,Founder and CEO of logistics SaaS Freight Tiger,,,,unverified,https://www.freighttiger.com,true
+deepanshu-arora,toddle,Deepanshu Arora,Co-Founder & CEO,Co-founder and CEO of edtech SaaS Toddle,,,,unverified,https://www.toddleapp.com,true
+sanket-shah,invideo,Sanket Shah,Founder & CEO,Founder and CEO of AI video creation platform InVideo,,,,unverified,https://invideo.io,true
+prashant-mahajan,zeda-io,Prashant Mahajan,Founder & CEO,Founder and CEO of product intelligence SaaS Zeda.io,,,,unverified,https://zeda.io,true
+parth-garg,vance,Parth Garg,Founder & CEO,Founder of YC W22 cross-border fintech Vance (Aspora),,,,unverified,https://www.ycombinator.com/companies/aspora,true
+ganesh-gopalan,gnani-ai,Ganesh Gopalan,Co-Founder & CEO,Co-founder and CEO of conversational AI platform Gnani.ai,,,,unverified,https://www.gnani.ai,true
+ananth-nagaraj,gnani-ai,Ananth Nagaraj,Co-Founder & CTO,Co-founder and CTO of Gnani.ai,,,,unverified,https://www.gnani.ai,true
+ravi-ravulaparthi,qapita,Ravi Ravulaparthi,Co-Founder & CEO,Co-founder and CEO of cap table & ESOP SaaS Qapita,,,,unverified,https://www.qapita.com,true
+sachin-jain,requestly,Sachin Jain,Founder & CEO,"Founder of Requestly (YC W22), open-source HTTP debugging tool",,,,unverified,https://requestly.com,true
+paras-chopra,wingify,Paras Chopra,Founder & Chairman,Founder of Wingify (VWO)|Built a globally profitable SaaS from Delhi,Delhi Technological University,,,unverified,https://wingify.com,true
+sparsh-gupta,wingify,Sparsh Gupta,Co-Founder & CEO,Co-founder and CEO of Wingify (VWO),,,,unverified,https://wingify.com,true
+mansi-jain,digitalpaani,Mansi Jain,Founder,Founder of water-tech automation platform DigitalPaani,,,,unverified,https://www.digitalpaani.com,false
+ezhil-subbian,string-bio,Ezhil Subbian,Co-Founder & CEO,Co-founder and CEO of climate-biotech startup String Bio,,,,unverified,https://www.stringbio.com,false
+binny-gill,kognitos,Binny Gill,Founder & CEO,Founder and CEO of Kognitos,,,,unverified,https://www.kognitos.com,true
+madhusudanan-r,m2p-fintech,Madhusudanan R.,Co-Founder & CEO,Co-founder and CEO of banking API platform M2P Fintech,,,,unverified,https://m2pfintech.com,true
+jaspreet-singh,druva,Jaspreet Singh,Founder & CEO,Founder and CEO of cloud data protection company Druva,,,,unverified,https://www.druva.com|https://en.wikipedia.org/wiki/Druva,true
+milind-borate,druva,Milind Borate,Co-Founder & CTO,Co-founder and CTO of Druva,,,,unverified,https://www.druva.com|https://en.wikipedia.org/wiki/Druva,true
+samir-bodas,icertis,Samir Bodas,Co-Founder & CEO,Co-founder and CEO of contract intelligence SaaS Icertis,,,,unverified,https://www.icertis.com|https://en.wikipedia.org/wiki/Icertis,true
+monish-darda,icertis,Monish Darda,Co-Founder & CTO,Co-founder and CTO of Icertis,,,,unverified,https://www.icertis.com|https://en.wikipedia.org/wiki/Icertis,true
+krishna-depura,mindtickle,Krishna Depura,Co-Founder & CEO,Co-founder and CEO of Mindtickle,,,,unverified,https://www.mindtickle.com,true
+deepak-diwakar,mindtickle,Deepak Diwakar,Co-Founder,Co-founder of Mindtickle,,,,unverified,https://www.mindtickle.com,true
+kedar-kulkarni,hyperverge,Kedar Kulkarni,Co-Founder & CEO,Co-founder and CEO of HyperVerge|IIT Madras alumnus,IIT Madras,,,unverified,https://hyperverge.co,true
+saikiran-chandha,hyperverge,Saikiran Chandha,Co-Founder,Co-founder of HyperVerge|IIT Madras alumnus,IIT Madras,,,unverified,https://hyperverge.co,true
+raghu-ravinutala,yellow-ai,Raghu Ravinutala,Co-Founder & CEO,Co-founder and CEO of Yellow.ai,,,,unverified,https://yellow.ai|https://en.wikipedia.org/wiki/Yellow.ai,true
+rashid-khan,yellow-ai,Rashid Khan,Co-Founder & CPO,Co-founder and CPO of Yellow.ai,,,,unverified,https://yellow.ai|https://en.wikipedia.org/wiki/Yellow.ai,true
+nishit-aggarwal,wiom,Nishit Aggarwal,Co-Founder,Co-founder of home broadband startup Wiom,,,,unverified,https://www.wiom.in,true
+ishan-sharma-dubpro,dubpro-ai,Ishan Sharma,Co-Founder,Co-founder of AI video dubbing startup Dubpro.ai,,,,unverified,https://dubpro.ai,false
+abhay-agarwal-coc,clinics-on-cloud,Abhay Agarwal,Founder,Founder of Clinics On Cloud,,,,unverified,https://clinicsoncloud.com,false
+suraj-ossus,ossus-biorenewables,Suraj Ghosh,Co-Founder,Co-founder of Ossus Biorenewables (needs verification),,,,unverified,https://www.ossusbio.com,false
+pulkit-peppermint,peppermint-robotics,Runal Dahiwade,Co-Founder,Co-founder of Peppermint Robotics (needs verification),,,,unverified,https://www.peppermintrobotics.com,false

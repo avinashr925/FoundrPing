@@ -1,0 +1,21 @@
+# Configurable weights for FoundrPing founder ranking
+# Must sum to 1.00 for normalized 0-100 total score interpretation.
+weights:
+  semantic_similarity: 0.32
+  skill_overlap: 0.28
+  warm_path_overlap: 0.16
+  role_fit: 0.14
+  startup_quality: 0.10
+
+# Sub-component weights inside warm_path_overlap (normalized internally)
+warm_path_bonuses:
+  shared_college: 0.45
+  shared_city: 0.30
+  interest_sector_match: 0.25
+
+# Quality signals bonus inside startup_quality
+quality_bonuses:
+  verified: 0.35
+  engineering_led: 0.30
+  has_hiring_url: 0.20
+  has_traction_signal: 0.15

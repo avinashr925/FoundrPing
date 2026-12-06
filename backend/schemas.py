@@ -1,0 +1,156 @@
+"""Pydantic schemas for request/response validation."""
+
+from typing import Any, Dict, List, Literal, Optional
+from pydantic import BaseModel, Field
+
+
+class ProjectItem(BaseModel):
+    name: str
+    description: str = ""
+    tech_stack: List[str] = Field(default_factory=list)
+
+
+class UserProfilePayload(BaseModel):
+    name: str = Field(..., min_length=1, max_length=200)
+    college: Optional[str] = Field(default=None, max_length=200)
+    degree: Optional[str] = Field(default=None, max_length=150)
+    grad_year: Optional[int] = Field(default=None, ge=1990, le=2035)
+    skills: List[str] = Field(default_factory=list)
+    interests: List[str] = Field(default_factory=list)
+    target_roles: List[str] = Field(default_factory=list)
+    projects: List[ProjectItem] = Field(default_factory=list)
+    past_experience: List[str] = Field(default_factory=list)
+    preferred_cities: List[str] = Field(default_factory=list)
+    raw_summary: Optional[str] = None
+    persist_opt_in: bool = False
+
+
+class ParsedCVResponse(BaseModel):
+    extracted: UserProfilePayload
+    extraction_notes: List[str] = Field(default_factory=list)
+    filename: Optional[str] = None
+
+
+class StartupOut(BaseModel):
+    id: str
+    name: str
+    website: str
+    one_liner: str
+    sector: str
+    stack_tags: List[str]
+    city: str
+    founded_year: Optional[int]
+    stage: str
+    hiring_url: Optional[str]
+    target_roles: List[str]
+    fit_rationale: str
+    quality_signals: Dict[str, Any]
+    source_urls: List[str]
+    last_verified_at: Optional[str]
+    verified: bool
+
+
+class EmailCandidateOut(BaseModel):
+    email: str
+    pattern: str
+    confidence: str
+    reason: str = ""
+
+
+class FounderOut(BaseModel):
+    id: str
+    startup_id: str
+    name: str
+    role: str
+    bio_facts: List[str]
+    education: List[str]
+    past_companies: List[str]
+    public_profile_url: Optional[str]
+    email_status: str
+    email_candidates: List[EmailCandidateOut]
+    source_urls: List[str]
+    verified: bool
+    startup: StartupOut
+
+
+class ScoreBreakdown(BaseModel):
+    semantic_similarity: float
+    skill_overlap: float
+    warm_path_overlap: float
+    role_fit: float
+    startup_quality: float
+    total_score: float
+    scorer_backend: str
+
+
+class MatchedFounderOut(BaseModel):
+    founder: FounderOut
+    score_breakdown: ScoreBreakdown
+    why_this_person: List[str]
+    warm_path_hints: List[str]
+    common_ground: List[str]
+
+
+class GenerateEmailsRequest(BaseModel):
+    founder_ids: List[str] = Field(..., min_length=1, max_length=20)
+    tone: Literal["friendly", "formal", "concise"] = "friendly"
+    use_ollama: bool = False
+
+
+class EmailUpdateRequest(BaseModel):
+    subject: str = Field(..., min_length=1, max_length=300)
+    body: str = Field(..., min_length=10, max_length=5000)
+    status: Optional[Literal["Drafted", "Test-sent", "Marked as sent"]] = None
+
+
+class GeneratedEmailOut(BaseModel):
+    id: str
+    founder_id: str
+    founder_name: str
+    startup_name: str
+    subject: str
+    body: str
+    tone: str
+    facts_used: List[str]
+    validation_passed: bool
+    validation_warnings: List[str]
+    word_count: int
+    generator_mode: str
+    status: str
+    best_email_candidate: Optional[EmailCandidateOut] = None
+
+
+class OutreachCreateRequest(BaseModel):
+    founder_id: str
+    email_subject: Optional[str] = None
+    email_body: Optional[str] = None
+    status: Literal["Drafted", "Sent", "Replied", "Follow-up due", "Closed"] = "Drafted"
+    notes: str = ""
+    last_contacted_date: Optional[str] = None
+    next_followup_date: Optional[str] = None
+    match_score: Optional[float] = None
+
+
+class OutreachUpdateRequest(BaseModel):
+    status: Optional[Literal["Drafted", "Sent", "Replied", "Follow-up due", "Closed"]] = None
+    notes: Optional[str] = None
+    last_contacted_date: Optional[str] = None
+    next_followup_date: Optional[str] = None
+    email_subject: Optional[str] = None
+    email_body: Optional[str] = None
+
+
+class OutreachItemOut(BaseModel):
+    id: str
+    founder_id: str
+    founder_name: str
+    startup_name: str
+    email_subject: Optional[str]
+    email_body: Optional[str]
+    status: str
+    notes: str
+    last_contacted_date: Optional[str]
+    next_followup_date: Optional[str]
+    match_score: Optional[float]
+    followup_suggested: bool = False
+    suggested_followup_template: Optional[str] = None

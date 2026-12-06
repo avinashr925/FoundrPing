@@ -1,0 +1,782 @@
+"""FoundrPing FastAPI backend + static frontend server."""
+
+import csv
+import io
+import uuid
+from contextlib import asynccontextmanager
+from datetime import date, datetime, timedelta
+from pathlib import Path
+from typing import Optional
+
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+from sqlalchemy.orm import Session, joinedload
+
+from backend.config import (
+    ALLOWED_CV_EXTENSIONS,
+    MAX_CV_UPLOAD_BYTES,
+    OLLAMA_URL,
+)
+from backend.database import Base, SessionLocal, engine, get_db
+from backend.models import Founder, GeneratedEmail, OutreachItem, Startup, UserProfile
+from backend.schemas import (
+    EmailCandidateOut,
+    EmailUpdateRequest,
+    GeneratedEmailOut,
+    GenerateEmailsRequest,
+    OutreachCreateRequest,
+    OutreachItemOut,
+    OutreachUpdateRequest,
+    ParsedCVResponse,
+    ProjectItem,
+    ScoreBreakdown,
+    UserProfilePayload,
+)
+from backend.services.cv_parser import (
+    extract_text_from_bytes,
+    get_sample_profile,
+    parse_cv_text,
+)
+from backend.services.email_generator import generate_grounded_email
+from backend.services.email_validator import validate_email
+from backend.services.mailer import send_test_email_to_self, smtp_is_configured
+from backend.services.matcher import rank_founders, to_founder_out
+from data_pipeline.load_db import load_database
+from email_finder.finder import verify_founder_emails
+
+ROOT_DIR = Path(__file__).resolve().parent.parent
+FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    Base.metadata.create_all(bind=engine)
+    db = SessionLocal()
+    try:
+        if db.query(Startup).count() == 0:
+            load_database()
+    finally:
+        db.close()
+    yield
+
+
+app = FastAPI(
+    title="FoundrPing API",
+    description="Zero-budget, grounded founder cold-outreach platform for SWE students in India.",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+def _get_session_id(x_session_id: Optional[str] = Header(default=None)) -> str:
+    if x_session_id and x_session_id.strip():
+        return x_session_id.strip()[:64]
+    return "default-session"
+
+
+def _db_profile_to_payload(row: UserProfile) -> UserProfilePayload:
+    projects = [ProjectItem(**p) for p in (row.projects or [])]
+    return UserProfilePayload(
+        name=row.name,
+        college=row.college,
+        degree=row.degree,
+        grad_year=row.grad_year,
+        skills=list(row.skills or []),
+        interests=list(row.interests or []),
+        target_roles=list(row.target_roles or []),
+        projects=projects,
+        past_experience=list(row.past_experience or []),
+        preferred_cities=list(row.preferred_cities or []),
+        raw_summary=row.raw_summary,
+        persist_opt_in=bool(row.persist_opt_in),
+    )
+
+
+def _get_confirmed_profile(db: Session, session_id: str) -> UserProfilePayload | None:
+    row = db.get(UserProfile, session_id)
+    if not row or not row.confirmed:
+        return None
+    return _db_profile_to_payload(row)
+
+
+def _best_candidate(founder: Founder) -> EmailCandidateOut | None:
+    cands = founder.email_candidates or []
+    if not cands:
+        return None
+    return EmailCandidateOut(**cands[0])
+
+
+def _followup_template(founder_name: str, startup_name: str, subject: str | None) -> str:
+    first = founder_name.strip().split()[0] if founder_name.strip() else "there"
+    subj_ref = f" regarding '{subject}'" if subject else ""
+    return (
+        f"Hi {first},\n\n"
+        f"Just floating my note{subj_ref} back to the top of your inbox in case it got buried. "
+        f"I'd still love 10-15 minutes to learn how your engineering team at {startup_name} is approaching current priorities.\n\n"
+        f"Either way, wishing you and the team a great week!"
+    )
+
+
+def _to_outreach_out(item: OutreachItem) -> OutreachItemOut:
+    today_str = date.today().isoformat()
+    followup_suggested = False
+    if item.status == "Sent":
+        if item.next_followup_date and item.next_followup_date <= today_str:
+            followup_suggested = True
+        elif item.last_contacted_date:
+            try:
+                contacted = date.fromisoformat(item.last_contacted_date)
+                if (date.today() - contacted).days >= 5:
+                    followup_suggested = True
+            except ValueError:
+                pass
+    elif item.status == "Follow-up due":
+        followup_suggested = True
+
+    return OutreachItemOut(
+        id=item.id,
+        founder_id=item.founder_id,
+        founder_name=item.founder_name,
+        startup_name=item.startup_name,
+        email_subject=item.email_subject,
+        email_body=item.email_body,
+        status=item.status,
+        notes=item.notes or "",
+        last_contacted_date=item.last_contacted_date,
+        next_followup_date=item.next_followup_date,
+        match_score=item.match_score,
+        followup_suggested=followup_suggested,
+        suggested_followup_template=_followup_template(item.founder_name, item.startup_name, item.email_subject)
+        if followup_suggested
+        else None,
+    )
+
+
+class TextParseRequest(BaseModel):
+    raw_text: str
+
+
+class RegenerateRequest(BaseModel):
+    tone: str = "friendly"
+    use_ollama: bool = False
+
+
+class EmailFinderRequest(BaseModel):
+    founder_id: Optional[str] = None
+    founder_name: str
+    website: str
+    check_public_page: bool = True
+
+
+@app.get("/api/health")
+def health(db: Session = Depends(get_db)):
+    total_startups = db.query(Startup).count()
+    verified_startups = db.query(Startup).filter(Startup.verified.is_(True)).count()
+    total_founders = db.query(Founder).count()
+    verified_founders = db.query(Founder).filter(Founder.verified.is_(True)).count()
+    return {
+        "status": "ok",
+        "startups_total": total_startups,
+        "startups_verified": verified_startups,
+        "founders_total": total_founders,
+        "founders_verified": verified_founders,
+        "smtp_test_send_enabled": smtp_is_configured(),
+        "real_founder_send_enabled": False,
+        "ollama_enabled": bool(OLLAMA_URL),
+        "storage_note": "SQLite DB is seeded on startup; session profiles and outreach tracking are keyed by browser session ID (ephemeral on free Hugging Face Spaces restarts).",
+    }
+
+
+@app.get("/api/profile/sample", response_model=UserProfilePayload)
+def sample_profile():
+    return get_sample_profile()
+
+
+@app.post("/api/profile/parse", response_model=ParsedCVResponse)
+async def parse_cv(
+    file: Optional[UploadFile] = File(default=None),
+    raw_text: Optional[str] = None,
+):
+    if file is not None:
+        ext = Path(file.filename or "").suffix.lower()
+        if ext not in ALLOWED_CV_EXTENSIONS:
+            raise HTTPException(status_code=400, detail="Only .pdf and .docx CV files are supported.")
+        content = await file.read()
+        if len(content) > MAX_CV_UPLOAD_BYTES:
+            raise HTTPException(status_code=400, detail="CV file exceeds 5 MB limit.")
+        if not content:
+            raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+        try:
+            text = extract_text_from_bytes(content, file.filename or f"resume{ext}")
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=f"Could not parse file: {exc}")
+        extracted, notes = parse_cv_text(text)
+        return ParsedCVResponse(extracted=extracted, extraction_notes=notes, filename=file.filename)
+
+    if raw_text and raw_text.strip():
+        extracted, notes = parse_cv_text(raw_text)
+        return ParsedCVResponse(extracted=extracted, extraction_notes=notes, filename=None)
+
+    raise HTTPException(status_code=400, detail="Upload a PDF/DOCX file or pass raw_text.")
+
+
+@app.post("/api/profile/parse-text", response_model=ParsedCVResponse)
+def parse_cv_raw_text(payload: TextParseRequest):
+    if not payload.raw_text.strip():
+        raise HTTPException(status_code=400, detail="raw_text cannot be empty.")
+    extracted, notes = parse_cv_text(payload.raw_text)
+    return ParsedCVResponse(extracted=extracted, extraction_notes=notes, filename=None)
+
+
+@app.get("/api/profile", response_model=UserProfilePayload)
+def get_profile(
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    profile = _get_confirmed_profile(db, session_id)
+    if not profile:
+        raise HTTPException(status_code=404, detail="No confirmed profile found for this session.")
+    return profile
+
+
+@app.post("/api/profile/confirm", response_model=UserProfilePayload)
+def confirm_profile(
+    payload: UserProfilePayload,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    row = db.get(UserProfile, session_id)
+    if row is None:
+        row = UserProfile(session_id=session_id)
+        db.add(row)
+    row.name = payload.name.strip()
+    row.college = payload.college.strip() if payload.college else None
+    row.degree = payload.degree.strip() if payload.degree else None
+    row.grad_year = payload.grad_year
+    row.skills = [s.strip() for s in payload.skills if s.strip()]
+    row.interests = [i.strip() for i in payload.interests if i.strip()]
+    row.target_roles = [r.strip() for r in payload.target_roles if r.strip()]
+    row.projects = [p.model_dump() for p in payload.projects if p.name.strip()]
+    row.past_experience = [e.strip() for e in payload.past_experience if e.strip()]
+    row.preferred_cities = [c.strip() for c in payload.preferred_cities if c.strip()]
+    row.raw_summary = payload.raw_summary
+    row.persist_opt_in = payload.persist_opt_in
+    row.confirmed = True
+    db.commit()
+    db.refresh(row)
+    return _db_profile_to_payload(row)
+
+
+@app.delete("/api/profile")
+def clear_session_data(
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    db.query(GeneratedEmail).filter(GeneratedEmail.session_id == session_id).delete()
+    db.query(OutreachItem).filter(OutreachItem.session_id == session_id).delete()
+    db.query(UserProfile).filter(UserProfile.session_id == session_id).delete()
+    db.commit()
+    return {"cleared": True}
+
+
+@app.get("/api/filters")
+def get_filters(db: Session = Depends(get_db)):
+    startups = db.query(Startup).filter(Startup.verified.is_(True)).all()
+    sectors = sorted({s.sector for s in startups})
+    cities = sorted({s.city for s in startups})
+    stages = ["Seed", "Series A", "Series B", "Series C"]
+    stack_counts: dict[str, int] = {}
+    for s in startups:
+        for t in (s.stack_tags or []):
+            stack_counts[t] = stack_counts.get(t, 0) + 1
+    top_stacks = [k for k, _ in sorted(stack_counts.items(), key=lambda x: -x[1])[:25]]
+    return {"sectors": sectors, "cities": cities, "stages": stages, "stacks": top_stacks}
+
+
+@app.get("/api/founders")
+def list_founders(
+    sector: Optional[str] = None,
+    city: Optional[str] = None,
+    stage: Optional[str] = None,
+    stack: Optional[str] = None,
+    q: Optional[str] = None,
+    include_unverified: bool = False,
+    sort: str = Query(default="match", pattern="^(match|name|stage)$"),
+    limit: int = Query(default=100, ge=1, le=250),
+    offset: int = Query(default=0, ge=0),
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    founders = db.query(Founder).options(joinedload(Founder.startup)).all()
+    profile = _get_confirmed_profile(db, session_id)
+
+    if profile is not None:
+        ranked = rank_founders(profile, founders, include_unverified=include_unverified)
+    else:
+        filtered_raw = [f for f in founders if include_unverified or (f.verified and f.startup.verified)]
+        ranked = [
+            {
+                "founder": to_founder_out(f),
+                "score_breakdown": ScoreBreakdown(
+                    semantic_similarity=0.0,
+                    skill_overlap=0.0,
+                    warm_path_overlap=0.0,
+                    role_fit=0.0,
+                    startup_quality=80.0 if f.verified else 30.0,
+                    total_score=0.0,
+                    scorer_backend="unprofiled",
+                ),
+                "why_this_person": [f.startup.fit_rationale],
+                "warm_path_hints": [],
+                "common_ground": [],
+            }
+            for f in filtered_raw
+        ]
+
+    def _matches_filters(item) -> bool:
+        f_obj = item.founder if hasattr(item, "founder") else item["founder"]
+        s_obj = f_obj.startup
+        if sector and s_obj.sector.lower() != sector.lower():
+            return False
+        if city and s_obj.city.lower() != city.lower():
+            return False
+        if stage and s_obj.stage.lower() != stage.lower():
+            return False
+        if stack and not any(stack.lower() == t.lower() for t in s_obj.stack_tags):
+            return False
+        if q:
+            ql = q.lower().strip()
+            hay = " ".join([
+                f_obj.name,
+                f_obj.role,
+                s_obj.name,
+                s_obj.one_liner,
+                s_obj.sector,
+                s_obj.city,
+                " ".join(s_obj.stack_tags),
+            ]).lower()
+            if ql not in hay:
+                return False
+        return True
+
+    filtered = [item for item in ranked if _matches_filters(item)]
+    if sort == "name":
+        filtered.sort(key=lambda it: (it.founder.name if hasattr(it, "founder") else it["founder"].name))
+    elif sort == "stage":
+        stage_order = {"Seed": 0, "Series A": 1, "Series B": 2, "Series C": 3}
+        filtered.sort(
+            key=lambda it: stage_order.get(
+                (it.founder.startup.stage if hasattr(it, "founder") else it["founder"].startup.stage), 9
+            )
+        )
+
+    total = len(filtered)
+    page = filtered[offset : offset + limit]
+    return {"total": total, "has_profile": profile is not None, "items": page}
+
+
+@app.get("/api/founders/{founder_id}")
+def get_founder_detail(
+    founder_id: str,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == founder_id).first()
+    if not founder:
+        raise HTTPException(status_code=404, detail="Founder not found.")
+
+    profile = _get_confirmed_profile(db, session_id)
+    if profile is not None:
+        ranked = rank_founders(profile, [founder], include_unverified=True)
+        if ranked:
+            return ranked[0]
+
+    return {
+        "founder": to_founder_out(founder),
+        "score_breakdown": ScoreBreakdown(
+            semantic_similarity=0.0,
+            skill_overlap=0.0,
+            warm_path_overlap=0.0,
+            role_fit=0.0,
+            startup_quality=80.0 if founder.verified else 30.0,
+            total_score=0.0,
+            scorer_backend="unprofiled",
+        ),
+        "why_this_person": [founder.startup.fit_rationale],
+        "warm_path_hints": [],
+        "common_ground": [],
+    }
+
+
+def _to_email_out(row: GeneratedEmail, founder: Founder) -> GeneratedEmailOut:
+    return GeneratedEmailOut(
+        id=row.id,
+        founder_id=row.founder_id,
+        founder_name=founder.name,
+        startup_name=founder.startup.name,
+        subject=row.subject,
+        body=row.body,
+        tone=row.tone,
+        facts_used=list(row.facts_used or []),
+        validation_passed=bool(row.validation_passed),
+        validation_warnings=list(row.validation_warnings or []),
+        word_count=row.word_count,
+        generator_mode=row.generator_mode,
+        status=row.status,
+        best_email_candidate=_best_candidate(founder),
+    )
+
+
+@app.post("/api/emails/generate", response_model=list[GeneratedEmailOut])
+def generate_emails(
+    payload: GenerateEmailsRequest,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    profile = _get_confirmed_profile(db, session_id)
+    if not profile:
+        raise HTTPException(status_code=400, detail="Confirm your student profile before generating emails.")
+
+    founders = (
+        db.query(Founder)
+        .options(joinedload(Founder.startup))
+        .filter(Founder.id.in_(payload.founder_ids))
+        .all()
+    )
+    by_id = {f.id: f for f in founders}
+
+    results: list[GeneratedEmailOut] = []
+    for fid in payload.founder_ids:
+        founder = by_id.get(fid)
+        if not founder:
+            continue
+        gen = generate_grounded_email(
+            profile,
+            founder,
+            founder.startup,
+            tone=payload.tone,
+            use_ollama=payload.use_ollama,
+        )
+        val = gen["validation"]
+
+        existing = (
+            db.query(GeneratedEmail)
+            .filter(GeneratedEmail.session_id == session_id, GeneratedEmail.founder_id == fid)
+            .first()
+        )
+        if existing is None:
+            existing = GeneratedEmail(id=str(uuid.uuid4()), session_id=session_id, founder_id=fid)
+            db.add(existing)
+
+        existing.subject = gen["subject"]
+        existing.body = gen["body"]
+        existing.tone = payload.tone
+        existing.facts_used = gen["facts_used"]
+        existing.validation_passed = val.passed
+        existing.validation_warnings = val.warnings
+        existing.word_count = val.word_count
+        existing.generator_mode = gen["generator_mode"]
+        existing.status = "Drafted"
+        db.commit()
+        db.refresh(existing)
+        results.append(_to_email_out(existing, founder))
+
+    return results
+
+
+@app.get("/api/emails", response_model=list[GeneratedEmailOut])
+def list_emails(
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    rows = db.query(GeneratedEmail).filter(GeneratedEmail.session_id == session_id).all()
+    out: list[GeneratedEmailOut] = []
+    for r in rows:
+        founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == r.founder_id).first()
+        if founder:
+            out.append(_to_email_out(r, founder))
+    return out
+
+
+@app.put("/api/emails/{email_id}", response_model=GeneratedEmailOut)
+def update_email(
+    email_id: str,
+    payload: EmailUpdateRequest,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    row = db.get(GeneratedEmail, email_id)
+    if not row or row.session_id != session_id:
+        raise HTTPException(status_code=404, detail="Generated email not found.")
+    founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == row.founder_id).first()
+    if not founder:
+        raise HTTPException(status_code=404, detail="Founder not found.")
+
+    profile = _get_confirmed_profile(db, session_id) or get_sample_profile()
+    val = validate_email(
+        payload.subject,
+        payload.body,
+        profile,
+        founder,
+        founder.startup,
+        facts_used=list(row.facts_used or []),
+    )
+    row.subject = payload.subject.strip()
+    row.body = payload.body.strip()
+    row.validation_passed = val.passed
+    row.validation_warnings = val.warnings
+    row.word_count = val.word_count
+    if payload.status:
+        row.status = payload.status
+    db.commit()
+    db.refresh(row)
+    return _to_email_out(row, founder)
+
+
+@app.post("/api/emails/{email_id}/regenerate", response_model=GeneratedEmailOut)
+def regenerate_email(
+    email_id: str,
+    payload: RegenerateRequest,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    row = db.get(GeneratedEmail, email_id)
+    if not row or row.session_id != session_id:
+        raise HTTPException(status_code=404, detail="Generated email not found.")
+    founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == row.founder_id).first()
+    profile = _get_confirmed_profile(db, session_id)
+    if not founder or not profile:
+        raise HTTPException(status_code=400, detail="Confirmed profile and founder required.")
+
+    gen = generate_grounded_email(profile, founder, founder.startup, tone=payload.tone, use_ollama=payload.use_ollama)
+    val = gen["validation"]
+    row.subject = gen["subject"]
+    row.body = gen["body"]
+    row.tone = payload.tone
+    row.facts_used = gen["facts_used"]
+    row.validation_passed = val.passed
+    row.validation_warnings = val.warnings
+    row.word_count = val.word_count
+    row.generator_mode = gen["generator_mode"]
+    row.status = "Drafted"
+    db.commit()
+    db.refresh(row)
+    return _to_email_out(row, founder)
+
+
+@app.post("/api/emails/{email_id}/test-send")
+def test_send_email(
+    email_id: str,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    row = db.get(GeneratedEmail, email_id)
+    if not row or row.session_id != session_id:
+        raise HTTPException(status_code=404, detail="Generated email not found.")
+    founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == row.founder_id).first()
+    if not founder:
+        raise HTTPException(status_code=404, detail="Founder not found.")
+
+    sent, message = send_test_email_to_self(row.subject, row.body, founder.name, founder.startup.name)
+    if sent:
+        row.status = "Test-sent"
+        db.commit()
+    return {
+        "sent": sent,
+        "configured": smtp_is_configured(),
+        "real_founder_send_blocked": True,
+        "message": message,
+        "status": row.status,
+    }
+
+
+@app.get("/api/outreach", response_model=list[OutreachItemOut])
+def list_outreach(
+    status: Optional[str] = None,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    query = db.query(OutreachItem).filter(OutreachItem.session_id == session_id)
+    if status:
+        query = query.filter(OutreachItem.status == status)
+    rows = query.order_by(OutreachItem.updated_at.desc()).all()
+    return [_to_outreach_out(r) for r in rows]
+
+
+@app.post("/api/outreach", response_model=OutreachItemOut)
+def create_or_upsert_outreach(
+    payload: OutreachCreateRequest,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == payload.founder_id).first()
+    if not founder:
+        raise HTTPException(status_code=404, detail="Founder not found.")
+
+    existing = (
+        db.query(OutreachItem)
+        .filter(OutreachItem.session_id == session_id, OutreachItem.founder_id == payload.founder_id)
+        .first()
+    )
+    if existing is None:
+        existing = OutreachItem(
+            id=str(uuid.uuid4()),
+            session_id=session_id,
+            founder_id=founder.id,
+            founder_name=founder.name,
+            startup_name=founder.startup.name,
+        )
+        db.add(existing)
+
+    existing.email_subject = payload.email_subject or existing.email_subject
+    existing.email_body = payload.email_body or existing.email_body
+    existing.status = payload.status
+    existing.notes = payload.notes
+    existing.match_score = payload.match_score if payload.match_score is not None else existing.match_score
+
+    if payload.last_contacted_date:
+        existing.last_contacted_date = payload.last_contacted_date
+    elif payload.status == "Sent" and not existing.last_contacted_date:
+        existing.last_contacted_date = date.today().isoformat()
+
+    if payload.next_followup_date:
+        existing.next_followup_date = payload.next_followup_date
+    elif payload.status == "Sent" and not existing.next_followup_date:
+        existing.next_followup_date = (date.today() + timedelta(days=6)).isoformat()
+
+    db.commit()
+    db.refresh(existing)
+    return _to_outreach_out(existing)
+
+
+@app.patch("/api/outreach/{item_id}", response_model=OutreachItemOut)
+def update_outreach(
+    item_id: str,
+    payload: OutreachUpdateRequest,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    item = db.get(OutreachItem, item_id)
+    if not item or item.session_id != session_id:
+        raise HTTPException(status_code=404, detail="Outreach item not found.")
+
+    if payload.status is not None:
+        item.status = payload.status
+        if payload.status == "Sent" and not item.last_contacted_date:
+            item.last_contacted_date = date.today().isoformat()
+        if payload.status == "Sent" and not item.next_followup_date:
+            item.next_followup_date = (date.today() + timedelta(days=6)).isoformat()
+    if payload.notes is not None:
+        item.notes = payload.notes
+    if payload.last_contacted_date is not None:
+        item.last_contacted_date = payload.last_contacted_date or None
+    if payload.next_followup_date is not None:
+        item.next_followup_date = payload.next_followup_date or None
+    if payload.email_subject is not None:
+        item.email_subject = payload.email_subject
+    if payload.email_body is not None:
+        item.email_body = payload.email_body
+
+    db.commit()
+    db.refresh(item)
+    return _to_outreach_out(item)
+
+
+@app.delete("/api/outreach/{item_id}")
+def delete_outreach(
+    item_id: str,
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    item = db.get(OutreachItem, item_id)
+    if not item or item.session_id != session_id:
+        raise HTTPException(status_code=404, detail="Outreach item not found.")
+    db.delete(item)
+    db.commit()
+    return {"deleted": True}
+
+
+@app.get("/api/outreach/export.csv")
+def export_outreach_csv(
+    db: Session = Depends(get_db),
+    session_id: str = Depends(_get_session_id),
+):
+    rows = (
+        db.query(OutreachItem)
+        .filter(OutreachItem.session_id == session_id)
+        .order_by(OutreachItem.updated_at.desc())
+        .all()
+    )
+    buf = io.StringIO()
+    writer = csv.writer(buf)
+    writer.writerow([
+        "founder_name", "startup_name", "status", "last_contacted_date",
+        "next_followup_date", "match_score", "email_subject", "notes",
+    ])
+    for r in rows:
+        writer.writerow([
+            r.founder_name, r.startup_name, r.status,
+            r.last_contacted_date or "", r.next_followup_date or "",
+            r.match_score if r.match_score is not None else "",
+            r.email_subject or "", r.notes or "",
+        ])
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv",
+        headers={"Content-Disposition": 'attachment; filename="foundrping_outreach.csv"'},
+    )
+
+
+@app.post("/api/email-finder/check")
+def check_founder_email_candidates(
+    payload: EmailFinderRequest,
+    db: Session = Depends(get_db),
+):
+    report = verify_founder_emails(
+        founder_name=payload.founder_name,
+        website=payload.website,
+        enable_smtp_probe=False,
+        check_public_page=payload.check_public_page,
+    )
+    if payload.founder_id:
+        founder = db.get(Founder, payload.founder_id)
+        if founder:
+            founder.email_status = report.best_confidence
+            founder.email_candidates = [
+                {
+                    "email": c.email,
+                    "pattern": c.pattern,
+                    "confidence": c.confidence,
+                    "reason": c.reason,
+                }
+                for c in report.candidates
+            ]
+            db.commit()
+    return report.to_dict()
+
+
+# Serve built React SPA when frontend/dist exists
+if FRONTEND_DIST.exists():
+    assets_dir = FRONTEND_DIST / "assets"
+    if assets_dir.exists():
+        app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
+
+    @app.get("/{full_path:path}")
+    def serve_spa(full_path: str):
+        if full_path.startswith("api/"):
+            return JSONResponse({"detail": "Not found"}, status_code=404)
+        candidate = FRONTEND_DIST / full_path
+        if full_path and candidate.is_file():
+            return FileResponse(candidate)
+        return FileResponse(FRONTEND_DIST / "index.html")
