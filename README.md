@@ -17,20 +17,31 @@ pinned: false
 
 ---
 
-## Key Features (4-Step Workflow)
+## How the Reviewer Can Test in 60 Seconds
 
-1. **Profile (`1. Profile`)** — Upload a PDF/DOCX resume, paste text, fill the form, or click **"Try with sample profile"**. Extracts structured facts using `pypdf`/`python-docx` + a curated 319-skill taxonomy, then presents an editable **"Is this right?"** confirmation step.
-2. **People (`2. People`)** — Ranks **114 curated Indian startups** (**107 verified**, **179 verified founders**) using configurable weights (`backend/config/matching_weights.yaml`) blending semantic similarity (`all-MiniLM-L6-v2` with automatic `scikit-learn` TF-IDF fallback), stack overlap, warm paths (shared college/city/open-source repos), role fit, and startup quality signals. Click any founder for citations, common ground, live MX check, and a referral readiness checklist.
-3. **Emails (`3. Emails`)** — Generates 90–130 word cold emails via a strictly grounded template-and-facts engine (optional local Ollama support) paired with an automated **Grounding & Quality Validator** that flags unverified entities, flattery overload, multiple asks, or subjects ≥ 8 words, and displays **Facts used** chips.
-4. **Track (`4. Track`)** — Session-scoped outreach board with status filters (`Drafted`, `Sent`, `Replied`, `Follow-up due`, `Closed`), notes, 5–7 day follow-up template suggestions, and one-click CSV export.
+1. Start the app with **one command**:
+   ```bash
+   docker compose up --build
+   ```
+   *(Or visit the deployed Hugging Face Space on port `7860`, or open `http://localhost:8000` locally.)*
+2. Click **"Try with sample profile"** on **Step 1 (`1. Profile`)**, inspect the parsed facts, and click **"Confirm & Continue"**.
+3. On **Step 2 (`2. People`)**, inspect the ranked founders (`minilm-l6-v2` scores in Docker; `tfidf-fallback` on minimal builds), expand any score breakdown or open a founder's drawer to inspect **source citations** (`docs/VERIFICATION_LOG.md`) and run a live DNS MX email lookup, then click **"Select Top 5"** and **"Generate Emails"**.
+4. On **Step 3 (`3. Emails`)**, inspect **Facts used** grounding chips, edit any draft, confirm **"Test send to myself"** / **`mailto:`** / **Copy**, and click **"Save to Tracker"**.
+5. On **Step 4 (`4. Track`)**, filter statuses, preview the 5–7 day follow-up bump template, and click **Export CSV**.
+
+Or run the headless end-to-end API smoke script against the running container:
+```bash
+./scripts/smoke_e2e.sh http://127.0.0.1:8000
+```
 
 ---
 
-## Screenshots / Demo Placeholders
-- `[Screenshot placeholder: Step 1 — CV Upload & "Is this right?" Fact Review]`
-- `[Screenshot placeholder: Step 2 — Ranked Founders with Score Breakdown & Citations Drawer]`
-- `[Screenshot placeholder: Step 3 — Grounded Email Editor with "Facts Used" Chips & Safe-Send Bar]`
-- `[Screenshot placeholder: Step 4 — Outreach Tracker & CSV Export]`
+## Key Features (4-Step Workflow)
+
+1. **Profile (`1. Profile`)** — Upload a PDF/DOCX resume, paste text, fill the form, or click **"Try with sample profile"**. Extracts structured facts using `pypdf`/`python-docx` + a curated 319-skill taxonomy, then presents an editable **"Is this right?"** confirmation step.
+2. **People (`2. People`)** — Ranks **82 verified Indian startups** (**135 verified founders** — every one confirmed against an opened HTTP 200 public page and resolving domain) using configurable weights (`backend/config/matching_weights.yaml`) blending semantic similarity (`all-MiniLM-L6-v2` by default in Docker, with automatic `scikit-learn` TF-IDF fallback), stack overlap, warm paths (shared college/city/open-source repos), role fit, and startup quality signals. Click any founder for citations, honest `"Not found on public pages"` empty states, live MX check, and a referral readiness checklist.
+3. **Emails (`3. Emails`)** — Generates 90–130 word cold emails via a strictly grounded template-and-facts engine (optional local Ollama support) paired with an automated **Grounding & Quality Validator** that flags unverified entities, flattery overload, multiple asks, or subjects ≥ 8 words, and displays **Facts used** chips.
+4. **Track (`4. Track`)** — Session-scoped outreach board with status filters (`Drafted`, `Sent`, `Replied`, `Follow-up due`, `Closed`), notes, 5–7 day follow-up template suggestions, and one-click CSV export.
 
 ---
 
@@ -38,13 +49,13 @@ pinned: false
 
 ```mermaid
 flowchart LR
-    U["Student Browser (React + Vite + Tailwind)"] -->|REST + X-Session-Id| API["FastAPI Backend (Python)"]
+    U["Student Browser (React + Vite + Tailwind)"] -->|REST + X-Session-Id| API["FastAPI Backend (Python, UID 1000)"]
     API --> CV["CV Parser (pypdf / python-docx / 319-skill taxonomy)"]
-    API --> MATCH["Matcher (MiniLM / TF-IDF + YAML Weights)"]
+    API --> MATCH["Matcher (all-MiniLM-L6-v2 / TF-IDF + YAML Weights)"]
     API --> EMAIL["Email Engine (Template-and-Facts / Optional Ollama) + Grounding Validator"]
     API --> EF["Email Finder (Public Page + DNS MX via dnspython)"]
-    API --> DB[("SQLite via SQLAlchemy")]
-    PIPE["Data Pipeline (seed CSVs -> validate.py -> load_db.py)"] --> DB
+    API --> DB[("SQLite via SQLAlchemy (writable /app/data)")]
+    PIPE["Data Pipeline (seed CSVs -> verify_sources -> validate -> load_db)"] --> DB
 ```
 
 ---
@@ -56,7 +67,12 @@ flowchart LR
 docker compose up --build
 ```
 Open **http://localhost:8000** in your browser.
-*(Pass `--build-arg INSTALL_MINILM=true` in `docker-compose.yml` if you want dense `all-MiniLM-L6-v2` embeddings bundled instead of the lightweight TF-IDF fallback.)*
+- Runs as non-root **UID 1000** with `/app/data` writable (compatible with Hugging Face Spaces `sdk: docker`, `app_port: 7860`).
+- Bundles CPU-only PyTorch + pre-cached `all-MiniLM-L6-v2` by default (`INSTALL_MINILM=true`, `~2.42 GB` image). For a faster/smaller `~747 MB` TF-IDF-only build, pass `--build-arg INSTALL_MINILM=false`:
+  ```bash
+  docker build --build-arg INSTALL_MINILM=false -t foundrping:tfidf .
+  docker run --rm --user 1000:1000 -p 8000:7860 foundrping:tfidf
+  ```
 
 ### Option B: Manual Local Run (Backend + Frontend)
 ```bash
@@ -91,33 +107,40 @@ Copy `.env.example` to `.env` only if you want optional features:
 
 ## Running Tests & CLI Tools
 ```bash
-# Run full unit + E2E smoke test suite
+# Run full unit + non-root SQLite + E2E API test suite (15 tests)
 pytest -v
 
 # Re-run startup database validation (add --check-links for polite live HTTP checks)
 python -m data_pipeline.validate
 
-# Run email_finder CLI on a single founder
-python -m email_finder --name "Tanmai Gopal" --website "https://hasura.io"
+# Reload SQLite cleanly from curated CSVs
+python -c "from data_pipeline.load_db import load_database; print(load_database(force_reset=True))"
+
+# Run email_finder CLI on a single verified founder
+python -m email_finder --name "Pranay Prateek" --website "https://signoz.io"
 
 # Run 3-profile matching evaluation -> docs/MATCHING_EVAL.md
 python -m backend.scripts.eval_matching
+
+# Run Docker/HTTP E2E smoke test against a running server
+./scripts/smoke_e2e.sh http://127.0.0.1:8000
 ```
 
 ---
 
 ## Limitations & Hosting Notes
-- **Ephemeral Hugging Face Spaces Disk:** On HF Spaces free CPU tier, local SQLite disk resets when the container restarts. On every boot, FastAPI automatically re-seeds the startup & founder database from `data_pipeline/seed_*.csv`, while per-user session state (`X-Session-Id`) is ephemeral unless backed by an external database.
-- **Email Verification Honesty:** Most Indian tech startups use Google Workspace or Microsoft 365 (see `docs/EMAIL_SAMPLE_RESULTS.md`), which often behave as catch-alls or block/throttle port 25 probes. Candidates without a public website listing are honestly marked `pattern+MX-ok` or `unverified`.
-- **Manual Verification Queue:** 7 startups and 6 founders in the seed CSV are explicitly flagged `verified=false` in `REVIEW_ME.md` and excluded from default verified views until manually reviewed.
+- **Ephemeral Hugging Face Spaces Disk:** On HF Spaces free CPU tier, local SQLite disk resets when the container restarts. On every boot, FastAPI automatically re-seeds the 82 startups and 135 founders from `data_pipeline/seed_*.csv`, while per-user session state (`X-Session-Id`) is ephemeral unless exported via CSV or backed by an external database.
+- **Email Verification Honesty:** Because 19/20 sampled startup domains use Google Workspace and 1/20 uses Microsoft 365 (see `docs/EMAIL_SAMPLE_RESULTS.md`), which often act as catch-alls or rate-limit port 25 probes, candidates without a public website listing are honestly marked `pattern+MX-ok` or `unverified`.
+- **Precision Over Padding:** 32 startups whose pages blocked bots (`403`/`429`) or rendered founder rosters solely inside client-side JS were removed during auditing so `100%` of retained rows (`82` startups / `135` founders) carry cited public-page evidence in `docs/VERIFICATION_LOG.md`.
 
 ---
 
 ## Additional Documentation
-- `METHODOLOGY.md` — First-person engineering & product methodology write-up
-- `SUBMISSION_NOTES.md` — Tally form snippet, checklist, and 3-minute walkthrough script
+- `METHODOLOGY.md` — First-person engineering & product methodology write-up (including cost at ~10,000-user scale)
+- `SUBMISSION_NOTES.md` — Tally form <150-word snippet, checklist, and 3-minute walkthrough script
 - `docs/DECISIONS.md` — Architecture & trade-off log
-- `docs/DATA_REPORT.md` & `REVIEW_ME.md` — Dataset completeness & manual verification queue
+- `docs/DATA_REPORT.md`, `docs/VERIFICATION_LOG.md` & `REVIEW_ME.md` — Dataset completeness & public-page verification ledger
 - `docs/MATCHING_EVAL.md` — 3-profile ranking evaluation
 - `docs/EMAIL_SAMPLE_RESULTS.md` & `docs/EMAIL_COST.md` — 20-founder sample run & cost/deliverability analysis
 - `docs/BEYOND.md` — Scaling, DPDP Act compliance, anti-abuse, and roadmap
+- `docs/COMPLIANCE_CHECKLIST.md` — Submission readiness & requirement verification matrix
