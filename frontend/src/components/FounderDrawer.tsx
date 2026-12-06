@@ -128,11 +128,19 @@ export const FounderDrawer: React.FC<Props> = ({ item, onClose, onSelectAndDraft
             <div className="mt-2.5 grid gap-2 text-xs text-slate-600 dark:text-slate-400 sm:grid-cols-2">
               <div className="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
                 <strong>Education:</strong>{" "}
-                {founder.education.length ? founder.education.join(", ") : "Unknown (stored null)"}
+                {founder.education.length ? (
+                  founder.education.join(", ")
+                ) : (
+                  <span className="italic text-slate-400">Not found on public pages</span>
+                )}
               </div>
               <div className="rounded-lg bg-slate-50 p-2.5 dark:bg-slate-800/60">
                 <strong>Past Companies:</strong>{" "}
-                {founder.past_companies.length ? founder.past_companies.join(", ") : "Unknown (stored null)"}
+                {founder.past_companies.length ? (
+                  founder.past_companies.join(", ")
+                ) : (
+                  <span className="italic text-slate-400">Not found on public pages</span>
+                )}
               </div>
             </div>
           </div>
@@ -257,24 +265,46 @@ export const FounderDrawer: React.FC<Props> = ({ item, onClose, onSelectAndDraft
           </div>
 
           {/* Source Citations */}
-          <div>
+          <div className="rounded-xl border border-slate-200 p-4 dark:border-slate-800">
             <h3 className="text-xs font-bold uppercase tracking-wide text-slate-500">
-              Source Citations (Last verified: {s.last_verified_at || "Pending"})
+              Source Citations (Last verified: {s.last_verified_at || "Unverified"})
             </h3>
-            <ul className="mt-1.5 space-y-1 text-xs">
-              {Array.from(new Set([...founder.source_urls, ...s.source_urls])).map((url) => (
-                <li key={url}>
-                  <a
-                    href={url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-indigo-600 hover:underline dark:text-indigo-400"
-                  >
-                    {url} <ExternalLink className="h-3 w-3" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <div className="mt-2 space-y-2 text-xs">
+              <div>
+                <span className="font-semibold text-slate-700 dark:text-slate-300">Founder evidence URLs:</span>
+                <ul className="mt-1 space-y-1">
+                  {founder.source_urls.map((url) => (
+                    <li key={`f-${url}`}>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 break-all text-indigo-600 hover:underline dark:text-indigo-400"
+                      >
+                        {url} <ExternalLink className="h-3 w-3 shrink-0" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <span className="font-semibold text-slate-700 dark:text-slate-300">Startup sources:</span>
+                <ul className="mt-1 space-y-1">
+                  {s.source_urls.map((url) => (
+                    <li key={`s-${url}`}>
+                      <a
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 break-all text-slate-600 hover:text-indigo-600 hover:underline dark:text-slate-400"
+                      >
+                        {url} <ExternalLink className="h-3 w-3 shrink-0" />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </div>
         </div>
 

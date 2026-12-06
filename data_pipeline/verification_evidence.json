@@ -1,0 +1,2835 @@
+{
+  "startups": {
+    "sarvam-ai": {
+      "website": "https://www.sarvam.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://en.wikipedia.org/wiki/Sarvam_AI",
+        "https://www.sarvam.ai",
+        "https://www.sarvam.ai/about-us"
+      ]
+    },
+    "composio": {
+      "website": "https://composio.dev",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.elevationcapital.com/portfolio/composio",
+        "https://composio.dev"
+      ]
+    },
+    "truefoundry": {
+      "website": "https://www.truefoundry.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.truefoundry.com",
+        "https://en.wikipedia.org/wiki/TrueFoundry",
+        "https://www.truefoundry.com/about"
+      ]
+    },
+    "appsmith": {
+      "website": "https://www.appsmith.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.appsmith.com/about-us",
+        "https://www.appsmith.com",
+        "https://www.appsmith.com/about-us",
+        "https://www.appsmith.com/team"
+      ]
+    },
+    "chatwoot": {
+      "website": "https://www.chatwoot.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.chatwoot.com",
+        "https://www.ycombinator.com/companies/chatwoot",
+        "https://www.chatwoot.com/team"
+      ]
+    },
+    "signoz": {
+      "website": "https://signoz.io",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/signoz",
+        "https://signoz.io",
+        "https://signoz.io/about-us/"
+      ]
+    },
+    "smallest-ai": {
+      "website": "https://www.smallest.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.smallest.ai/about",
+        "https://www.smallest.ai"
+      ]
+    },
+    "bolna-ai": {
+      "website": "https://www.bolna.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/bolna-ai",
+        "https://www.bolna.ai"
+      ]
+    },
+    "maxim-ai": {
+      "website": "https://www.getmaxim.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.getmaxim.ai",
+        "https://www.elevationcapital.com/portfolio",
+        "https://www.getmaxim.ai/about-us"
+      ]
+    },
+    "clueso": {
+      "website": "https://www.clueso.io",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/clueso",
+        "https://www.clueso.io",
+        "https://www.clueso.io/about",
+        "https://www.clueso.io/about-us",
+        "https://www.clueso.io/team",
+        "https://www.clueso.io/company"
+      ]
+    },
+    "nurix-ai": {
+      "website": "https://www.nurix.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.nuplay.ai/company",
+        "https://www.nuplay.ai/",
+        "https://en.wikipedia.org/wiki/Mukesh_Bansal",
+        "https://www.nuplay.ai/company",
+        "https://www.nuplay.ai/company"
+      ]
+    },
+    "neysa": {
+      "website": "https://neysa.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://neysa.ai",
+        "https://neysa.ai/about-us/",
+        "https://neysa.ai/about-us/"
+      ]
+    },
+    "murf-ai": {
+      "website": "https://murf.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://murf.ai",
+        "https://www.elevationcapital.com/portfolio/murf-ai",
+        "https://murf.ai/about",
+        "https://murf.ai/about"
+      ]
+    },
+    "last9": {
+      "website": "https://last9.io",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://last9.io",
+        "https://www.peakxv.com/companies/last9",
+        "https://last9.io/about-us/",
+        "https://last9.io/about-us/",
+        "https://last9.io/about-us/",
+        "https://last9.io/about-us/"
+      ]
+    },
+    "akto": {
+      "website": "https://www.akto.io",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.akto.io/about",
+        "https://www.akto.io"
+      ]
+    },
+    "scrut-automation": {
+      "website": "https://www.scrut.io",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.scrut.io",
+        "https://www.scrut.io/company/about-us"
+      ]
+    },
+    "cloudsek": {
+      "website": "https://www.cloudsek.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.cloudsek.com",
+        "https://www.cloudsek.com/company/about-us"
+      ]
+    },
+    "emergent-labs": {
+      "website": "https://emergent.sh",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://emergent.sh",
+        "https://emergent.sh/about-us"
+      ]
+    },
+    "spotdraft": {
+      "website": "https://www.spotdraft.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.spotdraft.com",
+        "https://www.spotdraft.com/about-us"
+      ]
+    },
+    "hevo-data": {
+      "website": "https://hevodata.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.peakxv.com/companies/hevo-data",
+        "https://hevodata.com",
+        "https://hevodata.com/team/"
+      ]
+    },
+    "atlan": {
+      "website": "https://atlan.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://atlan.com",
+        "https://www.peakxv.com/companies/atlan",
+        "https://atlan.com/about/",
+        "https://prukalpa.com",
+        "https://atlan.com/about/",
+        "https://atlan.com/about-us/"
+      ]
+    },
+    "observe-ai": {
+      "website": "https://www.observe.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.observe.ai",
+        "https://www.observe.ai/about-us"
+      ]
+    },
+    "decentro": {
+      "website": "https://decentro.tech",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/decentro",
+        "https://decentro.tech",
+        "https://decentro.tech/about"
+      ]
+    },
+    "cashfree": {
+      "website": "https://www.cashfree.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/cashfree-payments",
+        "https://www.cashfree.com",
+        "https://www.cashfree.com/about-us"
+      ]
+    },
+    "finbox": {
+      "website": "https://finbox.in",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.finbox.in/",
+        "https://www.finbox.in/about-us"
+      ]
+    },
+    "tartanhq": {
+      "website": "https://www.tartanhq.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.tartanhq.com",
+        "https://www.tartanhq.com/about-us"
+      ]
+    },
+    "karbon-card": {
+      "website": "https://www.karboncard.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.karboncard.com",
+        "https://www.ycombinator.com/companies/karbon-card",
+        "https://www.karboncard.com/about"
+      ]
+    },
+    "kodo": {
+      "website": "https://www.kodo.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/kodo",
+        "https://www.kodo.com",
+        "https://www.kodo.com/about-us"
+      ]
+    },
+    "smallcase": {
+      "website": "https://www.smallcase.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.smallcase.com",
+        "https://www.peakxv.com/companies/smallcase",
+        "https://www.smallcase.com/about"
+      ]
+    },
+    "fi-money": {
+      "website": "https://fi.money",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://fi.money/about",
+        "https://fi.money",
+        "https://fi.money/about-us",
+        "https://fi.money/team",
+        "https://fi.money/company"
+      ]
+    },
+    "jupiter": {
+      "website": "https://jupiter.money",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://jupiter.money",
+        "https://jupiter.money/about-us/"
+      ]
+    },
+    "scapia": {
+      "website": "https://www.scapia.cards",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.scapia.cards",
+        "https://www.elevationcapital.com/portfolio/scapia",
+        "https://www.peakxv.com/companies/scapia"
+      ]
+    },
+    "jar": {
+      "website": "https://www.myjar.app",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.myjar.app",
+        "https://www.myjar.app/about",
+        "https://www.myjar.app/about",
+        "https://www.myjar.app/authors/team-jar",
+        "https://www.myjar.app"
+      ]
+    },
+    "zolve": {
+      "website": "https://zolve.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://zolve.com",
+        "https://zolve.com/about-us"
+      ]
+    },
+    "plum": {
+      "website": "https://www.plumhq.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.peakxv.com/companies/plum",
+        "https://www.plumhq.com",
+        "https://www.plumhq.com/about",
+        "https://www.plumhq.com/team"
+      ]
+    },
+    "loop-health": {
+      "website": "https://www.loophealth.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.loophealth.com",
+        "https://www.ycombinator.com/companies/loop-health",
+        "https://www.loophealth.com/our-story",
+        "https://www.loophealth.com/our-story",
+        "https://www.loophealth.com/our-story"
+      ]
+    },
+    "orange-health-labs": {
+      "website": "https://www.orangehealth.in",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/orange-health-labs",
+        "https://www.orangehealth.in",
+        "https://www.orangehealth.in/about"
+      ]
+    },
+    "qure-ai": {
+      "website": "https://www.qure.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.qure.ai",
+        "https://www.qure.ai/about-us"
+      ]
+    },
+    "sigtuple": {
+      "website": "https://sigtuple.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://sigtuple.com",
+        "https://sigtuple.com/about/"
+      ]
+    },
+    "niramai": {
+      "website": "https://www.niramai.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://niramai.com/",
+        "https://niramai.com/team/"
+      ]
+    },
+    "dozee": {
+      "website": "https://www.dozeehealth.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.dozeehealth.ai/about-us",
+        "https://www.dozeehealth.ai"
+      ]
+    },
+    "khatabook": {
+      "website": "https://khatabook.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://khatabook.com",
+        "https://www.ycombinator.com/companies/khatabook",
+        "https://www.peakxv.com/companies/khatabook",
+        "https://khatabook.com/about/",
+        "https://khatabook.com/about/"
+      ]
+    },
+    "atomicwork": {
+      "website": "https://www.atomicwork.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.atomicwork.com",
+        "https://www.atomicwork.com/company/about"
+      ]
+    },
+    "factors-ai": {
+      "website": "https://www.factors.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.elevationcapital.com/portfolio/factors-ai",
+        "https://www.factors.ai",
+        "https://www.factors.ai/"
+      ]
+    },
+    "everstage": {
+      "website": "https://www.everstage.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.elevationcapital.com/portfolio/everstage",
+        "https://www.everstage.com",
+        "https://www.everstage.com/about"
+      ]
+    },
+    "facilio": {
+      "website": "https://facilio.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://facilio.com",
+        "https://facilio.com/about/"
+      ]
+    },
+    "superops-ai": {
+      "website": "https://superops.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://superops.com",
+        "https://superops.com/about-us"
+      ]
+    },
+    "kissflow": {
+      "website": "https://kissflow.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://kissflow.com",
+        "https://kissflow.com/about-us/"
+      ]
+    },
+    "darwinbox": {
+      "website": "https://darwinbox.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.peakxv.com/companies/darwinbox",
+        "https://darwinbox.com"
+      ]
+    },
+    "keka": {
+      "website": "https://www.keka.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://en.wikipedia.org/wiki/Keka_HR",
+        "https://www.keka.com",
+        "https://www.keka.com",
+        "https://www.keka.com/blog"
+      ]
+    },
+    "galaxeye": {
+      "website": "https://www.galaxeye.space",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.galaxeye.space",
+        "https://www.galaxeye.space/about"
+      ]
+    },
+    "sarla-aviation": {
+      "website": "https://www.sarla-aviation.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://en.wikipedia.org/wiki/Sarla_Aviation",
+        "https://www.sarla-aviation.com",
+        "https://www.sarla-aviation.com/company/"
+      ]
+    },
+    "kazam": {
+      "website": "https://kazam.energy",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://kazam.energy",
+        "https://kazam.energy/about-us"
+      ]
+    },
+    "addverb": {
+      "website": "https://addverb.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://addverb.com",
+        "https://addverb.com/about-us/",
+        "https://addverb.com/team/"
+      ]
+    },
+    "agnikul": {
+      "website": "https://agnikul.in",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://agnikul.in",
+        "https://en.wikipedia.org/wiki/AgniKul_Cosmos",
+        "https://agnikul.in/who-we-are/"
+      ]
+    },
+    "pixxel": {
+      "website": "https://www.pixxel.space",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://en.wikipedia.org/wiki/Pixxel",
+        "https://www.pixxel.space",
+        "https://www.pixxel.space/about-us",
+        "https://www.pixxel.space/team"
+      ]
+    },
+    "aereo": {
+      "website": "https://www.aereo.io",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://aereo.io/",
+        "https://aereo.io/about/"
+      ]
+    },
+    "credgenics": {
+      "website": "https://www.credgenics.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.credgenics.com",
+        "https://www.credgenics.com/about"
+      ]
+    },
+    "gokwik": {
+      "website": "https://www.gokwik.co",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.gokwik.co/",
+        "https://www.gokwik.co/about",
+        "https://www.peakxv.com/companies/gokwik"
+      ]
+    },
+    "squadstack": {
+      "website": "https://www.squadstack.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.squadstack.ai",
+        "https://www.squadstack.ai/culture",
+        "https://www.squadstack.ai/",
+        "https://www.squadstack.ai/culture"
+      ]
+    },
+    "ultrahuman": {
+      "website": "https://www.ultrahuman.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://en.wikipedia.org/wiki/Ultrahuman",
+        "https://www.ultrahuman.com/in/"
+      ]
+    },
+    "porter": {
+      "website": "https://porter.in",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://porter.in",
+        "https://en.wikipedia.org/wiki/Porter_(company)",
+        "https://www.peakxv.com/companies/porter",
+        "https://porter.in/about-us"
+      ]
+    },
+    "idfy": {
+      "website": "https://www.idfy.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.idfy.com",
+        "https://www.idfy.com/team-overview/",
+        "https://www.idfy.com/idfy-story/"
+      ]
+    },
+    "freight-tiger": {
+      "website": "https://www.freighttiger.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.freighttiger.com",
+        "https://www.freighttiger.com/about/",
+        "https://www.freighttiger.com/about-us/",
+        "https://www.freighttiger.com/404/",
+        "https://www.freighttiger.com/404/"
+      ]
+    },
+    "toddle": {
+      "website": "https://www.toddleapp.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.peakxv.com/companies/toddle",
+        "https://www.toddleapp.com",
+        "https://www.toddleapp.com/ties/about-toddle/"
+      ]
+    },
+    "invideo": {
+      "website": "https://invideo.io",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.peakxv.com/companies/invideo",
+        "https://invideo.io"
+      ]
+    },
+    "zeda-io": {
+      "website": "https://zeda.io",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://zeda.io",
+        "https://zeda.io/about"
+      ]
+    },
+    "vance": {
+      "website": "https://aspora.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/aspora",
+        "https://www.aspora.com/",
+        "https://www.aspora.com/about-us"
+      ]
+    },
+    "gnani-ai": {
+      "website": "https://www.gnani.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.gnani.ai/about-us",
+        "https://www.gnani.ai",
+        "https://www.gnani.ai/about-us"
+      ]
+    },
+    "qapita": {
+      "website": "https://www.qapita.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.qapita.com",
+        "https://www.qapita.com/about",
+        "https://www.qapita.com/about"
+      ]
+    },
+    "requestly": {
+      "website": "https://requestly.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/requestly",
+        "https://requestly.com",
+        "https://requestly.com/"
+      ]
+    },
+    "wingify": {
+      "website": "https://vwo.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://wingify.com/",
+        "https://wingify.com/company/leadership/",
+        "https://wingify.com/company/about-us/",
+        "https://wingify.com",
+        "https://wingify.com/company/about-us/",
+        "https://wingify.com/company/about-us/"
+      ]
+    },
+    "string-bio": {
+      "website": "https://www.stringbio.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.stringbio.com",
+        "https://www.stringbio.com/leadership.html"
+      ]
+    },
+    "kognitos": {
+      "website": "https://www.kognitos.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.kognitos.com",
+        "https://www.kognitos.com/about-us/",
+        "https://www.kognitos.com/about-us"
+      ]
+    },
+    "m2p-fintech": {
+      "website": "https://m2pfintech.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://m2pfintech.com",
+        "https://m2pfintech.com/about-us/"
+      ]
+    },
+    "druva": {
+      "website": "https://www.druva.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://en.wikipedia.org/wiki/Druva",
+        "https://www.druva.com",
+        "https://www.druva.com/why-druva/about/company",
+        "https://www.druva.com/why-druva/about/company"
+      ]
+    },
+    "icertis": {
+      "website": "https://www.icertis.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://en.wikipedia.org/wiki/Icertis",
+        "https://www.icertis.com",
+        "https://www.icertis.com/company"
+      ]
+    },
+    "mindtickle": {
+      "website": "https://www.mindtickle.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.mindtickle.com",
+        "https://www.mindtickle.com/about-us/",
+        "https://www.mindtickle.com/about-us/",
+        "https://www.mindtickle.com/404/?slug=%2Fteam%2C%20%2F404%3Fslug%3D%2Fteam",
+        "https://www.mindtickle.com/404/?slug=%2Fcompany%2C%20%2F404%3Fslug%3D%2Fcompany"
+      ]
+    },
+    "hyperverge": {
+      "website": "https://hyperverge.co",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://hyperverge.co",
+        "https://hyperverge.co/about-us/",
+        "https://hyperverge.co/",
+        "https://hyperverge.co/about-us/"
+      ]
+    },
+    "yellow-ai": {
+      "website": "https://yellow.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://en.wikipedia.org/wiki/Yellow.ai",
+        "https://yellow.ai",
+        "https://yellow.ai/about-us/",
+        "https://yellow.ai/about-us/",
+        "https://yellow.ai/wp-content/uploads/2023/02/Team.png"
+      ]
+    },
+    "routerplus": {
+      "website": "https://routerplus.com",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/routerplus",
+        "https://routerplus.com",
+        "https://routerplus.com/about"
+      ]
+    },
+    "lab0": {
+      "website": "https://lab0.ai",
+      "site_resolves": true,
+      "site_status": 200,
+      "pages_opened": [
+        "https://www.ycombinator.com/companies/lab0",
+        "https://lab0.ai",
+        "https://lab0.ai/about"
+      ]
+    }
+  },
+  "founders": {
+    "vivek-raghavan": {
+      "startup_id": "sarvam-ai",
+      "name": "Vivek Raghavan",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Sarvam_AI",
+      "snippet": "ence Founded August 2023 ; 3 years ago ( 2023-08 ) Founders Vivek Raghavan Pratyush Kumar Headquarters Bengaluru , Karnataka , India Area served India Products Large language models Speech recognition",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "AI4Bharat"
+      ],
+      "past_company_urls": {
+        "AI4Bharat": "https://en.wikipedia.org/wiki/Sarvam_AI"
+      }
+    },
+    "pratyush-kumar": {
+      "startup_id": "sarvam-ai",
+      "name": "Pratyush Kumar",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Sarvam_AI",
+      "snippet": "gust 2023 ; 3 years ago ( 2023-08 ) Founders Vivek Raghavan Pratyush Kumar Headquarters Bengaluru , Karnataka , India Area served India Products Large language models Speech recognition systems Vision",
+      "verified_education": [
+        "IIT Madras (faculty/researcher)"
+      ],
+      "education_urls": {
+        "IIT Madras (faculty/researcher)": "https://en.wikipedia.org/wiki/Sarvam_AI"
+      },
+      "verified_past_companies": [
+        "AI4Bharat",
+        "IIT Madras"
+      ],
+      "past_company_urls": {
+        "AI4Bharat": "https://en.wikipedia.org/wiki/Sarvam_AI",
+        "IIT Madras": "https://en.wikipedia.org/wiki/Sarvam_AI"
+      }
+    },
+    "soham-ganatra": {
+      "startup_id": "composio",
+      "name": "Soham Ganatra",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/composio",
+      "snippet": "ilored solutions. Founders Karan Vaidya Co-founder LinkedIn Soham Ganatra Co-founder LinkedIn Elevation Team Krishna Mehra Partner Poorvi Vijay Principal Built for the Audacious Subscribe to our newsl",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "karan-vaidya": {
+      "startup_id": "composio",
+      "name": "Karan Vaidya",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/composio",
+      "snippet": ", allowing developers to build tailored solutions. Founders Karan Vaidya Co-founder LinkedIn Soham Ganatra Co-founder LinkedIn Elevation Team Krishna Mehra Partner Poorvi Vijay Principal Built for the",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "nikunj-bajaj": {
+      "startup_id": "truefoundry",
+      "name": "Nikunj Bajaj",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/TrueFoundry",
+      "snippet": ", California , by Anuraag Gutgutia, Abhishek Choudhary, and Nikunj Bajaj. The founders, who had previously worked with technology companies such as Google and Meta, have started this venture to solve",
+      "verified_education": [
+        "IIT Kharagpur",
+        "UC Berkeley"
+      ],
+      "education_urls": {
+        "IIT Kharagpur": "https://www.truefoundry.com/about",
+        "UC Berkeley": "https://www.truefoundry.com/about"
+      },
+      "verified_past_companies": [
+        "Meta"
+      ],
+      "past_company_urls": {
+        "Meta": "https://en.wikipedia.org/wiki/TrueFoundry"
+      }
+    },
+    "anuraag-gutgutia": {
+      "startup_id": "truefoundry",
+      "name": "Anuraag Gutgutia",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/TrueFoundry",
+      "snippet": "ndry was founded in 2021 in San Francisco , California , by Anuraag Gutgutia, Abhishek Choudhary, and Nikunj Bajaj. The founders, who had previously worked with technology companies such as Google and",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "WorldQuant"
+      ],
+      "past_company_urls": {
+        "WorldQuant": "https://www.truefoundry.com/about"
+      }
+    },
+    "abhishek-choudhary": {
+      "startup_id": "truefoundry",
+      "name": "Abhishek Choudhary",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/TrueFoundry",
+      "snippet": "n 2021 in San Francisco , California , by Anuraag Gutgutia, Abhishek Choudhary, and Nikunj Bajaj. The founders, who had previously worked with technology companies such as Google and Meta, have starte",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "abhishek-nayak": {
+      "startup_id": "appsmith",
+      "name": "Abhishek Nayak",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.appsmith.com/team",
+      "snippet": "e builders? Join us Leadership Co-founder & CEO at Appsmith Abhishek Nayak Co-founder & CTO Arpit Mohan Co-founder & CPO at Appsmith Nikhil Nandagopal VP Marketing Michael Peach Head of Design Vinay C",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "arpit-mohan": {
+      "startup_id": "appsmith",
+      "name": "Arpit Mohan",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.appsmith.com/team",
+      "snippet": "o-founder & CEO at Appsmith Abhishek Nayak Co-founder & CTO Arpit Mohan Co-founder & CPO at Appsmith Nikhil Nandagopal VP Marketing Michael Peach Head of Design Vinay Chilukuri Head of People Devin Mc",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "pranav-raj-s": {
+      "startup_id": "chatwoot",
+      "name": "Pranav Raj",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/chatwoot",
+      "snippet": "ustomer support platform. Founded in 2020 by Sojan Jose and Pranav Raj, Chatwoot has 14 employees based in San Francisco. https://bookface-images.s3.us-west-2.amazonaws.com/logos/0f3378bb35b2cdbbe0a5c",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "sojan-jose": {
+      "startup_id": "chatwoot",
+      "name": "Sojan Jose",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/chatwoot",
+      "snippet": "elf-hosted AI customer support platform. Founded in 2020 by Sojan Jose and Pranav Raj, Chatwoot has 14 employees based in San Francisco. https://bookface-images.s3.us-west-2.amazonaws.com/logos/0f3378",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "pranay-prateek": {
+      "startup_id": "signoz",
+      "name": "Pranay Prateek",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/signoz",
+      "snippet": "alternative to DataDog . Founded in 2021 by Ankit Nayan and Pranay Prateek, SigNoz has 38 employees based in San Francisco. SigNoz is hiring for 13 roles in marketing, support, engineering, product, d",
+      "verified_education": [
+        "IIT Madras"
+      ],
+      "education_urls": {
+        "IIT Madras": "https://www.ycombinator.com/companies/signoz"
+      },
+      "verified_past_companies": [
+        "Microsoft"
+      ],
+      "past_company_urls": {
+        "Microsoft": "https://www.ycombinator.com/companies/signoz"
+      }
+    },
+    "ankit-nayan": {
+      "startup_id": "signoz",
+      "name": "Ankit Nayan",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/signoz",
+      "snippet": "og  Open source alternative to DataDog . Founded in 2021 by Ankit Nayan and Pranay Prateek, SigNoz has 38 employees based in San Francisco. SigNoz is hiring for 13 roles in marketing, support, enginee",
+      "verified_education": [
+        "IIT Delhi"
+      ],
+      "education_urls": {
+        "IIT Delhi": "https://www.ycombinator.com/companies/signoz"
+      },
+      "verified_past_companies": [
+        "Citi"
+      ],
+      "past_company_urls": {
+        "Citi": "https://www.ycombinator.com/companies/signoz"
+      }
+    },
+    "sudarshan-kamath": {
+      "startup_id": "smallest-ai",
+      "name": "Sudarshan Kamath",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.smallest.ai/about",
+      "snippet": "frastructure, without trading away quality. Hence the name. Sudarshan Kamath Co-founder & CEO, Smallest Building the future of voice 0.9B Minutes of speech 1.2B 7.5M+ Calls every month 10M+ 52.5+ Lang",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "maitreya-wagh": {
+      "startup_id": "bolna-ai",
+      "name": "Maitreya Wagh",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/bolna-ai",
+      "snippet": "ble India's next billion. Founded in  by Prateek Sachan and Maitreya Wagh, Bolna AI has 21 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/logos/5097b1e9126e7cd2ef3903",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "prateek-sachan": {
+      "startup_id": "bolna-ai",
+      "name": "Prateek Sachan",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/bolna-ai",
+      "snippet": "ion Voice AI to enable India's next billion. Founded in  by Prateek Sachan and Maitreya Wagh, Bolna AI has 21 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/logos/509",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Zomato",
+        "Tata 1MG",
+        "BrowserStack",
+        "Atlassian"
+      ],
+      "past_company_urls": {
+        "Zomato": "https://www.ycombinator.com/companies/bolna-ai",
+        "Tata 1MG": "https://www.ycombinator.com/companies/bolna-ai",
+        "BrowserStack": "https://www.ycombinator.com/companies/bolna-ai",
+        "Atlassian": "https://www.ycombinator.com/companies/bolna-ai"
+      }
+    },
+    "akshay-deo": {
+      "startup_id": "maxim-ai",
+      "name": "Akshay Deo",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio",
+      "snippet": "pplications. Investing Stage Seed Founders Vaibhavi Gangwar Akshay Deo Meesho Series A Consumer Tech India\u2019s only true e-commerce marketplace - Democratising Internet Commerce for Everyone Investing S",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vaibhavi-gangwar": {
+      "startup_id": "maxim-ai",
+      "name": "Vaibhavi Gangwar",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio",
+      "snippet": "r generative AI applications. Investing Stage Seed Founders Vaibhavi Gangwar Akshay Deo Meesho Series A Consumer Tech India\u2019s only true e-commerce marketplace - Democratising Internet Commerce for Eve",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "prajwal-prakash": {
+      "startup_id": "clueso",
+      "name": "Prajwal Prakash",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/clueso",
+      "snippet": "in minutes. Founded in 2023 by Akash Anand, Neel Balar, and Prajwal Prakash, Clueso has 25 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/logos/f262af9c22d2a9f7a1bb21",
+      "verified_education": [
+        "IIT Madras"
+      ],
+      "education_urls": {
+        "IIT Madras": "https://www.ycombinator.com/companies/clueso"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "akash-anand": {
+      "startup_id": "clueso",
+      "name": "Akash Anand",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/clueso",
+      "snippet": "s for any product or process in minutes. Founded in 2023 by Akash Anand, Neel Balar, and Prajwal Prakash, Clueso has 25 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com",
+      "verified_education": [
+        "IIT Madras"
+      ],
+      "education_urls": {
+        "IIT Madras": "https://www.ycombinator.com/companies/clueso"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "neel-balar": {
+      "startup_id": "clueso",
+      "name": "Neel Balar",
+      "role": "Co-Founder & CBO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/clueso",
+      "snippet": "duct or process in minutes. Founded in 2023 by Akash Anand, Neel Balar, and Prajwal Prakash, Clueso has 25 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/logos/f262af",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "mukesh-bansal": {
+      "startup_id": "nurix-ai",
+      "name": "Mukesh Bansal",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.nuplay.ai/company",
+      "snippet": "results: leaner operations and measurable value. LEADERSHIP Mukesh Bansal Founder & CEO, NuPlay AI Our Investors Let\u2019s meet up Meet the NuPlay team to see how our AI agents handle order status, return",
+      "verified_education": [
+        "IIT Kanpur"
+      ],
+      "education_urls": {
+        "IIT Kanpur": "https://en.wikipedia.org/wiki/Mukesh_Bansal"
+      },
+      "verified_past_companies": [
+        "Myntra",
+        "Cure.fit"
+      ],
+      "past_company_urls": {
+        "Myntra": "https://en.wikipedia.org/wiki/Mukesh_Bansal",
+        "Cure.fit": "https://en.wikipedia.org/wiki/Mukesh_Bansal"
+      }
+    },
+    "sharad-sanghi": {
+      "startup_id": "neysa",
+      "name": "Sharad Sanghi",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://neysa.ai/about-us/",
+      "snippet": ", and accessible to everyone shaping the future. Founded by Sharad Sanghi; the pioneer who built India\u2019s first internet data center and scaled Netmagic into the country\u2019s largest data infrastructure p",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Netmagic"
+      ],
+      "past_company_urls": {
+        "Netmagic": "https://neysa.ai/about-us/"
+      }
+    },
+    "anindya-das": {
+      "startup_id": "neysa",
+      "name": "Anindya Das",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://neysa.ai/about-us/",
+      "snippet": "of AI. BV Jagdeesh Chairman Sharad Sanghi Co-founder & CEO Anindya Das Co-founder & CTO Xavier Kurian\u200b Chief Revenue Officer\u200b Sujit Janardanan\u200b Chief Marketing Officer\u200b Karan Kirpalani\u200b Chief Product",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ankur-edkie": {
+      "startup_id": "murf-ai",
+      "name": "Ankur Edkie",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/murf-ai",
+      "snippet": "nded in October 2020 by IIT-Kharagpur batchmates Sneha Roy, Ankur Edkie, and Divyanshu Pandey. It is an AI-enabled SaaS tool that allows users to generate \u201chuman-like\u201d voiceovers for videos and slides",
+      "verified_education": [
+        "IIT Kharagpur"
+      ],
+      "education_urls": {
+        "IIT Kharagpur": "https://www.elevationcapital.com/portfolio/murf-ai"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "sneha-roy": {
+      "startup_id": "murf-ai",
+      "name": "Sneha Roy",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/murf-ai",
+      "snippet": ".ai was founded in October 2020 by IIT-Kharagpur batchmates Sneha Roy, Ankur Edkie, and Divyanshu Pandey. It is an AI-enabled SaaS tool that allows users to generate \u201chuman-like\u201d voiceovers for videos",
+      "verified_education": [
+        "IIT Kharagpur"
+      ],
+      "education_urls": {
+        "IIT Kharagpur": "https://www.elevationcapital.com/portfolio/murf-ai"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "divyanshu-pandey": {
+      "startup_id": "murf-ai",
+      "name": "Divyanshu Pandey",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/murf-ai",
+      "snippet": "020 by IIT-Kharagpur batchmates Sneha Roy, Ankur Edkie, and Divyanshu Pandey. It is an AI-enabled SaaS tool that allows users to generate \u201chuman-like\u201d voiceovers for videos and slideshows\u2014without hiri",
+      "verified_education": [
+        "IIT Kharagpur"
+      ],
+      "education_urls": {
+        "IIT Kharagpur": "https://www.elevationcapital.com/portfolio/murf-ai"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "nishant-modak": {
+      "startup_id": "last9",
+      "name": "Nishant Modak",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/last9",
+      "snippet": "ure investment stage Seed ; Venture ; region India Founders Nishant Modak Piyush Verma Kuldeep Dhankar For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@p",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "piyush-verma": {
+      "startup_id": "last9",
+      "name": "Piyush Verma",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/last9",
+      "snippet": "stage Seed ; Venture ; region India Founders Nishant Modak Piyush Verma Kuldeep Dhankar For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Offi",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ankita-gupta": {
+      "startup_id": "akto",
+      "name": "Ankita Gupta",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.akto.io/about",
+      "snippet": "ach to a new threat landscape. Ankush Jain Co-Founder & CTO Ankita Gupta Co-Founder & CEO The Enterprises Trusting Akto The Enterprises Trusting Akto From global enterprises to high-growth innovators,",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ankush-jain": {
+      "startup_id": "akto",
+      "name": "Ankush Jain",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.akto.io/about",
+      "snippet": "ly: a holistic, unified approach to a new threat landscape. Ankush Jain Co-Founder & CTO Ankita Gupta Co-Founder & CEO The Enterprises Trusting Akto The Enterprises Trusting Akto From global enterpris",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "aayush-ghosh-choudhury": {
+      "startup_id": "scrut-automation",
+      "name": "Aayush Ghosh Choudhury",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.scrut.io/company/about-us",
+      "snippet": "ove faster, without risking what matters. Meet the founders Aayush Ghosh Choudhury Co-Founder & CEO Aayush Ghosh Choudhury From consulting at McKinsey to building a procurement SaaS startup, Aayush sa",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "McKinsey"
+      ],
+      "past_company_urls": {
+        "McKinsey": "https://www.scrut.io/company/about-us"
+      }
+    },
+    "jayesh-gadewar": {
+      "startup_id": "scrut-automation",
+      "name": "Jayesh Gadewar",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.scrut.io/company/about-us",
+      "snippet": "e lived the pain, and knew it didn\u2019t have to be this hard.\u201d Jayesh Gadewar Co-Founder & CTO Jayesh Gadewar Jayesh\u2019s journey started with a gaming server business when he was 13 and led him to shipping",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "rahul-sasi": {
+      "startup_id": "cloudsek",
+      "name": "Rahul Sasi",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.cloudsek.com/company/about-us",
+      "snippet": "ined problem-solver. And that\u2019s what happened in 2015, when Rahul Sasi, the Founder and CTO of CloudSEK, realized that there wasn\u2019t a comprehensive solution to monitor external cyber threats. There we",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "mukund-jha": {
+      "startup_id": "emergent-labs",
+      "name": "Mukund Jha",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://emergent.sh/about-us",
+      "snippet": "as to life Our journey From first commit to a $1.5B unicorn Mukund Jha Co-Founder & CEO Madhav Jha Co-Founder & CTO Why we built Emergent We believe the best ideas shouldn't wait on an engineering tea",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "madhav-jha": {
+      "startup_id": "emergent-labs",
+      "name": "Madhav Jha",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://emergent.sh/about-us",
+      "snippet": "first commit to a $1.5B unicorn Mukund Jha Co-Founder & CEO Madhav Jha Co-Founder & CTO Why we built Emergent We believe the best ideas shouldn't wait on an engineering team. Emergent puts the power t",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "shashank-bijapur": {
+      "startup_id": "spotdraft",
+      "name": "Shashank Bijapur",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.spotdraft.com/about-us",
+      "snippet": "tasks and unlock their true potential. Meet our leadership Shashank Bijapur CEO and Co-Founder Madhav Bhagat CTO and Co-Founder Akshay Verma COO Shashank Bijapur CEO and Co-Founder After studying law",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "madhav-bhagat": {
+      "startup_id": "spotdraft",
+      "name": "Madhav Bhagat",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.spotdraft.com/about-us",
+      "snippet": "al. Meet our leadership Shashank Bijapur CEO and Co-Founder Madhav Bhagat CTO and Co-Founder Akshay Verma COO Shashank Bijapur CEO and Co-Founder After studying law at Harvard, Shashank joined White &",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "manish-jethani": {
+      "startup_id": "hevo-data",
+      "name": "Manish Jethani",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/hevo-data",
+      "snippet": "; Venture ; Growth ; region India Founders Sourabh Agarwal Manish Jethani For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Offices US India S",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "sourabh-agarwal": {
+      "startup_id": "hevo-data",
+      "name": "Sourabh Agarwal",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/hevo-data",
+      "snippet": "tment stage Seed ; Venture ; Growth ; region India Founders Sourabh Agarwal Manish Jethani For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Of",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "prukalpa-sankar": {
+      "startup_id": "atlan",
+      "name": "Prukalpa Sankar",
+      "role": "Co-Founder & Co-CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/atlan",
+      "snippet": "owth investment stage Seed ; Growth ; region India Founders Prukalpa Sankar Varun Banka For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Offic",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "SocialCops"
+      ],
+      "past_company_urls": {
+        "SocialCops": "https://prukalpa.com"
+      }
+    },
+    "varun-banka": {
+      "startup_id": "atlan",
+      "name": "Varun Banka",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/atlan",
+      "snippet": "stage Seed ; Growth ; region India Founders Prukalpa Sankar Varun Banka For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Offices US India Sing",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "SocialCops"
+      ],
+      "past_company_urls": {
+        "SocialCops": "https://prukalpa.com"
+      }
+    },
+    "swapnil-jain-observe": {
+      "startup_id": "observe-ai",
+      "name": "Swapnil Jain",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.observe.ai/about-us",
+      "snippet": "ess while shaping the future of AI and customer experience. Swapnil Jain CEO & Co-Founder Jithendra Vepa CTO & Co-Founder Tina Figueroa Chief People Officer Deepak Kumar Chief Customer Officer Chrissy",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "jithendra-vepa": {
+      "startup_id": "observe-ai",
+      "name": "Jithendra Vepa",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.observe.ai/about-us",
+      "snippet": "f AI and customer experience. Swapnil Jain CEO & Co-Founder Jithendra Vepa CTO & Co-Founder Tina Figueroa Chief People Officer Deepak Kumar Chief Customer Officer Chrissy Calabrese Head of Marketing S",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "rohit-taneja": {
+      "startup_id": "decentro",
+      "name": "Rohit Taneja",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/decentro",
+      "snippet": "Integrations (Plaid for India and APAC). Founded in 2020 by Rohit Taneja, Decentro has 60 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/logos/7e1356cd0c8b9c2988c0bf3",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "pratik-daudkhane": {
+      "startup_id": "decentro",
+      "name": "Pratik Daudkhane",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://decentro.tech/about",
+      "snippet": "Japan. Founded Mypoolin and sold it to Wibmo and then PayU. Pratik Daudkhane Co-Founder Pratik Daudkhane Co-Founder Ex-Venture Capitalist from Guild Capital with 6+ years of experience in data analyti",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "akash-sinha": {
+      "startup_id": "cashfree",
+      "name": "Akash Sinha",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/cashfree-payments",
+      "snippet": "payments provider for India. Founded in  by Reeju Datta and Akash Sinha, Cashfree Payments has 200 employees based in Bengaluru. Cashfree Payments is hiring for 1 roles in engineering. https://bookfac",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Amazon"
+      ],
+      "past_company_urls": {
+        "Amazon": "https://www.ycombinator.com/companies/cashfree-payments"
+      }
+    },
+    "reeju-datta": {
+      "startup_id": "cashfree",
+      "name": "Reeju Datta",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/cashfree-payments",
+      "snippet": "ext-gen digital payments provider for India. Founded in  by Reeju Datta and Akash Sinha, Cashfree Payments has 200 employees based in Bengaluru. Cashfree Payments is hiring for 1 roles in engineering.",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "rajat-deshpande": {
+      "startup_id": "finbox",
+      "name": "Rajat Deshpande",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.finbox.in/about-us",
+      "snippet": "ness reps can write code. View Open Position Our leadership Rajat Deshpande CEO, Co-Founder Srijan Nagar Co-Founder Nikhil Bhawsinka Co-Founder Rajat Deshpande CEO, Co-Founder Srijan Nagar Co-Founder",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "anant-deshpande": {
+      "startup_id": "finbox",
+      "name": "Anant Deshpande",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.finbox.in/about-us",
+      "snippet": "am \u2013 122002, Haryana View Location Mumbai, India WeWork c/o Anant Deshpande C-20, G Block,Bandra-Kurla Complex Mumbai, Maharashtra 400051, India View location Company Information GSTIN/UIN 06AAJCM8593",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "pramey-jain": {
+      "startup_id": "tartanhq",
+      "name": "Pramey Jain",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.tartanhq.com/about-us",
+      "snippet": "ception to review Backed by Leading Investors Meet Our Team Pramey Jain Co-Founder & CEO Meet Semlani Co-Founder & COO Subhrangshu C. Chief Business Officer Dhaval Bhardwaj Chief Technology Officer Yo",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "meet-semlani": {
+      "startup_id": "tartanhq",
+      "name": "Meet Semlani",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.tartanhq.com/about-us",
+      "snippet": "eading Investors Meet Our Team Pramey Jain Co-Founder & CEO Meet Semlani Co-Founder & COO Subhrangshu C. Chief Business Officer Dhaval Bhardwaj Chief Technology Officer Your systems are ready. Is your",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "pei-fu-hsieh": {
+      "startup_id": "karbon-card",
+      "name": "Pei-fu Hsieh",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/karbon-card",
+      "snippet": "ate Card solution for Indian businesses. Founded in 2019 by Pei-fu Hsieh, Karbon Card has 144 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/logos/3f6aa0d3f6959fd682d",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "McKinsey",
+        "Kleiner Perkins"
+      ],
+      "past_company_urls": {
+        "McKinsey": "https://www.ycombinator.com/companies/karbon-card",
+        "Kleiner Perkins": "https://www.ycombinator.com/companies/karbon-card"
+      }
+    },
+    "deepti-sanghi": {
+      "startup_id": "kodo",
+      "name": "Deepti Sanghi",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/kodo",
+      "snippet": "management platform for Indian startups. Founded in 2019 by Deepti Sanghi, Kodo has 45 employees based in Mumbai, Maharashtra, India. Kodo is hiring for 4 roles in engineering and legal. https://bookf",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vasanth-kamath": {
+      "startup_id": "smallcase",
+      "name": "Vasanth Kamath",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/smallcase",
+      "snippet": "ge Venture investment stage Venture ; region India Founders Vasanth Kamath Anugrah Shrivastava Rohan Gupta For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contact",
+      "verified_education": [
+        "IIT Kharagpur"
+      ],
+      "education_urls": {
+        "IIT Kharagpur": "https://www.smallcase.com/about"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "rohan-gupta": {
+      "startup_id": "smallcase",
+      "name": "Rohan Gupta",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/smallcase",
+      "snippet": "; region India Founders Vasanth Kamath Anugrah Shrivastava Rohan Gupta For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Offices US India Sing",
+      "verified_education": [
+        "IIT Kharagpur"
+      ],
+      "education_urls": {
+        "IIT Kharagpur": "https://www.smallcase.com/about"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "anugrah-shrivastava": {
+      "startup_id": "smallcase",
+      "name": "Anugrah Shrivastava",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/smallcase",
+      "snippet": "stment stage Venture ; region India Founders Vasanth Kamath Anugrah Shrivastava Rohan Gupta For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com O",
+      "verified_education": [
+        "IIT Kharagpur"
+      ],
+      "education_urls": {
+        "IIT Kharagpur": "https://www.smallcase.com/about"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "sujith-narayanan": {
+      "startup_id": "fi-money",
+      "name": "Sujith Narayanan",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://fi.money/about",
+      "snippet": "genuinely believe they can revolutionise money management. Sujith Narayanan Founding Team, Cocktail Maestro Ex-Google Sumit Gwalani Founding Team, Chess Whiz Ex-Google Arvind TP Founding Team, Fitnes",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Google"
+      ],
+      "past_company_urls": {
+        "Google": "https://fi.money/about"
+      }
+    },
+    "sumit-gwalani": {
+      "startup_id": "fi-money",
+      "name": "Sumit Gwalani",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://fi.money/about",
+      "snippet": "Sujith Narayanan Founding Team, Cocktail Maestro Ex-Google Sumit Gwalani Founding Team, Chess Whiz Ex-Google Arvind TP Founding Team, Fitness Maniac Ex-Google Neeraj Bhope Founding Team, Life of the",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Google"
+      ],
+      "past_company_urls": {
+        "Google": "https://fi.money/about"
+      }
+    },
+    "jitendra-gupta": {
+      "startup_id": "jupiter",
+      "name": "Jitendra Gupta",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://jupiter.money/about-us/",
+      "snippet": "ia Building a neobank is the toughest thing, says Jupiter\u2019s Jitendra Gupta April 4, 2025 Moneycontrol Jupiter CEO Jitendra Gupta On Going Beyond Bank Tie-Ups, Building Under Regulatory Scrutiny March",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "anil-goteti": {
+      "startup_id": "scapia",
+      "name": "Anil Goteti",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/scapia",
+      "snippet": "ook travel experiences, flights, stays on the app. Founders Anil Goteti LinkedIn Elevation Team Mridul Arora Partner Built for the Audacious Subscribe to our newsletter Sign Up Bengaluru, India 9th Fl",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "misbah-ashraf": {
+      "startup_id": "jar",
+      "name": "Misbah Ashraf",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.myjar.app/about",
+      "snippet": "repeated every day. And we walk that talk. Meet Our Leaders Misbah Ashraf Co-founder & Chief Product Officer LINKEDIN Nishchay AG Co-founder & Chief Executive Officer LINKEDIN Akashdeep Singal VP, Mar",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "nishchay-ag": {
+      "startup_id": "jar",
+      "name": "Nishchay AG",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.myjar.app/about",
+      "snippet": "s Misbah Ashraf Co-founder & Chief Product Officer LINKEDIN Nishchay AG Co-founder & Chief Executive Officer LINKEDIN Akashdeep Singal VP, Marketing LINKEDIN Prashant Singh Product LINKEDIN Ankit Dhaw",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "raghunandan-g": {
+      "startup_id": "zolve",
+      "name": "Raghunandan G",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://zolve.com/about-us",
+      "snippet": "ort they need to thrive in the United States. Meet the team Raghunandan G Founder & CEO View Profile Experience Founder & Director Prudhvi Varma Operations View Profile Experience Associate Director C",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "abhishek-poddar": {
+      "startup_id": "plum",
+      "name": "Abhishek Poddar",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/plum",
+      "snippet": "investment stage Seed ; region India Founders Saurabh Arora Abhishek Poddar For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Offices US India",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "saurabh-arora": {
+      "startup_id": "plum",
+      "name": "Saurabh Arora",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/plum",
+      "snippet": "Stage Growth investment stage Seed ; region India Founders Saurabh Arora Abhishek Poddar For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Off",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "mayank-kale": {
+      "startup_id": "loop-health",
+      "name": "Mayank Kale",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/loop-health",
+      "snippet": "h insurance plan for employees in India. Founded in 2017 by Mayank Kale and Ryan Singh, Loop Health has 27 employees based in Pune, Maharashtra, India. https://bookface-images.s3.us-west-2.amazonaws.c",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ryan-singh": {
+      "startup_id": "loop-health",
+      "name": "Ryan Singh",
+      "role": "Co-Founder & COO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/loop-health",
+      "snippet": "for employees in India. Founded in 2017 by Mayank Kale and Ryan Singh, Loop Health has 27 employees based in Pune, Maharashtra, India. https://bookface-images.s3.us-west-2.amazonaws.com/logos/c92f8af",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "tarun-bhambra": {
+      "startup_id": "orange-health-labs",
+      "name": "Tarun Bhambra",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/orange-health-labs",
+      "snippet": "s leading on-demand diagnostics company. Founded in 2020 by Tarun Bhambra and Dhruv Gupta, Orange Health Labs has 2000 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "dhruv-gupta": {
+      "startup_id": "orange-health-labs",
+      "name": "Dhruv Gupta",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/orange-health-labs",
+      "snippet": "d diagnostics company. Founded in 2020 by Tarun Bhambra and Dhruv Gupta, Orange Health Labs has 2000 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/logos/3c1a68dd9609",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Practo"
+      ],
+      "past_company_urls": {
+        "Practo": "https://www.ycombinator.com/companies/orange-health-labs"
+      }
+    },
+    "prashant-warier": {
+      "startup_id": "qure-ai",
+      "name": "Prashant Warier",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.qure.ai/about-us",
+      "snippet": "using Chest X-ray solution 2021 Forbes Leadership Award for Prashant Warier, CEO for exemplary work during COVID -19 Featured in CB Insights most promising health-tech startups FDA certification for B",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Fractal Analytics"
+      ],
+      "past_company_urls": {
+        "Fractal Analytics": "https://www.qure.ai/about-us"
+      }
+    },
+    "tathagato-rai-dastidar": {
+      "startup_id": "sigtuple",
+      "name": "Tathagato Rai Dastidar",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://sigtuple.com/about/",
+      "snippet": "dership The leadership team Backed by marquee investors. TR Tathagato Rai Dastidar Founder & CEO Ph.D. CS, IIT Kharagpur PB Pranat Bhadani Co-founder and Business head B.Tech - IIT Bombay RE Dr Renu E",
+      "verified_education": [
+        "IIT Kharagpur"
+      ],
+      "education_urls": {
+        "IIT Kharagpur": "https://sigtuple.com/about/"
+      },
+      "verified_past_companies": [
+        "American Express"
+      ],
+      "past_company_urls": {
+        "American Express": "https://sigtuple.com"
+      }
+    },
+    "geetha-manjunath": {
+      "startup_id": "niramai",
+      "name": "Geetha Manjunath",
+      "role": "Founder, CEO & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://niramai.com/team/",
+      "snippet": "ications Contact us Screening Centres Meet Our Amazing Team Geetha Manjunath Founder and CEO Vicky Nanda Chief Operating Officer Shankar Boorla Head of Finance Himanshu Madhu Head of Products, Directo",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "mudit-dandwate": {
+      "startup_id": "dozee",
+      "name": "Mudit Dandwate",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.dozeehealth.ai/about-us",
+      "snippet": "ing 2023 Awards & Recognitions Our Investors Our Leadership Mudit Dandwate CEO & Co-Founder View Profile Gaurav Parchani CTO & Co-Founder View Profile Sameer Dashputre Chief Strategy Officer View Prof",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "gaurav-parchani": {
+      "startup_id": "dozee",
+      "name": "Gaurav Parchani",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.dozeehealth.ai/about-us",
+      "snippet": "Our Leadership Mudit Dandwate CEO & Co-Founder View Profile Gaurav Parchani CTO & Co-Founder View Profile Sameer Dashputre Chief Strategy Officer View Profile Want to know more about our solution? Con",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ravish-naresh": {
+      "startup_id": "khatabook",
+      "name": "Ravish Naresh",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/khatabook",
+      "snippet": "inancial Services like Lending on your\u2026. Founded in 2019 by Ravish Naresh, Khatabook has 350 employees based in Bengaluru. https://bookface-images.s3.us-west-2.amazonaws.com/logos/8bc7c2fc0430b33d5e70",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "jaideep-poonia": {
+      "startup_id": "khatabook",
+      "name": "Jaideep Poonia",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/khatabook",
+      "snippet": "esh Ashish Sonone Dhanesh Kumar Vaibhav Kalpe Rishabh Gupta Jaideep Poonia Gaurav Lahoti For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Offi",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vijay-rayapati": {
+      "startup_id": "atomicwork",
+      "name": "Vijay Rayapati",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.atomicwork.com/company/about",
+      "snippet": "our Series A funding -> Meet the leaders driving our vision Vijay Rayapati Co-founder & CEO Kiran Darisi Co-founder & CTO Parsuram Vijayshankar Co-founder & Product Design Lenin Gali Chief Business Of",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Nutanix"
+      ],
+      "past_company_urls": {
+        "Nutanix": "https://www.atomicwork.com/company/about"
+      }
+    },
+    "kiran-darisi": {
+      "startup_id": "atomicwork",
+      "name": "Kiran Darisi",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.atomicwork.com/company/about",
+      "snippet": "leaders driving our vision Vijay Rayapati Co-founder & CEO Kiran Darisi Co-founder & CTO Parsuram Vijayshankar Co-founder & Product Design Lenin Gali Chief Business Officer Aparna Chugh Head of Produ",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Freshworks"
+      ],
+      "past_company_urls": {
+        "Freshworks": "https://www.atomicwork.com/company/about"
+      }
+    },
+    "srikrishna-swaminathan": {
+      "startup_id": "factors-ai",
+      "name": "Srikrishna Swaminathan",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/factors-ai",
+      "snippet": "2020. Founders Praveen Das LinkedIn Aravind Murthy LinkedIn Srikrishna Swaminathan LinkedIn Elevation Team Ravi Adusumalli Co-Managing Partner Krishna Mehra Partner Built for the Audacious Subscribe t",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "siva-rajamani": {
+      "startup_id": "everstage",
+      "name": "Siva Rajamani",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/everstage",
+      "snippet": "spiff (Sales Performance Incentive Fund) programs. Founders Siva Rajamani Linkedin Vivek Suriyamoorthy Linkedin Elevation Team Mukul Arora Co-Managing Partner Poorvi Vijay Principal Built for the Auda",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vivek-suriyamoorthy": {
+      "startup_id": "everstage",
+      "name": "Vivek Suriyamoorthy",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.elevationcapital.com/portfolio/everstage",
+      "snippet": "e Incentive Fund) programs. Founders Siva Rajamani Linkedin Vivek Suriyamoorthy Linkedin Elevation Team Mukul Arora Co-Managing Partner Poorvi Vijay Principal Built for the Audacious Subscribe to our",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "prabhu-ramachandran": {
+      "startup_id": "facilio",
+      "name": "Prabhu Ramachandran",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://facilio.com/about/",
+      "snippet": "tors, FM providers, retail, healthcare Led by our founders. Prabhu Ramachandran Co-founder and Chief Executive Officer Raj Subramanian Co-founder and Chief Product Officer Yogendra Babu Co-founder and",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "arvind-parthiban": {
+      "startup_id": "superops-ai",
+      "name": "Arvind Parthiban",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://superops.com/about-us",
+      "snippet": "IT for others. SuperOps operates the AI-powered enterprise. Arvind Parthiban Founder, SuperOps MEET OUR FOUNDER The work isn't the hard part. The tools are. Arvind Parthiban has spent over 20 years in",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "suresh-sambandam": {
+      "startup_id": "kissflow",
+      "name": "Suresh Sambandam",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://kissflow.com/about-us/",
+      "snippet": "003 2005 2007 2012 2016 2018 2020 2021 Now Meet Our Founder Suresh Sambandam CEO & Founder Suresh is a first-generation entrepreneur well-known for putting India on the global SaaS map. His vision to",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "jayant-paleti": {
+      "startup_id": "darwinbox",
+      "name": "Jayant Paleti",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/darwinbox",
+      "snippet": "nt stage Venture ; region India Founders Rohit Chennamaneni Jayant Paleti Chaitanya Peddi For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Off",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "EY"
+      ],
+      "past_company_urls": {
+        "EY": "https://darwinbox.com"
+      }
+    },
+    "chaitanya-peddi": {
+      "startup_id": "darwinbox",
+      "name": "Chaitanya Peddi",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/darwinbox",
+      "snippet": "re ; region India Founders Rohit Chennamaneni Jayant Paleti Chaitanya Peddi For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Offices US India",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vijay-yalamanchili": {
+      "startup_id": "keka",
+      "name": "Vijay Yalamanchili",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Keka_HR",
+      "snippet": "any Keka HR Industry Software Founded 21 July 2014 Founders Vijay Yalamanchili (CEO) Headquarters Hyderabad , Telangana , India Products Human resource management Payroll automation Website Official w",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "suyash-singh": {
+      "startup_id": "galaxeye",
+      "name": "Suyash Singh",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.galaxeye.space/about",
+      "snippet": "unch aboard a SpaceX Transporter mission. our founding team Suyash Singh CEO & Co-Founder Denil Chawda CTO & Co-Founder Pranit Mehta VP - Sales Ops & Co-Founder Kishan Thakkar VP - Engineering & Co-Fo",
+      "verified_education": [
+        "IIT Madras"
+      ],
+      "education_urls": {
+        "IIT Madras": "https://www.galaxeye.space/about"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "adrian-schmidt": {
+      "startup_id": "sarla-aviation",
+      "name": "Adrian Schmidt",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Sarla_Aviation",
+      "snippet": "Electric aircraft Founded October 2023 ( 2023-10 ) Founders Adrian Schmidt Rakesh Gaonkar Headquarters Bengaluru , India Key people Adrian Schmidt ( CEO ) Rakesh Gaonkar ( CTO ) Products eVTOL aircraf",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Lilium"
+      ],
+      "past_company_urls": {
+        "Lilium": "https://en.wikipedia.org/wiki/Sarla_Aviation"
+      }
+    },
+    "rakesh-gaonkar": {
+      "startup_id": "sarla-aviation",
+      "name": "Rakesh Gaonkar",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Sarla_Aviation",
+      "snippet": "ft Founded October 2023 ( 2023-10 ) Founders Adrian Schmidt Rakesh Gaonkar Headquarters Bengaluru , India Key people Adrian Schmidt ( CEO ) Rakesh Gaonkar ( CTO ) Products eVTOL aircraft Number of emp",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "akshay-shekhar": {
+      "startup_id": "kazam",
+      "name": "Akshay Shekhar",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://kazam.energy/about-us",
+      "snippet": "le, accessible and resilient. Our Founding Members LinkedIn Akshay Shekhar Co-Founder & CEO LinkedIn Vaibhav Tyagi Co-Founder LinkedIn Paras Shah Co-Founder & COO Our story 2020 2021 2022 2023 2024 20",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vaibhav-tyagi": {
+      "startup_id": "kazam",
+      "name": "Vaibhav Tyagi",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://kazam.energy/about-us",
+      "snippet": "g Members LinkedIn Akshay Shekhar Co-Founder & CEO LinkedIn Vaibhav Tyagi Co-Founder LinkedIn Paras Shah Co-Founder & COO Our story 2020 2021 2022 2023 2024 2025 November Kazam among Top 5 companies a",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "sangeet-kumar": {
+      "startup_id": "addverb",
+      "name": "Sangeet Kumar",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://addverb.com/about-us/",
+      "snippet": "di interacted with a wide range of entrepreneurs, including Sangeet Kumar, CEO Addverb. The company\u2019s presence at the e... Read more Addverb\u2019s Eight Years Strong: Celebrates with a Tree Plantation Dri",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "srinath-ravichandran": {
+      "startup_id": "agnikul",
+      "name": "Srinath Ravichandran",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/AgniKul_Cosmos",
+      "snippet": "ember 2017 ; 9 years ago ( 1 December 2017 ) [ 1 ] Founders Srinath Ravichandran Moin SPM Satyanaryan Chakravarthy Janardhana Raju Headquarters National Centre for Combustion Research and Development,",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "moin-spm": {
+      "startup_id": "agnikul",
+      "name": "Moin SPM",
+      "role": "Co-Founder & COO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/AgniKul_Cosmos",
+      "snippet": "ago ( 1 December 2017 ) [ 1 ] Founders Srinath Ravichandran Moin SPM Satyanaryan Chakravarthy Janardhana Raju Headquarters National Centre for Combustion Research and Development, IIT Madras , Chennai",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "awais-ahmed": {
+      "startup_id": "pixxel",
+      "name": "Awais Ahmed",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Pixxel",
+      "snippet": "ce Founded February 2019 ; 7 years ago ( 2019-02 ) Founders Awais Ahmed Kshitij Khandelwal Headquarters Bengaluru, India El Segundo, CA [ 1 ] Key people Awais Ahmed ( CEO ) Kshitij Khandelwal ( CTO )",
+      "verified_education": [
+        "BITS Pilani"
+      ],
+      "education_urls": {
+        "BITS Pilani": "https://en.wikipedia.org/wiki/Pixxel"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "kshitij-khandelwal": {
+      "startup_id": "pixxel",
+      "name": "Kshitij Khandelwal",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Pixxel",
+      "snippet": "ebruary 2019 ; 7 years ago ( 2019-02 ) Founders Awais Ahmed Kshitij Khandelwal Headquarters Bengaluru, India El Segundo, CA [ 1 ] Key people Awais Ahmed ( CEO ) Kshitij Khandelwal ( CTO ) Products Hyp",
+      "verified_education": [
+        "BITS Pilani"
+      ],
+      "education_urls": {
+        "BITS Pilani": "https://en.wikipedia.org/wiki/Pixxel"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vipul-singh": {
+      "startup_id": "aereo",
+      "name": "Vipul Singh",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://aereo.io/about/",
+      "snippet": "own as Aarav Unmanned Systems, Aereo was founded in 2013 by Vipul Singh and Suhas Banshiwala in the research labs of IIT Kanpur. They harboured a groundbreaking vision to pioneer drone services and so",
+      "verified_education": [
+        "IIT Kanpur"
+      ],
+      "education_urls": {
+        "IIT Kanpur": "https://aereo.io/about/"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "rishabh-goel": {
+      "startup_id": "credgenics",
+      "name": "Rishabh Goel",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.credgenics.com/about",
+      "snippet": "ective, most efficient way. Anand Agrawal Co-Founder & CPTO Rishabh Goel Co-Founder & CEO Mayank Khera Co-Founder & COO M. V. Nair Strategic Advisor Ravindra Pandey Strategic Advisor Anil Kundu Head o",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "chirag-taneja": {
+      "startup_id": "gokwik",
+      "name": "Chirag Taneja",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.gokwik.co/about",
+      "snippet": "eive online shopping and redefine the e-commerce ecosystem! Chirag Taneja Co-Founder & CEO, GoKwik Our Vision Our vision is to bring a change in the e-Commerce landscape and take brands on a high-spee",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "apurv-agrawal": {
+      "startup_id": "squadstack",
+      "name": "Apurv Agrawal",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.squadstack.ai/culture",
+      "snippet": "tion deserves to be heard, not processed. Meet the Founders Apurv Agrawal Co-Founder & CEO Will argue for mutton biryani like it\u2019s a boardroom decision. Kanika Jain Co-Founder, Product Has strong opin",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vikas-gulati": {
+      "startup_id": "squadstack",
+      "name": "Vikas Gulati",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.squadstack.ai/culture",
+      "snippet": "love for chai, and sugar reserved strictly for the latter. Vikas Gulati Co-Founder & CTO Often found trading keyboards for adventure sports on weekends. Growing Momentum \u20b9190 Cr Total Funding 50+ Ent",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "mohit-kumar": {
+      "startup_id": "ultrahuman",
+      "name": "Mohit Kumar",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Ultrahuman",
+      "snippet": "when to remove this message ) Ultrahuman Healthcare Founder Mohit Kumar Vatsal Singhal Headquarters Bengaluru, India Products Ultrahuman Ring Ultrahuman M1 Number of employees 51-200 Ultrahuman is a h",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vatsal-singhal": {
+      "startup_id": "ultrahuman",
+      "name": "Vatsal Singhal",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Ultrahuman",
+      "snippet": "ve this message ) Ultrahuman Healthcare Founder Mohit Kumar Vatsal Singhal Headquarters Bengaluru, India Products Ultrahuman Ring Ultrahuman M1 Number of employees 51-200 Ultrahuman is a health techno",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "pranav-goel": {
+      "startup_id": "porter",
+      "name": "Pranav Goel",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Porter_(company)",
+      "snippet": "ogistics Founded 2014 Founder Vikas Choudhary, Uttam Digga, Pranav Goel Headquarters Bengaluru, India Area served India, UAE, Turkey Revenue \u20b94,306 crore Website https://porter.in/ SmartShift Logistic",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ashok-hariharan": {
+      "startup_id": "idfy",
+      "name": "Ashok Hariharan",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.idfy.com/team-overview/",
+      "snippet": "rces \u25be About Us \u25be Self-Serve \u25be Login Book a Demo Our Team . Ashok Hariharan Chief Executive Officer #EnergizerBunny Paritosh Desai Chief Product & Marketing Officer #IceCool Wriju Ray Chief Business O",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "swapnil-shah": {
+      "startup_id": "freight-tiger",
+      "name": "Swapnil Shah",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.freighttiger.com/about-us/",
+      "snippet": "re, marketplaces, finance, and global technology companies. Swapnil Shah Founder CEO 22+ years across operations and logistics, with an MBA from Harvard Business School. Sriram Ramnarayan Chief Busine",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "deepanshu-arora": {
+      "startup_id": "toddle",
+      "name": "Deepanshu Arora",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/toddle",
+      "snippet": "ge Venture investment stage Venture ; region India Founders Deepanshu Arora Parita Parekh Nikhil Poonawala Misbah Jafary Gautam Arora For media inquiries, please email: pr@peakxv.com For general inqui",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "sanket-shah": {
+      "startup_id": "invideo",
+      "name": "Sanket Shah",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.peakxv.com/companies/invideo",
+      "snippet": "ure investment stage Seed ; Venture ; region India Founders Sanket Shah Anshul Khandelwal For media inquiries, please email: pr@peakxv.com For general inquiries, please email: contactus@peakxv.com Off",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "prashant-mahajan": {
+      "startup_id": "zeda-io",
+      "name": "Prashant Mahajan",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://zeda.io/about",
+      "snippet": "people behind the product Vaibhav Depura Co-Founder and CTO Prashant Mahajan Founder and CEO Customer testimonials Zeda.io is highly customizable, especially since different product managers/companies",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "parth-garg": {
+      "startup_id": "vance",
+      "name": "Parth Garg",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/aspora",
+      "snippet": "ccount to manage money across the world. Founded in 2022 by Parth Garg, Aspora has 85 employees based in London. https://bookface-images.s3.us-west-2.amazonaws.com/logos/74f26f17eb6617a18581562a7c4d90",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ganesh-gopalan": {
+      "startup_id": "gnani-ai",
+      "name": "Ganesh Gopalan",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.gnani.ai/about-us",
+      "snippet": "reign, on your own infrastructure. 2030 Meet the Leadership Ganesh Gopalan Co-Founder & CEO Ananth Nagaraj Co-Founder & CTO Bharath Shankar Co-Founder and Chief Product & Engineering Officer Join Our",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ananth-nagaraj": {
+      "startup_id": "gnani-ai",
+      "name": "Ananth Nagaraj",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.gnani.ai/about-us",
+      "snippet": "e. 2030 Meet the Leadership Ganesh Gopalan Co-Founder & CEO Ananth Nagaraj Co-Founder & CTO Bharath Shankar Co-Founder and Chief Product & Engineering Officer Join Our Team We exist to super\u2011charge hu",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ravi-ravulaparthi": {
+      "startup_id": "qapita",
+      "name": "Ravi Ravulaparthi",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.qapita.com/about",
+      "snippet": "ut the wellbeing of our employees. Our Backers Our Founders Ravi Ravulaparthi CEO Lakshman Gupta COO Vamsee Mohan Kamabathula CTO Our board of directors Wilson Cuaca Co-founder & Managing Partner \u200d Ea",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "sachin-jain": {
+      "startup_id": "requestly",
+      "name": "Sachin Jain",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/requestly",
+      "snippet": "rnative Open-Source Postman alternative. Founded in 2021 by Sachin Jain and Sagar Soni, Requestly has 19 employees based in San Francisco. https://bookface-images.s3.us-west-2.amazonaws.com/logos/0f99",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Adobe",
+        "Google"
+      ],
+      "past_company_urls": {
+        "Adobe": "https://www.ycombinator.com/companies/requestly",
+        "Google": "https://www.ycombinator.com/companies/requestly"
+      }
+    },
+    "sparsh-gupta": {
+      "startup_id": "wingify",
+      "name": "Sparsh Gupta",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://wingify.com/company/leadership/",
+      "snippet": "more than company ego. Here\u2019s what\u2019s driving them forward. Sparsh Gupta Chief Executive Officer Sparsh has spent over 15 years turning curiosity into large-scale systems that help teams see their cus",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "ezhil-subbian": {
+      "startup_id": "string-bio",
+      "name": "Ezhil Subbian",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.stringbio.com/leadership.html",
+      "snippet": "forming India Award 2018 from United Nations/NITI Aayog. Dr.Ezhil Subbian CEO & Co-Founder Vinod is a transformational leader and manager with more than two decades of experience leading large, cross-",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "binny-gill": {
+      "startup_id": "kognitos",
+      "name": "Binny Gill",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.kognitos.com/about-us/",
+      "snippet": "esses can rely on, all through the power of plain English.\u201d Binny Gill Kognitos Founder & CEO Meet the team behind the platform. Binny Gill Founder & CEO Jerome Joseph VP of Global Support Amit Dinesh",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "madhusudanan-r": {
+      "startup_id": "m2p-fintech",
+      "name": "Madhusudanan R.",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://m2pfintech.com/about-us/",
+      "snippet": "r a truly great place to work Previous Next Leadership Team Madhusudanan R Co-Founder Knowledge powerhouse and weekend chef, Madhu feels start-ups are constantly challenged. He aims to transform every",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "jaspreet-singh": {
+      "startup_id": "druva",
+      "name": "Jaspreet Singh",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Druva",
+      "snippet": "loud computing Backup Founded 2008 in Pune , India Founders Jaspreet Singh, Milind Borate, Ramani Kothandaraman Headquarters Santa Clara , California , United States Key people Jaspreet Singh (CEO) Mi",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Veritas Software"
+      ],
+      "past_company_urls": {
+        "Veritas Software": "https://en.wikipedia.org/wiki/Druva"
+      }
+    },
+    "milind-borate": {
+      "startup_id": "druva",
+      "name": "Milind Borate",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Druva",
+      "snippet": "ackup Founded 2008 in Pune , India Founders Jaspreet Singh, Milind Borate, Ramani Kothandaraman Headquarters Santa Clara , California , United States Key people Jaspreet Singh (CEO) Milind Borate (CTO",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Veritas Software"
+      ],
+      "past_company_urls": {
+        "Veritas Software": "https://en.wikipedia.org/wiki/Druva"
+      }
+    },
+    "samir-bodas": {
+      "startup_id": "icertis",
+      "name": "Samir Bodas",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Icertis",
+      "snippet": "Headquarters Bellevue, Washington United States Key people Samir Bodas ( co-founder, CEO ) [ 2 ] [ 3 ] Monish Darda ( co-founder, CTO ) [ 4 ] [ 3 ] Industry Internet Software and Services Products Ic",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Microsoft",
+        "Aztecsoft"
+      ],
+      "past_company_urls": {
+        "Microsoft": "https://en.wikipedia.org/wiki/Icertis",
+        "Aztecsoft": "https://en.wikipedia.org/wiki/Icertis"
+      }
+    },
+    "monish-darda": {
+      "startup_id": "icertis",
+      "name": "Monish Darda",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Icertis",
+      "snippet": "ates Key people Samir Bodas ( co-founder, CEO ) [ 2 ] [ 3 ] Monish Darda ( co-founder, CTO ) [ 4 ] [ 3 ] Industry Internet Software and Services Products Icertis Contract Intelligence (ICI) Employees",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "krishna-depura": {
+      "startup_id": "mindtickle",
+      "name": "Krishna Depura",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.mindtickle.com/about-us/",
+      "snippet": "on of ISO Certifications Read more Meet our leadership team Krishna Depura Chief Executive Officer Deepak Diwakar Chief Operating Officer Nishant Mungali Chief Customer Officer Ankur Verma Chief Finan",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [
+        "Microsoft"
+      ],
+      "past_company_urls": {
+        "Microsoft": "https://www.mindtickle.com"
+      }
+    },
+    "deepak-diwakar": {
+      "startup_id": "mindtickle",
+      "name": "Deepak Diwakar",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.mindtickle.com/about-us/",
+      "snippet": "our leadership team Krishna Depura Chief Executive Officer Deepak Diwakar Chief Operating Officer Nishant Mungali Chief Customer Officer Ankur Verma Chief Financial Officer Raman Baijal SVP, GTM Stra",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "kedar-kulkarni": {
+      "startup_id": "hyperverge",
+      "name": "Kedar Kulkarni",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://hyperverge.co/about-us/",
+      "snippet": "gs clarity, energy, and structure to everything he touches. Kedar Kulkarni Co-founder & CEO Kishore has been the glue holding everything together: product, people and culture, business development, le",
+      "verified_education": [
+        "IIT Madras"
+      ],
+      "education_urls": {
+        "IIT Madras": "https://hyperverge.co/about-us/"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "vignesh-krishnakumar": {
+      "startup_id": "hyperverge",
+      "name": "Vignesh Krishnakumar",
+      "role": "Co-Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://hyperverge.co/about-us/",
+      "snippet": "-to-hearts. Kishore Natarajan Co-founder & Chief Generalist Vignesh Krishnakumar, aka KV, is the CTO and co-founder of HyperVerge. The force behind much of what we do, KV\u2019s clarity of thought and deep",
+      "verified_education": [
+        "IIT Madras"
+      ],
+      "education_urls": {
+        "IIT Madras": "https://hyperverge.co/about-us/"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "raghu-ravinutala": {
+      "startup_id": "yellow-ai",
+      "name": "Raghu Ravinutala",
+      "role": "Co-Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Yellow.ai",
+      "snippet": "Industry Software Founded 2016 in Bangalore , India Founder Raghu Ravinutala Jaya Kishore Reddy Gollareddy Rashid Khan Headquarters San Mateo, California , United States Area served Worldwide Number o",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "rashid-khan": {
+      "startup_id": "yellow-ai",
+      "name": "Rashid Khan",
+      "role": "Co-Founder & CPO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://en.wikipedia.org/wiki/Yellow.ai",
+      "snippet": "ndia Founder Raghu Ravinutala Jaya Kishore Reddy Gollareddy Rashid Khan Headquarters San Mateo, California , United States Area served Worldwide Number of employees 650+ (2024 [ 1 ] ) Parent Bitonic T",
+      "verified_education": [],
+      "education_urls": {},
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    },
+    "alok-bishoyi": {
+      "startup_id": "routerplus",
+      "name": "Alok Bishoyi",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/routerplus",
+      "snippet": "ence: the right model at the best price. Founded in 2026 by Alok Bishoyi and Lakshmi Narayana Chappidi, RouterPlus has 3 employees based in San Francisco. https://bookface-images.s3.us-west-2.amazonaw",
+      "verified_education": [
+        "IIT Bombay"
+      ],
+      "education_urls": {
+        "IIT Bombay": "https://www.ycombinator.com/companies/routerplus"
+      },
+      "verified_past_companies": [
+        "AWL Inc"
+      ],
+      "past_company_urls": {
+        "AWL Inc": "https://www.ycombinator.com/companies/routerplus"
+      }
+    },
+    "lakshmi-narayana-chappidi": {
+      "startup_id": "routerplus",
+      "name": "Lakshmi Narayana Chappidi",
+      "role": "Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/routerplus",
+      "snippet": "odel at the best price. Founded in 2026 by Alok Bishoyi and Lakshmi Narayana Chappidi, RouterPlus has 3 employees based in San Francisco. https://bookface-images.s3.us-west-2.amazonaws.com/logos/4f925",
+      "verified_education": [
+        "IIT Bombay"
+      ],
+      "education_urls": {
+        "IIT Bombay": "https://www.ycombinator.com/companies/routerplus"
+      },
+      "verified_past_companies": [
+        "Trupeer AI"
+      ],
+      "past_company_urls": {
+        "Trupeer AI": "https://www.ycombinator.com/companies/routerplus"
+      }
+    },
+    "onkar-borade": {
+      "startup_id": "lab0",
+      "name": "Onkar Borade",
+      "role": "Founder & CEO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/lab0",
+      "snippet": "s Agent harness for ERP implementations. Founded in 2026 by Onkar Borade, Lakshya Gupta, and Sujay Srivastava, Lab0 has 10 employees based in Bengaluru. Lab0 is hiring for 4 roles in engineering, mark",
+      "verified_education": [
+        "IIT Bombay"
+      ],
+      "education_urls": {
+        "IIT Bombay": "https://www.ycombinator.com/companies/lab0"
+      },
+      "verified_past_companies": [
+        "Oracle"
+      ],
+      "past_company_urls": {
+        "Oracle": "https://www.ycombinator.com/companies/lab0"
+      }
+    },
+    "lakshya-gupta": {
+      "startup_id": "lab0",
+      "name": "Lakshya Gupta",
+      "role": "Founder & CTO",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/lab0",
+      "snippet": "s for ERP implementations. Founded in 2026 by Onkar Borade, Lakshya Gupta, and Sujay Srivastava, Lab0 has 10 employees based in Bengaluru. Lab0 is hiring for 4 roles in engineering, marketing, and sal",
+      "verified_education": [
+        "IIT Bombay"
+      ],
+      "education_urls": {
+        "IIT Bombay": "https://www.ycombinator.com/companies/lab0"
+      },
+      "verified_past_companies": [
+        "Emergent",
+        "Cohesity"
+      ],
+      "past_company_urls": {
+        "Emergent": "https://www.ycombinator.com/companies/lab0",
+        "Cohesity": "https://lab0.ai/about"
+      }
+    },
+    "sujay-srivastava": {
+      "startup_id": "lab0",
+      "name": "Sujay Srivastava",
+      "role": "Co-Founder",
+      "confirmed": true,
+      "name_role_found_on_page": true,
+      "evidence_url": "https://www.ycombinator.com/companies/lab0",
+      "snippet": "ations. Founded in 2026 by Onkar Borade, Lakshya Gupta, and Sujay Srivastava, Lab0 has 10 employees based in Bengaluru. Lab0 is hiring for 4 roles in engineering, marketing, and sales. https://bookfac",
+      "verified_education": [
+        "IIT Madras"
+      ],
+      "education_urls": {
+        "IIT Madras": "https://www.ycombinator.com/companies/lab0"
+      },
+      "verified_past_companies": [],
+      "past_company_urls": {}
+    }
+  }
+}

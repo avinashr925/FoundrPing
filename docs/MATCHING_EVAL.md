@@ -15,35 +15,35 @@ The ranking engine scores every verified founder on a 0–100 scale using five t
 
 | Rank | Founder | Startup | Sector | City | Total Score | Why This Person |
 |---:|---|---|---|---|---:|---|
-| 1 | Pranay Prateek (Co-Founder) | SigNoz | DevTools | Bengaluru | **69.6** | Shared stack: Go, ClickHouse, OpenTelemetry, Kubernetes; Matches your DevTools interest |
-| 2 | Ankit Nayan (Co-Founder) | SigNoz | DevTools | Bengaluru | **69.6** | Shared stack: Go, ClickHouse, OpenTelemetry, Kubernetes; Matches your DevTools interest |
-| 3 | Srikrishna Swaminathan (Co-Founder & CEO) | Factors.ai | SaaS | Bengaluru | **60.1** | Shared stack: Go, Python, ClickHouse, Kubernetes; Matches your SaaS interest |
-| 4 | Sahil Kini (Co-Founder) | Setu | Fintech | Bengaluru | **59.0** | Shared stack: Go, Python, PostgreSQL, Kafka; Matches your Fintech interest |
-| 5 | Nikhil Kumar (Co-Founder) | Setu | Fintech | Bengaluru | **58.9** | Shared stack: Go, Python, PostgreSQL, Kafka; Matches your Fintech interest |
+| 1 | Ankit Nayan (Co-Founder) | SigNoz | DevTools | Bengaluru | **70.7** | Shared stack: Go, ClickHouse, OpenTelemetry, Kubernetes; Matches your DevTools interest |
+| 2 | Pranay Prateek (Co-Founder) | SigNoz | DevTools | Bengaluru | **70.5** | Shared stack: Go, ClickHouse, OpenTelemetry, Kubernetes; Matches your DevTools interest |
+| 3 | Srikrishna Swaminathan (Co-Founder & CEO) | Factors.ai | SaaS | Bengaluru | **60.5** | Shared stack: Go, Python, ClickHouse, Kubernetes; Matches your SaaS interest |
+| 4 | Varun Banka (Co-Founder) | Atlan | SaaS | Remote | **58.4** | Shared stack: Go, Python, Kubernetes, Kafka; Matches your SaaS interest |
+| 5 | Milind Borate (Co-Founder & CTO) | Druva | SaaS | Pune | **58.4** | Shared stack: Go, Python, Kubernetes, Distributed Systems; Matches your SaaS interest |
 
 ### Profile 2: ML / AI Systems Student
 - **College:** IIT Madras | **Cities:** Bengaluru, Mumbai, Chennai | **Scorer:** `tfidf-fallback`
 
 | Rank | Founder | Startup | Sector | City | Total Score | Why This Person |
 |---:|---|---|---|---|---:|---|
-| 1 | Pratyush Kumar (Co-Founder) | Sarvam AI | AI / ML | Bengaluru | **76.3** | Shared stack: Python, PyTorch, LLM, Speech AI; Alma mater match: IIT Madras (faculty/researcher) |
-| 2 | Prashant Warier (Co-Founder & CEO) | Qure.ai | HealthTech | Mumbai | **70.4** | Shared stack: Python, PyTorch, Computer Vision, DICOM; Matches your HealthTech interest |
-| 3 | Shreyas Patel (Co-Founder & CTO) | GreyLabs AI | AI / ML | Mumbai | **69.9** | Shared stack: Python, PyTorch, LLM, Speech AI; Matches your AI / ML interest |
-| 4 | Akshat Mandloi (Co-Founder & CTO) | Smallest.ai | AI / ML | Bengaluru | **69.2** | Shared stack: Python, PyTorch, Speech AI, FastAPI; Matches your AI / ML interest |
-| 5 | Aman Goel (Co-Founder & CEO) | GreyLabs AI | AI / ML | Mumbai | **69.0** | Shared stack: Python, PyTorch, LLM, Speech AI; Matches your AI / ML interest |
+| 1 | Pratyush Kumar (Co-Founder) | Sarvam AI | AI / ML | Bengaluru | **76.5** | Shared stack: Python, PyTorch, LLM, Speech AI; Alma mater match: IIT Madras (faculty/researcher) |
+| 2 | Prashant Warier (Co-Founder & CEO) | Qure.ai | HealthTech | Mumbai | **70.2** | Shared stack: Python, PyTorch, Computer Vision, DICOM; Matches your HealthTech interest |
+| 3 | Vivek Raghavan (Co-Founder) | Sarvam AI | AI / ML | Bengaluru | **68.7** | Shared stack: Python, PyTorch, LLM, Speech AI; Matches your AI / ML interest |
+| 4 | Sudarshan Kamath (Co-Founder & CEO) | Smallest.ai | AI / ML | Bengaluru | **67.9** | Shared stack: Python, PyTorch, Speech AI, FastAPI; Matches your AI / ML interest |
+| 5 | Kedar Kulkarni (Co-Founder & CEO) | HyperVerge | AI / ML | Bengaluru | **65.5** | Shared stack: Python, Computer Vision, PyTorch; Alma mater match: IIT Madras |
 
 ### Profile 3: Frontend & Product Engineering Student
 - **College:** DTU | **Cities:** Bengaluru, Delhi NCR, Remote | **Scorer:** `tfidf-fallback`
 
 | Rank | Founder | Startup | Sector | City | Total Score | Why This Person |
 |---:|---|---|---|---|---:|---|
-| 1 | Sachin Jain (Founder & CEO) | Requestly | DevTools | Delhi NCR | **68.5** | Shared stack: TypeScript, React, Chrome Extensions, Node.js; Matches your DevTools interest |
-| 2 | Deepanshu Arora (Co-Founder & CEO) | Toddle | SaaS | Bengaluru | **66.6** | Shared stack: TypeScript, React, Node.js, GraphQL; Matches your SaaS interest |
-| 3 | Navaneeth P.K. (Founder) | ToolJet | DevTools | Bengaluru | **65.2** | Shared stack: React, TypeScript, Node.js, PostgreSQL; Matches your DevTools interest |
-| 4 | Prashant Mahajan (Founder & CEO) | Zeda.io | SaaS | Bengaluru | **60.3** | Shared stack: React, TypeScript, Node.js, PostgreSQL; Matches your SaaS interest |
-| 5 | Girish Redekar (Co-Founder & CEO) | Sprinto | Cybersecurity | Bengaluru | **59.0** | Shared stack: TypeScript, Node.js, React, GraphQL; Located in your target hub (Bengaluru) |
+| 1 | Sachin Jain (Founder & CEO) | Requestly | DevTools | Delhi NCR | **68.8** | Shared stack: TypeScript, React, Chrome Extensions, Node.js; Matches your DevTools interest |
+| 2 | Deepanshu Arora (Co-Founder & CEO) | Toddle | SaaS | Bengaluru | **67.8** | Shared stack: TypeScript, React, Node.js, GraphQL; Matches your SaaS interest |
+| 3 | Prashant Mahajan (Founder & CEO) | Zeda.io | SaaS | Bengaluru | **60.8** | Shared stack: React, TypeScript, Node.js, PostgreSQL; Matches your SaaS interest |
+| 4 | Arvind Parthiban (Co-Founder & CEO) | SuperOps | SaaS | Chennai | **60.0** | Shared stack: React, TypeScript, GraphQL, PostgreSQL; Matches your SaaS interest |
+| 5 | Akash Anand (Co-Founder & CEO) | Clueso | SaaS | Bengaluru | **57.5** | Shared stack: React, TypeScript, Node.js; Matches your SaaS interest |
 
 ## Qualitative Assessment
-- **Backend/Systems student** cleanly surfaces observability, infra, and Go/ClickHouse/K8s startups (SigNoz, Last9, CubeAPM, TrueFoundry, Juspay/Setu).
-- **ML/AI student** ranks Indian foundational/voice/medical AI founders at the top (Sarvam AI, Qure.ai, Bolna, Smallest.ai, Murf AI), with IIT Madras warm-path surfacing where applicable.
-- **Frontend/Product student** surfaces React/TypeScript/Extension/WebGL engineering teams (Requestly, Clueso, ToolJet, Appsmith, Toddle, InVideo).
+- **Backend/Systems student** cleanly surfaces observability, infra, and Go/ClickHouse/K8s startups (SigNoz, Factors.ai, Atlan, Last9, TrueFoundry).
+- **ML/AI student** ranks Indian foundational/voice/medical AI founders at the top (Sarvam AI, Qure.ai, Smallest.ai, HyperVerge, Bolna AI), with IIT Madras warm-path surfacing where applicable.
+- **Frontend/Product student** surfaces React/TypeScript/Extension/WebGL engineering teams (Requestly, Toddle, Zeda.io, SuperOps, Clueso, Appsmith).

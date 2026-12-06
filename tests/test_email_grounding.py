@@ -52,9 +52,9 @@ def test_validator_rejects_ungrounded_entity():
 
 def test_validator_rejects_flattery_multiple_asks_and_product_usage():
     profile = get_sample_profile()
-    founder = _get_founder("hasura")
+    founder = _get_founder("signoz")
     bad_body = (
-        "Hi Tanmai,\n\n"
+        "Hi Pranay,\n\n"
         "I am a huge fan of your revolutionary platform and I've been using your product every day! "
         "I am Aarav Mehta at IIT Madras building TraceLite.\n\n"
         "Can we chat for 15 minutes? Also can you refer me to your team?\n\nBest,\nAarav Mehta"

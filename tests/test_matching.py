@@ -32,8 +32,27 @@ def test_matching_filters_unverified_by_default():
     assert len(verified_only) > 50
     assert all(m.founder.verified and m.founder.startup.verified for m in verified_only)
 
-    with_unverified = rank_founders(profile, founders, include_unverified=True)
-    assert len(with_unverified) > len(verified_only)
+    sample_startup = founders[0].startup
+    unverified_founder = Founder(
+        id="synthetic-unverified",
+        startup_id=sample_startup.id,
+        name="Unverified Test Founder",
+        role="Co-Founder",
+        bio_facts=["Test synthetic record"],
+        education=[],
+        past_companies=[],
+        email_status="unverified",
+        email_candidates=[],
+        source_urls=[],
+        verified=False,
+    )
+    unverified_founder.startup = sample_startup
+    augmented = list(founders) + [unverified_founder]
+
+    still_filtered = rank_founders(profile, augmented, include_unverified=False)
+    assert len(still_filtered) == len(verified_only)
+    with_unverified = rank_founders(profile, augmented, include_unverified=True)
+    assert len(with_unverified) == len(verified_only) + 1
 
 
 def test_matching_rewards_warm_path_and_stack():

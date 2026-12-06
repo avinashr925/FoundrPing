@@ -133,9 +133,9 @@ def run_eval():
 
     lines += [
         "## Qualitative Assessment",
-        "- **Backend/Systems student** cleanly surfaces observability, infra, and Go/ClickHouse/K8s startups (SigNoz, Last9, CubeAPM, TrueFoundry, Juspay/Setu).",
-        "- **ML/AI student** ranks Indian foundational/voice/medical AI founders at the top (Sarvam AI, Qure.ai, Bolna, Smallest.ai, Murf AI), with IIT Madras warm-path surfacing where applicable.",
-        "- **Frontend/Product student** surfaces React/TypeScript/Extension/WebGL engineering teams (Requestly, Clueso, ToolJet, Appsmith, Toddle, InVideo).",
+        "- **Backend/Systems student** cleanly surfaces observability, infra, and Go/ClickHouse/K8s startups (SigNoz, Factors.ai, Atlan, Last9, TrueFoundry).",
+        "- **ML/AI student** ranks Indian foundational/voice/medical AI founders at the top (Sarvam AI, Qure.ai, Smallest.ai, HyperVerge, Bolna AI), with IIT Madras warm-path surfacing where applicable.",
+        "- **Frontend/Product student** surfaces React/TypeScript/Extension/WebGL engineering teams (Requestly, Toddle, Zeda.io, SuperOps, Clueso, Appsmith).",
     ]
 
     (ROOT_DIR / "docs" / "MATCHING_EVAL.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

@@ -4526,7 +4526,99 @@ FOUNDERS = [
 ]
 
 
-def write_csvs():
+def write_csvs(apply_evidence: bool = False):
+    import argparse
+    import json
+    from data_pipeline.enrich_patches import (
+        ADD_FOUNDERS,
+        FOUNDER_PATCHES,
+        PRUNED_STARTUP_IDS,
+        REMOVE_FOUNDER_IDS,
+        STARTUP_PATCHES,
+    )
+
+    # Deduplicate startups by id (keep first occurrence) and apply patches/pruning
+    seen_sids = set()
+    clean_startups = []
+    for row in STARTUPS:
+        sid = row["id"]
+        if sid in PRUNED_STARTUP_IDS or sid in seen_sids:
+            continue
+        seen_sids.add(sid)
+        item = dict(row)
+        if sid in STARTUP_PATCHES:
+            item.update(STARTUP_PATCHES[sid])
+        clean_startups.append(item)
+
+    seen_fids = set()
+    clean_founders = []
+    for row in list(FOUNDERS) + list(ADD_FOUNDERS):
+        fid = row["id"]
+        sid = row["startup_id"]
+        if sid in PRUNED_STARTUP_IDS or fid in REMOVE_FOUNDER_IDS or fid in seen_fids:
+            continue
+        seen_fids.add(fid)
+        item = dict(row)
+        if fid in FOUNDER_PATCHES:
+            item.update(FOUNDER_PATCHES[fid])
+        clean_founders.append(item)
+
+    evidence_path = DATA_PIPELINE_DIR / "verification_evidence.json"
+    if apply_evidence and evidence_path.exists():
+        ev = json.loads(evidence_path.read_text(encoding="utf-8"))
+        confirmed_by_startup: dict[str, int] = {}
+        for f_item in clean_founders:
+            fev = ev.get("founders", {}).get(f_item["id"], {})
+            is_conf = bool(fev.get("confirmed"))
+            f_item["verified"] = is_conf
+            sev = ev.get("startups", {}).get(f_item["startup_id"], {})
+            opened_set = set(sev.get("pages_opened", []))
+            if is_conf:
+                confirmed_by_startup[f_item["startup_id"]] = confirmed_by_startup.get(f_item["startup_id"], 0) + 1
+                old_edu = list(f_item.get("education", []))
+                old_past = list(f_item.get("past_companies", []))
+                v_edu = list(fev.get("verified_education", []))
+                v_past = list(fev.get("verified_past_companies", []))
+                dropped_terms = [
+                    t.split("(")[0].strip().lower()
+                    for t in (old_edu + old_past)
+                    if t not in v_edu and t not in v_past and len(t.strip()) >= 3
+                ]
+                f_item["education"] = v_edu
+                f_item["past_companies"] = v_past
+                if dropped_terms and f_item.get("bio_facts"):
+                    f_item["bio_facts"] = [
+                        bf for bf in f_item["bio_facts"]
+                        if not any(dt in bf.lower() for dt in dropped_terms)
+                    ]
+                    if not f_item["bio_facts"]:
+                        f_item["bio_facts"] = [f"{f_item['role']} at {f_item['startup_id'].replace('-', ' ').title()}"]
+
+                # Collect supporting evidence URLs (role + facts) preserving order, filtering out dead URLs if opened_set present
+                urls_ordered: list[str] = []
+                for u in (
+                    [fev.get("evidence_url")]
+                    + list(fev.get("education_urls", {}).values())
+                    + list(fev.get("past_company_urls", {}).values())
+                    + list(f_item.get("source_urls", []))
+                ):
+                    if u and (not opened_set or u in opened_set) and u not in urls_ordered:
+                        urls_ordered.append(u)
+                f_item["source_urls"] = urls_ordered or list(f_item.get("source_urls", []))
+        for s_item in clean_startups:
+            sev = ev.get("startups", {}).get(s_item["id"], {})
+            site_ok = bool(sev.get("site_resolves"))
+            s_item["verified"] = site_ok and confirmed_by_startup.get(s_item["id"], 0) > 0
+            opened_urls = [u for u in sev.get("pages_opened", []) if u]
+            if s_item["verified"] and opened_urls:
+                # Prefer non-homepage/evidence URLs + cited source_urls that resolved
+                keep = [u for u in s_item["source_urls"] if u in opened_urls]
+                for u in opened_urls:
+                    if u not in keep and len(keep) < 3:
+                        keep.append(u)
+                if keep:
+                    s_item["source_urls"] = keep
+
     startup_fields = [
         "id", "name", "website", "one_liner", "sector", "stack_tags", "city",
         "founded_year", "stage", "hiring_url", "target_roles", "fit_rationale",
@@ -4536,7 +4628,7 @@ def write_csvs():
     with open(DATA_PIPELINE_DIR / "seed_startups.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=startup_fields)
         writer.writeheader()
-        for row in STARTUPS:
+        for row in clean_startups:
             out = dict(row)
             out["stack_tags"] = "|".join(out["stack_tags"])
             out["target_roles"] = "|".join(out["target_roles"])
@@ -4553,7 +4645,7 @@ def write_csvs():
     with open(DATA_PIPELINE_DIR / "seed_founders.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=founder_fields)
         writer.writeheader()
-        for row in FOUNDERS:
+        for row in clean_founders:
             out = dict(row)
             out["bio_facts"] = "|".join(out["bio_facts"])
             out["education"] = "|".join(out["education"])
@@ -4563,8 +4655,14 @@ def write_csvs():
             out["verified"] = "true" if out["verified"] else "false"
             writer.writerow(out)
 
-    print(f"Wrote {len(STARTUPS)} startups and {len(FOUNDERS)} founders.")
+    v_s = sum(1 for s in clean_startups if s["verified"])
+    v_f = sum(1 for f in clean_founders if f["verified"])
+    print(f"Wrote {len(clean_startups)} startups ({v_s} verified) and {len(clean_founders)} founders ({v_f} verified).")
 
 
 if __name__ == "__main__":
-    write_csvs()
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--apply-evidence", action="store_true")
+    args = parser.parse_args()
+    write_csvs(apply_evidence=args.apply_evidence)
