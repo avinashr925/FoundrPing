@@ -1,8 +1,8 @@
-# Project Plan — ScoutIndia (Founder Cold-Outreach Tool for SWE Students)
+# Project Plan — FoundrPing (Founder Cold-Outreach Tool for SWE Students)
 
 **Target:** Working end-to-end cold-outreach platform for software engineering students targeting founders of Indian startups (Seed to Series C), built with zero paid APIs, strict factual grounding, and safe-send guardrails.
 **Submission Deadline:** Mon 7 Dec 2026, 6 PM IST
-**Product Name:** **LaunchPing** (or **KathaReach** — let's name it **FoundrPing**, distinct visual identity, clean editorial-tech aesthetic, zero mpped.com code/assets).
+**Product Name:** **FoundrPing**
 
 ---
 
@@ -18,66 +18,58 @@
 
 ## Milestones Checklist
 
-### M0: Plan & Initial Architecture Decisions (~0.5 hr)
+### M0: Plan & Initial Architecture Decisions
 - [x] Create `docs/PLAN.md`
-- [ ] Create `docs/DECISIONS.md` (initial stack, naming, safety, and storage decisions)
-- [ ] Initialize Git repository, `.gitignore`, `.env.example`
+- [x] Create `docs/DECISIONS.md` (initial stack, naming, safety, and storage decisions)
+- [x] Initialize Git repository, `.gitignore`, `.env.example`
 
-### M1: Repo Structure + Schema + Indian Startup & Founder DB Pipeline (~2.5 hr)
-- [ ] Design SQLAlchemy SQLite schema (`startups`, `founders`, `user_profiles`, `generated_emails`, `outreach_items`)
-- [ ] Curate seed dataset in `data_pipeline/seed_startups.csv` and `data_pipeline/seed_founders.csv` targeting **80–100+ real Indian startups** (minimum 60 fully verified via web search & public sources: company websites, YC directory, GitHub orgs, Wikipedia, public funding announcements)
-- [ ] Encode explicit "SWE student fit" criteria & `fit_rationale` per startup
-- [ ] Build `data_pipeline/validate.py` (schema check, duplicate detection, polite rate-limited URL check respecting `robots.txt`)
-- [ ] Build `data_pipeline/load_db.py` (idempotent SQLite loader)
-- [ ] Generate `docs/DATA_REPORT.md` and `REVIEW_ME.md`
+### M1: Repo Structure + Schema + Indian Startup & Founder DB Pipeline
+- [x] Design SQLAlchemy SQLite schema (`startups`, `founders`, `user_profiles`, `generated_emails`, `outreach_items`)
+- [x] Curate seed dataset in `data_pipeline/seed_startups.csv` and `data_pipeline/seed_founders.csv` (**114 startups, 107 verified; 185 founders, 179 verified**)
+- [x] Encode explicit "SWE student fit" criteria & `fit_rationale` per startup
+- [x] Build `data_pipeline/validate.py` (schema check, duplicate detection, polite rate-limited URL check respecting `robots.txt`)
+- [x] Build `data_pipeline/load_db.py` (idempotent SQLite loader)
+- [x] Generate `docs/DATA_REPORT.md` and `REVIEW_ME.md`
 
-### M2: CV Parsing + Skills Taxonomy + Editable Profile Review (~1.5 hr)
-- [ ] Curate `backend/data/skills_taxonomy.json` (320+ tech skills categorized by backend, frontend, ML/AI, data, mobile, devops, databases, languages)
-- [ ] Build `backend/services/cv_parser.py` (PDF via `pypdf`/`pdfplumber`, DOCX via `python-docx`, regex + section detection + taxonomy matching; file size/type limits)
-- [ ] Build `POST /api/profile/parse`, `POST /api/profile/confirm`, `GET /api/profile/sample`
-- [ ] Ensure no CV data persists beyond session unless user opts in
+### M2: CV Parsing + Skills Taxonomy + Editable Profile Review
+- [x] Curate `backend/data/skills_taxonomy.json` (**319 tech skills** + alias normalization)
+- [x] Build `backend/services/cv_parser.py` (PDF via `pypdf`, DOCX via `python-docx`, regex + section detection + taxonomy matching; 5 MB limit)
+- [x] Build `POST /api/profile/parse`, `POST /api/profile/parse-text`, `POST /api/profile/confirm`, `GET /api/profile/sample`
+- [x] Ensure no raw CV file persists; session-only storage by default
 
-### M3: Matching Engine + People List + Profile View (~1.5 hr)
-- [ ] Externalize ranking weights in `backend/config/matching_weights.yaml` (or `.json`)
-- [ ] Build `backend/services/matcher.py`:
-  - Semantic similarity via `sentence-transformers` (`all-MiniLM-L6-v2`) with automatic `scikit-learn` TF-IDF fallback
-  - Rule-based features: skill/stack overlap, shared college/city/interest ("warm path"), role fit, startup quality/fit signals
-  - Plain-English "Why this person" reasons + full score breakdown
-- [ ] Build `GET /api/founders` (filter by sector, city, stage, stack, search, sort), `GET /api/founders/{id}`, `POST /api/match`
-- [ ] Run 3-profile evaluation (backend-heavy, ML-heavy, frontend/product) and document in `docs/MATCHING_EVAL.md`
+### M3: Matching Engine + People List + Profile View
+- [x] Externalize ranking weights in `backend/config/matching_weights.yaml`
+- [x] Build `backend/services/matcher.py` (`all-MiniLM-L6-v2` with automatic `scikit-learn` TF-IDF fallback + rule-based overlap + warm path + quality signals)
+- [x] Build `GET /api/founders` (sector, city, stage, stack, search, sort), `GET /api/founders/{id}`
+- [x] Run 3-profile evaluation and document in `docs/MATCHING_EVAL.md`
 
-### M4: Email Generation + Grounding Validator + Send Options (~1.5 hr)
-- [ ] Build `backend/services/email_generator.py`:
-  - Deterministic template-and-facts engine (works offline/no LLM) with tone variants (`friendly`, `formal`, `concise`)
-  - Optional Ollama integration (`OLLAMA_URL`, e.g., `qwen2.5:1.5b` / `llama3.2:1b`)
-- [ ] Build `backend/services/email_validator.py`:
-  - Grounding check: every entity/claim traces to user profile or founder/startup fields
-  - Quality rules: 90–130 words target, subject < 8 words, max 1 ask, no flattery overload / spam phrases / unverified product-usage claims
-  - Returns `facts_used[]` chips and validation warnings/regenerations
-- [ ] Build `POST /api/emails/generate`, `POST /api/emails/{id}/validate`, `POST /api/emails/{id}/test-send` (SMTP to user's own address only, disabled gracefully if unset)
+### M4: Email Generation + Grounding Validator + Send Options
+- [x] Build `backend/services/email_generator.py` (template-and-facts default + optional Ollama)
+- [x] Build `backend/services/email_validator.py` (entity grounding + quality rules + `facts_used` chips)
+- [x] Build `POST /api/emails/generate`, `PUT /api/emails/{id}`, `POST /api/emails/{id}/regenerate`, `POST /api/emails/{id}/test-send`
 
-### M5: Outreach Tracker (~0.75 hr)
-- [ ] Build `GET /api/outreach`, `POST /api/outreach`, `PATCH /api/outreach/{id}`, `GET /api/outreach/export.csv`
-- [ ] Follow-up template generator for items 5–7+ days old
-- [ ] Session-keyed tracking (`X-Session-Id`) with clear note on ephemeral HF Spaces disk
+### M5: Outreach Tracker
+- [x] Build `GET /api/outreach`, `POST /api/outreach`, `PATCH /api/outreach/{id}`, `DELETE /api/outreach/{id}`, `GET /api/outreach/export.csv`
+- [x] Follow-up template generator for items 5–7+ days old
+- [x] Session-keyed tracking (`X-Session-Id`) with honest HF Spaces ephemeral note
 
-### M6: Founder Email Finder Module + Sample Run + Cost Analysis (~1 hr)
-- [ ] Build `email_finder/` package with CLI (`python -m email_finder ...`) + API endpoint (`POST /api/email-finder/check`)
-- [ ] Verification ladder: domain resolution -> public contact page check (respecting `robots.txt`) -> pattern generation -> syntax -> MX (`dnspython`) -> disposable/role filter -> catch-all heuristic -> optional SMTP `RCPT TO` (default OFF, rate-limited)
-- [ ] Run on ~20 real founders and save honest results to `docs/EMAIL_SAMPLE_RESULTS.md`
-- [ ] Write `docs/EMAIL_COST.md` comparing free ladder vs paid APIs vs enrichment tools
+### M6: Founder Email Finder Module + Sample Run + Cost Analysis
+- [x] Build `email_finder/` package with CLI (`python -m email_finder ...`) + API endpoint (`POST /api/email-finder/check`)
+- [x] Verification ladder: domain resolution -> public contact page check (`robots.txt`) -> pattern generation -> syntax -> MX (`dnspython`) -> disposable/role filter -> catch-all note -> optional SMTP `RCPT TO` (default OFF)
+- [x] Run on 20 real founders and save honest results to `docs/EMAIL_SAMPLE_RESULTS.md`
+- [x] Write `docs/EMAIL_COST.md` comparing free ladder vs paid verification APIs vs paid enrichment tools
 
-### M7: Frontend UI/UX (React + Vite + TypeScript + Tailwind) (~1.5 hr)
-- [ ] Distinct **FoundrPing** design system (warm slate/emerald/amber palette, dark/light mode, responsive, keyboard-friendly, accessible)
-- [ ] 4-step workflow: **1. Profile** (upload CV / form / sample profile / editable "Is this right?" review) -> **2. People** (filters, search, animated score bars, "Why this match" chips, score breakdown popover, Warm Path badge, Founder profile drawer/page with verified badge & citations) -> **3. Emails** (per-founder draft, word count, tone selector, regenerate, "Facts used" chips, grounding badge, test-send / mailto / copy, disabled real-send banner) -> **4. Track** (status board/table, notes, follow-up date, follow-up template modal, referral readiness checklist, CSV export)
+### M7: Frontend UI/UX (React + Vite + TypeScript + Tailwind)
+- [x] Distinct **FoundrPing** design system (light/dark mode, responsive, accessible, animated score bars, toasts)
+- [x] 4-step workflow (`Profile -> People -> Emails -> Track`) + `FounderDrawer` with citations, live MX check, and Referral Readiness Checklist
 
-### M8: Documentation, Tests, and Deployment (~1 hr)
-- [ ] `pytest` unit & integration suite: CV parsing, matching, email grounding & quality rules, email_finder/MX logic, API smoke test
-- [ ] Write `README.md` (with Mermaid architecture diagram), `METHODOLOGY.md` (exact 9 headings, first person), `SUBMISSION_NOTES.md`, `docs/BEYOND.md`
-- [ ] Build `Dockerfile` (multi-stage Node build + Python 3.11 FastAPI single container, HF Spaces port 7860) and `docker-compose.yml`
+### M8: Documentation, Tests, and Deployment
+- [x] `pytest` unit & integration suite (13 tests passing)
+- [x] Write `README.md` (with Mermaid diagram & HF Space frontmatter), `METHODOLOGY.md` (exact 9 headings), `SUBMISSION_NOTES.md`, `docs/BEYOND.md`
+- [x] Build `Dockerfile` (multi-stage Node + Python 3.11 FastAPI single container, port 7860) and `docker-compose.yml`
 
-### M9: Final End-to-End Verification (~0.5 hr)
-- [ ] Run full `pytest` suite
-- [ ] Build frontend and start FastAPI server
-- [ ] Run full E2E acceptance test against live server (sample profile -> extract facts -> rank founders -> open profile -> generate 5 grounded emails -> edit -> test-send / disabled check -> tracker statuses -> CSV export)
-- [ ] Verify git history, clean repo (no secrets), update checklist
+### M9: Final End-to-End Verification
+- [x] Run full `pytest` suite
+- [x] Build frontend and start live FastAPI server
+- [x] Run live HTTP E2E acceptance test against running server (sample profile -> extract facts -> rank founders -> open profile -> generate 5 grounded emails -> edit one -> test-send disabled check -> tracker statuses -> export CSV)
+- [x] Verify clean git history & zero secrets committed
