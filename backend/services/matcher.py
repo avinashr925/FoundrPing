@@ -293,5 +293,5 @@ def rank_founders(
             )
         )
 
-    results.sort(key=lambda item: item.score_breakdown.total_score, reverse=True)
+    results.sort(key=lambda item: (-item.score_breakdown.total_score, item.founder.id))
     return results

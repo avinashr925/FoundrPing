@@ -11,13 +11,13 @@ Real sending to founders is permanently disabled. My `email_finder` runs a cheap
 ---
 
 ## (b) Tally Form Links & Readiness Checklist
-- **GitHub Repository Link:** `https://github.com/avinashr925/FoundrPing`
-- **Hosted Application URL:** `https://foundrping.onrender.com` *(Render Docker Web Service, Singapore, Free plan; Health: `https://foundrping.onrender.com/api/health`)*
-- **Methodology Link (GitHub):** `https://github.com/avinashr925/FoundrPing/blob/main/METHODOLOGY.md` *
-- https://docs.google.com/document/d/1CBBwuQe6hloZ5kPNUOre99W9_Wuhn1qwo9FHPuaorVk/edit?usp=sharing
+- **GitHub Repository:** https://github.com/avinashr925/FoundrPing
+- **Hosted Application:** https://foundrping.onrender.com *(Render Docker Web Service, Singapore, Free plan; Health: https://foundrping.onrender.com/api/health)*
+- **Methodology on GitHub:** https://github.com/avinashr925/FoundrPing/blob/main/METHODOLOGY.md
+- **Methodology on Google Docs:** https://docs.google.com/document/d/1CBBwuQe6hloZ5kPNUOre99W9_Wuhn1qwo9FHPuaorVk/edit?usp=sharing
 - [x] GitHub repository live & clean (`0` committed secrets, `.env.example` present, CI workflow passing)
 - [x] Added approximately 24 hours of self-reported development estimates, personal technical decisions, honest AI-use disclosure, and Docker/SQLite `UID 1000` debugging lesson to `METHODOLOGY.md`
-- [ ] Optional: paste `METHODOLOGY.md` into a Google Doc with `Anyone with the link — Viewer` sharing if a Google Docs URL is needed
+- [ ] Verify Google Docs sharing is set to Anyone with the link — Viewer
 - [x] `<150-word` database + founder-email summary verified in section `(a)` (**126 words**)
 - [x] `REVIEW_ME.md` shows `0` unresolved `verified=false` rows (all `82` startups / `135` founders verified in `docs/VERIFICATION_LOG.md`)
 - [x] Live production deployment verified end-to-end at `https://foundrping.onrender.com` and in local non-root UID 1000 Docker containers (`foundrping:tfidf` and `foundrping:full`)
@@ -35,7 +35,7 @@ Real sending to founders is permanently disabled. My `email_finder` runs a cheap
 
 ### Likely Interview Questions & Crisp Answers
 1. **Why not use GPT/Gemini API for email generation?**
-   - Hard constraint forbids paid APIs/keys, and free-tier Render CPU instances (512 MB RAM) cannot interactively run large local LLMs fast enough. Deterministic template-and-facts + strict entity grounding gives sub-50ms latency, zero hallucinations, and still supports optional local Ollama behind the exact same validator.
+   - Hard constraint forbids paid APIs/keys, and free-tier Render CPU instances (512 MB RAM) cannot interactively run large local LLMs fast enough. Deterministic template-and-facts + strict entity grounding gives sub-50ms latency, strict grounding against confirmed facts, and still supports optional local Ollama behind the exact same validator.
 2. **Why does `email_finder` label most results `pattern+MX-ok` instead of verified?**
    - In our 20-founder live test, 19/20 startups use Google Workspace and 1/20 uses Microsoft 365. Both commonly act as catch-alls or throttle port 25 `RCPT TO` probes, and cloud hosts block port 25 anyway. Pretending a guessed pattern is "verified" causes hard bounces that hurt student Gmail domains.
 3. **Why 82 startups instead of scraping hundreds from LinkedIn?**

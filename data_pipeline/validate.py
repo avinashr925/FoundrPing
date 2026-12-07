@@ -189,6 +189,7 @@ def write_reports(stats: dict, errors: list[str]) -> None:
     for field, cnt in f_completeness.items():
         report_lines.append(f"- `{field}`: {cnt}/{f_tot} ({pct(cnt, f_tot)})")
 
+    data_report_path = ROOT_DIR / "docs" / "DATA_REPORT.md"
     if stats["link_results"]:
         ok_cnt = sum(1 for v in stats["link_results"].values() if v.startswith("http_2") or v.startswith("http_3"))
         report_lines += [
@@ -201,8 +202,13 @@ def write_reports(stats: dict, errors: list[str]) -> None:
             report_lines.append("- Non-2xx/3xx responses (may block automated HEAD/GET or need manual check):")
             for k, v in sorted(non_ok.items()):
                 report_lines.append(f"  - `{k}`: `{v}`")
+    elif data_report_path.exists():
+        prev = data_report_path.read_text(encoding="utf-8")
+        marker = "\n## Polite Live URL Check Summary"
+        if marker in prev:
+            report_lines.append(marker.rstrip() + prev.split(marker, 1)[1].rstrip())
 
-    (ROOT_DIR / "docs" / "DATA_REPORT.md").write_text("\n".join(report_lines) + "\n", encoding="utf-8")
+    data_report_path.write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 
     # Write REVIEW_ME.md
     review_lines = [
@@ -235,14 +241,20 @@ def write_reports(stats: dict, errors: list[str]) -> None:
         review_lines.append(f"- Missing `founded_year` ({len(missing_year)} startups): check About/YC pages if desired.")
     review_lines.append(f"- Founders without `public_profile_url`: {sum(1 for f in founders if not f['public_profile_url'].strip())}/{f_tot} (intentionally omitted to avoid fabricating LinkedIn URLs).")
 
+    review_path = ROOT_DIR / "REVIEW_ME.md"
     if stats["link_results"]:
         flagged_links = {k: v for k, v in stats["link_results"].items() if not (v.startswith("http_2") or v.startswith("http_3"))}
         if flagged_links:
             review_lines += ["", "## 4. Websites Returning Non-2xx/3xx During Polite HTTP Check"]
             for k, v in sorted(flagged_links.items()):
                 review_lines.append(f"- `{k}`: `{v}`")
+    elif review_path.exists():
+        prev_rev = review_path.read_text(encoding="utf-8")
+        marker = "\n## 4. Websites Returning Non-2xx/3xx During Polite HTTP Check"
+        if marker in prev_rev:
+            review_lines.append(marker.rstrip() + prev_rev.split(marker, 1)[1].rstrip())
 
-    (ROOT_DIR / "REVIEW_ME.md").write_text("\n".join(review_lines) + "\n", encoding="utf-8")
+    review_path.write_text("\n".join(review_lines) + "\n", encoding="utf-8")
 
 
 def main():

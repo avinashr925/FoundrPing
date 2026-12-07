@@ -175,7 +175,7 @@ def extract_text_from_bytes(content: bytes, filename: str) -> str:
 
 
 def extract_skills(text: str) -> list[str]:
-    """Matches text against the 330+ skill taxonomy and alias map."""
+    """Matches text against the 319-skill taxonomy and alias map."""
     found: dict[str, str] = {}
     lower_text = text.lower()
 

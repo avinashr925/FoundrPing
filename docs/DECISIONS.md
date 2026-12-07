@@ -21,7 +21,7 @@ This document records key engineering, data, and product trade-offs made while b
 ## 4. Email Generation: Grounded Template-and-Facts Engine First, Optional Ollama Second
 - **Decision:** Build a deterministic, slot-based template-and-facts generator as the default engine, paired with a strict post-generation **Grounding & Quality Validator**. Optionally support a local Ollama model (`OLLAMA_URL`, e.g. `qwen2.5:1.5b`) that must pass the exact same validator.
 - **Alternatives Considered:** Requiring an LLM for every email (rejected: Hugging Face free CPU cannot run an interactive 3B+ LLM alongside FastAPI fast enough, and free hosted LLM APIs require keys).
-- **Why:** Guarantees sub-50ms email generation, zero hallucinations by construction, predictable 90–130 word length, and full offline functionality, while demonstrating how an open-weight local LLM plugs into the same grounding guardrail.
+- **Why:** Guarantees sub-50ms email generation, grounded facts by construction (paired with post-generation validation), predictable 90–130 word length, and full offline functionality, while demonstrating how an open-weight local LLM plugs into the same grounding guardrail.
 
 ## 5. Safe Sending & Privacy Guardrails
 - **Decision:** Never send email to real founders. Offer three safe actions:

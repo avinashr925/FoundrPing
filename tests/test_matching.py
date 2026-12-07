@@ -112,3 +112,12 @@ def test_matching_handles_sparse_profile_without_fabricating_scores():
     for item in ranked:
         assert item.score_breakdown.skill_overlap == 0.0
         assert 0.0 <= item.score_breakdown.total_score <= 100.0
+
+
+def test_matching_deduplicates_duplicate_skills():
+    founders = _load_founders()
+    single = UserProfilePayload(name="Single Skill", skills=["Python"], preferred_cities=["Bengaluru"])
+    duped = UserProfilePayload(name="Duped Skill", skills=["Python", "python", "PYTHON"], preferred_cities=["Bengaluru"])
+    r1 = {m.founder.id: m.score_breakdown.skill_overlap for m in rank_founders(single, founders)}
+    r2 = {m.founder.id: m.score_breakdown.skill_overlap for m in rank_founders(duped, founders)}
+    assert r1 == r2
