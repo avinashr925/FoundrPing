@@ -44,6 +44,7 @@ export const Step2People: React.FC<Props> = ({
   }>({ sectors: [], cities: [], stages: [], stacks: [] });
 
   const [q, setQ] = useState("");
+  const [debouncedQ, setDebouncedQ] = useState("");
   const [sector, setSector] = useState("");
   const [city, setCity] = useState("");
   const [stage, setStage] = useState("");
@@ -53,6 +54,11 @@ export const Step2People: React.FC<Props> = ({
   const [expandedScoreId, setExpandedScoreId] = useState<string | null>(null);
 
   useEffect(() => {
+    const timer = setTimeout(() => setDebouncedQ(q), 200);
+    return () => clearTimeout(timer);
+  }, [q]);
+
+  useEffect(() => {
     api.getFilters().then(setFilters).catch(() => {});
   }, []);
 
@@ -60,7 +66,16 @@ export const Step2People: React.FC<Props> = ({
     let active = true;
     setLoading(true);
     api
-      .listFounders({ q, sector, city, stage, stack, sort, include_unverified: includeUnverified, limit: 150 })
+      .listFounders({
+        q: debouncedQ,
+        sector,
+        city,
+        stage,
+        stack,
+        sort,
+        include_unverified: includeUnverified,
+        limit: 250,
+      })
       .then((res) => {
         if (!active) return;
         setItems(res.items);
@@ -73,7 +88,7 @@ export const Step2People: React.FC<Props> = ({
     return () => {
       active = false;
     };
-  }, [q, sector, city, stage, stack, sort, includeUnverified, hasProfile]);
+  }, [debouncedQ, sector, city, stage, stack, sort, includeUnverified, hasProfile]);
 
   const selectTop5 = () => {
     const topIds = items.slice(0, 5).map((it) => it.founder.id);
@@ -197,6 +212,7 @@ export const Step2People: React.FC<Props> = ({
           <div className="flex items-center gap-2 text-xs">
             <span className="text-slate-500">Sort by:</span>
             <select
+              aria-label="Sort founders"
               value={sort}
               onChange={(e) => setSort(e.target.value)}
               className="rounded-lg border border-slate-200 bg-white px-2.5 py-1 text-xs font-medium dark:border-slate-700 dark:bg-slate-950"

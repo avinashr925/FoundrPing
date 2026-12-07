@@ -114,6 +114,23 @@ def is_disposable_or_role(email: str) -> bool:
     return domain in DISPOSABLE_DOMAINS or local in ROLE_LOCAL_PARTS
 
 
+_BLOCKED_TRANSITION_NETS = (
+    ipaddress.ip_network("::/96"),        # Deprecated IPv4-compatible IPv6
+    ipaddress.ip_network("64:ff9b::/96"),  # NAT64
+    ipaddress.ip_network("64:ff9b:1::/48"),
+    ipaddress.ip_network("2001::/32"),     # Teredo
+    ipaddress.ip_network("2002::/16"),     # 6to4
+    ipaddress.ip_network("2001:db8::/32"), # IPv6 documentation
+    ipaddress.ip_network("100.64.0.0/10"), # CGNAT
+    ipaddress.ip_network("192.0.0.0/24"),  # IETF protocol assignments
+    ipaddress.ip_network("192.0.2.0/24"),  # TEST-NET-1
+    ipaddress.ip_network("198.18.0.0/15"), # Benchmarking
+    ipaddress.ip_network("198.51.100.0/24"),
+    ipaddress.ip_network("203.0.113.0/24"),
+)
+_NUMERIC_LABEL_RE = re.compile(r"^(?:0x[0-9a-f]+|0[0-7]+|\d+)$", re.IGNORECASE)
+
+
 def _is_public_ip(ip_str: str) -> bool:
     """Returns True only for globally routable public IPv4/IPv6 addresses."""
     clean = ip_str.split("%", 1)[0].strip()
@@ -123,6 +140,8 @@ def _is_public_ip(ip_str: str) -> bool:
         return False
     if isinstance(ip, ipaddress.IPv6Address) and ip.ipv4_mapped is not None:
         ip = ip.ipv4_mapped
+    if any(ip in net for net in _BLOCKED_TRANSITION_NETS if ip.version == net.version):
+        return False
     return bool(
         ip.is_global
         and not (
@@ -183,6 +202,10 @@ def _validate_url_syntax(url: str, allowed_domain: str | None = None) -> tuple[b
             return False, ""
     except ValueError:
         if "." not in raw_host:
+            return False, ""
+        # Reject non-canonical numeric/octal/hex IPv4 forms like 0177.0.0.1 or 0x7f.0.0.1
+        labels = [lbl for lbl in raw_host.split(".") if lbl]
+        if labels and all(_NUMERIC_LABEL_RE.fullmatch(lbl) for lbl in labels):
             return False, ""
 
     if allowed_domain and not _host_matches_domain(raw_host, allowed_domain):
@@ -336,6 +359,10 @@ def _can_fetch_polite(
         if st == 200 and body:
             rp.parse(body.splitlines())
             return rp.can_fetch(user_agent, norm)
+    except (httpx.ConnectError, httpcore.ConnectError) as exc:
+        if "Blocked" in str(exc):
+            return False
+        return True
     except Exception:
         return True
     return True
@@ -364,6 +391,10 @@ def find_public_emails_on_site(website: str, domain: str) -> list[str]:
                     if em.endswith(f"@{domain}") and is_valid_syntax(em) and not is_disposable_or_role(em):
                         if em not in found:
                             found.append(em)
+            except (httpx.ConnectError, httpcore.ConnectError) as exc:
+                if "Blocked" in str(exc):
+                    break
+                continue
             except Exception:
                 continue
             time.sleep(0.2)

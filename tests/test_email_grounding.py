@@ -82,3 +82,13 @@ def test_validator_rejects_ungrounded_subject_and_sentence_starter():
     assert not val.passed
     assert any("SpaceX" in w for w in val.warnings)
     assert any("Stanford" in w for w in val.warnings)
+
+
+def test_generated_emails_pass_for_parenthesized_startup_names():
+    profile = get_sample_profile()
+    for sid in ("aereo", "vance"):
+        founder = _get_founder(sid)
+        assert founder is not None
+        for tone in ("friendly", "formal", "concise"):
+            res = generate_grounded_email(profile, founder, founder.startup, tone=tone)
+            assert res["validation"].passed, f"{sid}/{tone} failed: {res['validation'].warnings}"

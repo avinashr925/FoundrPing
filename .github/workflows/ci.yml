@@ -21,6 +21,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          pip check
 
       - name: Validate dataset schema and load SQLite
         run: |
@@ -65,6 +66,7 @@ jobs:
             fi
             sleep 1
           done
+          curl -fsS http://127.0.0.1:7860/api/health >/dev/null || { docker logs fp-ci; exit 1; }
           docker exec fp-ci id -u | grep -qx "1000"
           ./scripts/smoke_e2e.sh http://127.0.0.1:7860
 

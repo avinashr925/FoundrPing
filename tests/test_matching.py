@@ -102,3 +102,13 @@ def test_matching_determinism_and_api_filters():
         assert names == sorted(names)
         assert all(it["founder"]["startup"]["city"] == "Bengaluru" for it in data["items"])
         assert all(it["founder"]["startup"]["sector"] == "DevTools" for it in data["items"])
+
+
+def test_matching_handles_sparse_profile_without_fabricating_scores():
+    founders = _load_founders()
+    sparse = UserProfilePayload(name="Minimal Student")
+    ranked = rank_founders(sparse, founders)
+    assert len(ranked) > 50
+    for item in ranked:
+        assert item.score_breakdown.skill_overlap == 0.0
+        assert 0.0 <= item.score_breakdown.total_score <= 100.0

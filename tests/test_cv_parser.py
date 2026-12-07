@@ -124,3 +124,125 @@ def test_pdf_docx_and_validation_limits_via_api():
         assert client.post("/api/profile/parse", files={"file": ("cv.txt", b"hello", "text/plain")}).status_code == 400
         assert client.post("/api/profile/parse", files={"file": ("empty.pdf", b"", "application/pdf")}).status_code == 400
         assert client.post("/api/profile/parse", files={"file": ("huge.pdf", b"x" * (5 * 1024 * 1024 + 10), "application/pdf")}).status_code == 400
+
+
+def test_cv_upload_security_edge_cases():
+    import zipfile
+    from fastapi.testclient import TestClient
+    from pypdf import PdfWriter
+    from backend.main import app
+    from backend.services import cv_parser
+
+    with TestClient(app) as client:
+        # 1. Fake PDF & fake DOCX
+        r1 = client.post("/api/profile/parse", files={"file": ("fake.pdf", b"not a pdf %%EOF", "application/pdf")})
+        assert r1.status_code == 400
+        r2 = client.post("/api/profile/parse", files={"file": ("fake.docx", b"not a zip", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")})
+        assert r2.status_code == 400
+
+        # 2. Truncated / malformed PDF
+        r_trunc = client.post(
+            "/api/profile/parse",
+            files={"file": ("trunc.pdf", b"%PDF-1.4\n1 0 obj\n<< /Type /Catalog", "application/pdf")},
+        )
+        assert r_trunc.status_code == 400
+        assert "Traceback" not in r_trunc.text
+
+        # 3. Encrypted PDF
+        writer = PdfWriter()
+        writer.add_blank_page(width=200, height=200)
+        writer.encrypt("secret")
+        enc_buf = io.BytesIO()
+        writer.write(enc_buf)
+        r_enc = client.post("/api/profile/parse", files={"file": ("enc.pdf", enc_buf.getvalue(), "application/pdf")})
+        assert r_enc.status_code == 400
+        assert "Encrypted" in r_enc.json()["detail"]
+
+        # 4. Plain ZIP renamed as .docx (missing required OOXML entries)
+        plain_zip = io.BytesIO()
+        with zipfile.ZipFile(plain_zip, "w") as zf:
+            zf.writestr("hello.txt", "not a docx")
+        r_plain = client.post(
+            "/api/profile/parse",
+            files={"file": ("plain.docx", plain_zip.getvalue(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")},
+        )
+        assert r_plain.status_code == 400
+
+        # 5. Encrypted DOCX marker
+        enc_docx = io.BytesIO()
+        with zipfile.ZipFile(enc_docx, "w") as zf:
+            zf.writestr("EncryptedPackage", b"encrypted")
+            zf.writestr("[Content_Types].xml", "<Types/>")
+            zf.writestr("word/document.xml", "<document/>")
+        r_enc_docx = client.post(
+            "/api/profile/parse",
+            files={"file": ("enc.docx", enc_docx.getvalue(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")},
+        )
+        assert r_enc_docx.status_code == 400
+        assert "Encrypted" in r_enc_docx.json()["detail"]
+
+        # 6. Malicious / oversized DOCX ZIP bomb (highly compressed payload exceeding decompressed limit)
+        bomb_buf = io.BytesIO()
+        with zipfile.ZipFile(bomb_buf, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+            zf.writestr("[Content_Types].xml", "<Types/>")
+            zf.writestr("word/document.xml", "<w:document/>")
+            zf.writestr("word/bomb.xml", b"A" * (cv_parser.MAX_DOCX_SINGLE_ENTRY_BYTES + 1024))
+        assert len(bomb_buf.getvalue()) < 100 * 1024  # tiny compressed archive!
+        r_bomb = client.post(
+            "/api/profile/parse",
+            files={"file": ("bomb.docx", bomb_buf.getvalue(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")},
+        )
+        assert r_bomb.status_code == 400
+        assert "decompressed size limit" in r_bomb.json()["detail"]
+
+        # 7. Excessive entry count DOCX
+        many_buf = io.BytesIO()
+        with zipfile.ZipFile(many_buf, "w") as zf:
+            zf.writestr("[Content_Types].xml", "<Types/>")
+            zf.writestr("word/document.xml", "<w:document/>")
+            for idx in range(cv_parser.MAX_DOCX_ENTRIES + 5):
+                zf.writestr(f"extra/{idx}.txt", "x")
+        r_many = client.post(
+            "/api/profile/parse",
+            files={"file": ("many.docx", many_buf.getvalue(), "application/vnd.openxmlformats-officedocument.wordprocessingml.document")},
+        )
+        assert r_many.status_code == 400
+
+        # 8. Whitespace-only raw_text & profile name rejected cleanly
+        assert client.post("/api/profile/parse-text", json={"raw_text": "   \n  "}).status_code == 422
+        assert client.post(
+            "/api/profile/confirm",
+            json={"name": "   "},
+            headers={"X-Session-Id": "session-blank-test"},
+        ).status_code == 422
+
+
+def test_bounded_chunked_upload_stops_early():
+    import asyncio
+    from fastapi import HTTPException, UploadFile
+    from backend.main import parse_cv
+
+    reads = 0
+
+    class _HugeFakeUpload:
+        filename = "huge.pdf"
+
+        async def read(self, size: int = -1) -> bytes:
+            nonlocal reads
+            reads += 1
+            return b"%PDF-1.4" + (b"x" * max(0, size - 8))
+
+        async def close(self) -> None:
+            return None
+
+    async def _run():
+        try:
+            await parse_cv(file=_HugeFakeUpload())
+            raise AssertionError("Expected HTTPException for oversized upload")
+        except HTTPException as exc:
+            assert exc.status_code == 400
+            assert "5 MB" in exc.detail
+
+    asyncio.run(_run())
+    # 5 MB / 64 KB = 80 chunks, stops on chunk 81 without reading unbounded stream
+    assert reads == 81

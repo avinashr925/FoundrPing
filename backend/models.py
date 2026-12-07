@@ -1,7 +1,7 @@
 """SQLAlchemy ORM models for startups, founders, session profiles, emails, and outreach tracking."""
 
 from datetime import datetime, timezone
-from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, JSON, String, Text
+from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Index, Integer, JSON, String, Text
 from sqlalchemy.orm import relationship
 
 from backend.database import Base
@@ -75,6 +75,9 @@ class UserProfile(Base):
 
 class GeneratedEmail(Base):
     __tablename__ = "generated_emails"
+    __table_args__ = (
+        Index("ix_generated_emails_session_founder", "session_id", "founder_id"),
+    )
 
     id = Column(String(64), primary_key=True)
     session_id = Column(String(64), nullable=False, index=True)
@@ -94,6 +97,9 @@ class GeneratedEmail(Base):
 
 class OutreachItem(Base):
     __tablename__ = "outreach_items"
+    __table_args__ = (
+        Index("ix_outreach_items_session_founder", "session_id", "founder_id"),
+    )
 
     id = Column(String(64), primary_key=True)
     session_id = Column(String(64), nullable=False, index=True)

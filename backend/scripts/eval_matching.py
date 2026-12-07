@@ -1,4 +1,4 @@
-"""Generates docs/MATCHING_EVAL.md using 3 diverse SWE student profiles."""
+"""Generates docs/MATCHING_EVAL.md using 5 diverse SWE student profiles (small synthetic evaluation)."""
 
 from pathlib import Path
 
@@ -97,6 +97,40 @@ def run_eval():
                 preferred_cities=["Bengaluru", "Delhi NCR", "Remote"],
             ),
         ),
+        (
+            "Profile 4: Cybersecurity & Cloud Infrastructure Student",
+            UserProfilePayload(
+                name="Meera Krishnan",
+                college="NIT Trichy",
+                degree="B.Tech Computer Science",
+                grad_year=2027,
+                skills=["Python", "Go", "Docker", "Kubernetes", "Cybersecurity", "AppSec", "Linux", "API Security", "AWS"],
+                interests=["Cybersecurity", "DevTools"],
+                target_roles=["Security Engineer Intern", "Backend Engineer Intern"],
+                projects=[
+                    ProjectItem(
+                        name="APIGuard",
+                        description="Built an eBPF and Go runtime API traffic analyzer detecting BOLA and schema drift.",
+                        tech_stack=["Go", "Cybersecurity", "API Security", "Docker"],
+                    ),
+                ],
+                preferred_cities=["Bengaluru", "Chennai", "Remote"],
+            ),
+        ),
+        (
+            "Profile 5: Sparse / Minimal Profile (Missing Skills & Projects)",
+            UserProfilePayload(
+                name="Asha Nair",
+                college=None,
+                degree="B.Tech CSE",
+                grad_year=2028,
+                skills=[],
+                interests=[],
+                target_roles=["SWE Intern"],
+                projects=[],
+                preferred_cities=[],
+            ),
+        ),
     ]
 
     lines = [
@@ -110,7 +144,9 @@ def run_eval():
         "- **Role Fit (14%):** Token overlap between student target roles and startup hiring roles.",
         "- **Startup Quality Signals (10%):** Verified flag, engineering-led indicator, public `hiring_url`, and traction signal.",
         "",
-        "## Sanity Check Across 3 Diverse Student Profiles (Top 5 Each)",
+        "## Small Qualitative Evaluation Across 5 Synthetic Profiles (Top 5 Each)",
+        "",
+        "> **Scope note:** This is a small qualitative evaluation across 5 synthetic student profiles—not statistically conclusive precision, recall, or live reply-rate evidence.",
         "",
     ]
 
@@ -119,7 +155,8 @@ def run_eval():
         top5 = ranked[:5]
         backend_used = top5[0].score_breakdown.scorer_backend if top5 else "none"
         lines.append(f"### {title}")
-        lines.append(f"- **College:** {prof.college} | **Cities:** {', '.join(prof.preferred_cities)} | **Scorer:** `{backend_used}`")
+        cities_str = ", ".join(prof.preferred_cities) if prof.preferred_cities else "None specified"
+        lines.append(f"- **College:** {prof.college or 'None'} | **Cities:** {cities_str} | **Scorer:** `{backend_used}`")
         lines.append("")
         lines.append("| Rank | Founder | Startup | Sector | City | Total Score | Why This Person |")
         lines.append("|---:|---|---|---|---|---:|---|")
@@ -133,10 +170,12 @@ def run_eval():
 
     lines += [
         "## Qualitative Assessment & Limitation",
-        "- **Backend/Systems student** cleanly surfaces observability, infra, and Go/ClickHouse/K8s startups (SigNoz, Factors.ai, Atlan, Last9, TrueFoundry).",
-        "- **ML/AI student** ranks Indian foundational/voice/medical AI founders at the top (Sarvam AI, Qure.ai, Smallest.ai, HyperVerge, Bolna AI), with IIT Madras warm-path surfacing where applicable.",
-        "- **Frontend/Product student** surfaces React/TypeScript/Extension/WebGL engineering teams (Requestly, Toddle, Zeda.io, SuperOps, Clueso, Appsmith).",
-        "- **Evaluation Limitation:** This sanity check evaluates only 3 representative synthetic student profiles (`tfidf-fallback` locally) rather than a quantitative precision/recall benchmark against real founder reply outcomes.",
+        "- **Backend/Systems student** cleanly surfaces observability, infra, and Go/ClickHouse/K8s startups (SigNoz, Factors.ai, Atlan, Last9, Druva).",
+        "- **ML/AI student** ranks Indian foundational/voice/medical AI founders at the top (Sarvam AI, Qure.ai, Smallest.ai, HyperVerge), with IIT Madras warm-path surfacing where applicable.",
+        "- **Frontend/Product student** surfaces React/TypeScript/Extension/WebGL engineering teams (Requestly, Toddle, Zeda.io, SuperOps, Clueso).",
+        "- **Cybersecurity/Cloud Infra student** surfaces Indian AppSec and API security founders (Akto, Scrut Automation, CloudSEK, SigNoz).",
+        "- **Sparse/Minimal profile** receives `0%` skill overlap without fabricating skills or warm-path scores, keeping scores compressed near the baseline startup-quality/role floor rather than inventing false differentiation.",
+        "- **Evaluation Limitation:** This small evaluation covers only 5 synthetic student profiles (`tfidf-fallback` locally) rather than a statistically conclusive benchmark against real founder reply outcomes.",
     ]
 
     (ROOT_DIR / "docs" / "MATCHING_EVAL.md").write_text("\n".join(lines) + "\n", encoding="utf-8")

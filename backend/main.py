@@ -14,7 +14,7 @@ from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Reques
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.orm import Session, joinedload
 
 from backend.config import (
@@ -96,16 +96,12 @@ app.add_middleware(
 )
 
 _MAX_JSON_BODY_BYTES = 1 * 1024 * 1024  # 1 MB max for non-multipart JSON requests
+_MAX_MULTIPART_BODY_BYTES = MAX_CV_UPLOAD_BYTES + 256 * 1024  # 5 MB CV + multipart framing overhead
+_UPLOAD_CHUNK_BYTES = 64 * 1024
+_PDF_HEADER_RE = re.compile(rb"^\s*%PDF-[12]\.\d")
 
 
-@app.middleware("http")
-async def security_headers_middleware(request: Request, call_next):
-    if request.method in ("POST", "PUT", "PATCH") and request.url.path != "/api/profile/parse":
-        cl_raw = request.headers.get("content-length")
-        if cl_raw and cl_raw.isdigit() and int(cl_raw) > _MAX_JSON_BODY_BYTES:
-            return JSONResponse({"detail": "Request payload too large."}, status_code=413)
-
-    response = await call_next(request)
+def _apply_security_headers(request: Request, response):
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
@@ -116,9 +112,31 @@ async def security_headers_middleware(request: Request, call_next):
             "Content-Security-Policy",
             "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
             "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; "
-            "base-uri 'self'; frame-ancestors 'self' https://huggingface.co https://*.hf.space",
+            "base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://huggingface.co https://*.hf.space",
         )
     return response
+
+
+@app.middleware("http")
+async def security_headers_middleware(request: Request, call_next):
+    if request.method in ("POST", "PUT", "PATCH"):
+        cl_raw = request.headers.get("content-length")
+        if cl_raw and cl_raw.isdigit():
+            cl = int(cl_raw)
+            if request.url.path == "/api/profile/parse":
+                if cl > _MAX_MULTIPART_BODY_BYTES:
+                    return _apply_security_headers(
+                        request,
+                        JSONResponse({"detail": "CV file exceeds 5 MB limit."}, status_code=400),
+                    )
+            elif cl > _MAX_JSON_BODY_BYTES:
+                return _apply_security_headers(
+                    request,
+                    JSONResponse({"detail": "Request payload too large."}, status_code=413),
+                )
+
+    response = await call_next(request)
+    return _apply_security_headers(request, response)
 
 
 _SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{6,64}$")
@@ -233,6 +251,13 @@ def _to_outreach_out(item: OutreachItem) -> OutreachItemOut:
 class TextParseRequest(BaseModel):
     raw_text: str = Field(..., min_length=1, max_length=100_000)
 
+    @field_validator("raw_text")
+    @classmethod
+    def check_raw_text(cls, v: str) -> str:
+        if not v.strip():
+            raise ValueError("raw_text cannot be empty.")
+        return v
+
 
 class RegenerateRequest(BaseModel):
     tone: str = Field(default="friendly", pattern="^(friendly|formal|concise)$")
@@ -240,10 +265,18 @@ class RegenerateRequest(BaseModel):
 
 
 class EmailFinderRequest(BaseModel):
-    founder_id: Optional[str] = Field(default=None, max_length=64)
+    founder_id: Optional[str] = Field(default=None, min_length=1, max_length=64)
     founder_name: str = Field(..., min_length=1, max_length=200)
     website: str = Field(..., min_length=1, max_length=500)
     check_public_page: bool = True
+
+    @field_validator("founder_name", "website")
+    @classmethod
+    def check_non_blank(cls, v: str) -> str:
+        cleaned = v.strip()
+        if not cleaned:
+            raise ValueError("Value cannot be blank.")
+        return cleaned
 
 
 @app.get("/api/health")
@@ -273,25 +306,35 @@ def sample_profile():
 @app.post("/api/profile/parse", response_model=ParsedCVResponse)
 async def parse_cv(
     file: Optional[UploadFile] = File(default=None),
-    raw_text: Optional[str] = None,
+    raw_text: Optional[str] = Query(default=None, max_length=100_000),
 ):
     if file is not None:
         ext = Path(file.filename or "").suffix.lower()
         if ext not in ALLOWED_CV_EXTENSIONS:
             await file.close()
             raise HTTPException(status_code=400, detail="Only .pdf and .docx CV files are supported.")
+
+        chunks: list[bytes] = []
+        total_read = 0
         try:
-            content = await file.read()
+            while True:
+                chunk = await file.read(_UPLOAD_CHUNK_BYTES)
+                if not chunk:
+                    break
+                total_read += len(chunk)
+                if total_read > MAX_CV_UPLOAD_BYTES:
+                    raise HTTPException(status_code=400, detail="CV file exceeds 5 MB limit.")
+                chunks.append(chunk)
+            content = b"".join(chunks)
         finally:
+            chunks.clear()
             await file.close()
 
-        if len(content) > MAX_CV_UPLOAD_BYTES:
-            raise HTTPException(status_code=400, detail="CV file exceeds 5 MB limit.")
         if not content:
             raise HTTPException(status_code=400, detail="Uploaded file is empty.")
 
         # Validate actual file magic bytes, not just filename extension
-        if ext == ".pdf" and not content.lstrip().startswith(b"%PDF-"):
+        if ext == ".pdf" and not _PDF_HEADER_RE.match(content[:32]):
             raise HTTPException(status_code=400, detail="Invalid PDF file header.")
         if ext == ".docx" and not content.startswith(b"PK\x03\x04"):
             raise HTTPException(status_code=400, detail="Invalid DOCX file header.")
@@ -390,11 +433,11 @@ def get_filters(db: Session = Depends(get_db)):
 
 @app.get("/api/founders")
 def list_founders(
-    sector: Optional[str] = None,
-    city: Optional[str] = None,
-    stage: Optional[str] = None,
-    stack: Optional[str] = None,
-    q: Optional[str] = None,
+    sector: Optional[str] = Query(default=None, max_length=120),
+    city: Optional[str] = Query(default=None, max_length=120),
+    stage: Optional[str] = Query(default=None, max_length=80),
+    stack: Optional[str] = Query(default=None, max_length=120),
+    q: Optional[str] = Query(default=None, max_length=120),
     include_unverified: bool = False,
     sort: str = Query(default="match", pattern="^(match|name|stage)$"),
     limit: int = Query(default=100, ge=1, le=250),
@@ -540,7 +583,7 @@ def generate_emails(
     )
     by_id = {f.id: f for f in founders}
 
-    results: list[GeneratedEmailOut] = []
+    results_pairs: list[tuple[GeneratedEmail, Founder]] = []
     for fid in payload.founder_ids:
         founder = by_id.get(fid)
         if not founder:
@@ -572,12 +615,15 @@ def generate_emails(
         existing.word_count = val.word_count
         existing.generator_mode = gen["generator_mode"]
         existing.status = "Drafted"
-        db.commit()
+        results_pairs.append((existing, founder))
+
+    if not results_pairs:
+        raise HTTPException(status_code=404, detail="No matching founders found for provided founder_ids.")
+    db.commit()
+    results: list[GeneratedEmailOut] = []
+    for existing, founder in results_pairs:
         db.refresh(existing)
         results.append(_to_email_out(existing, founder))
-
-    if not results:
-        raise HTTPException(status_code=404, detail="No matching founders found for provided founder_ids.")
     return results
 
 
@@ -651,9 +697,11 @@ def regenerate_email(
     if not row or row.session_id != session_id:
         raise HTTPException(status_code=404, detail="Generated email not found.")
     founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == row.founder_id).first()
+    if not founder:
+        raise HTTPException(status_code=404, detail="Founder not found.")
     profile = _get_confirmed_profile(db, session_id)
-    if not founder or not profile:
-        raise HTTPException(status_code=400, detail="Confirmed profile and founder required.")
+    if not profile:
+        raise HTTPException(status_code=400, detail="Confirm your student profile before regenerating emails.")
 
     gen = generate_grounded_email(profile, founder, founder.startup, tone=payload.tone, use_ollama=payload.use_ollama)
     val = gen["validation"]
@@ -699,7 +747,7 @@ def test_send_email(
 
 @app.get("/api/outreach", response_model=list[OutreachItemOut])
 def list_outreach(
-    status: Optional[str] = None,
+    status: Optional[str] = Query(default=None, pattern="^(Drafted|Sent|Replied|Follow-up due|Closed)$"),
     db: Session = Depends(get_db),
     session_id: str = Depends(_get_session_id),
 ):
@@ -849,7 +897,9 @@ def check_founder_email_candidates(
     founder = None
     if payload.founder_id:
         founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == payload.founder_id).first()
-        if founder and founder.startup:
+        if not founder:
+            raise HTTPException(status_code=404, detail="Founder not found.")
+        if founder.startup:
             target_name = founder.name
             target_website = founder.startup.website
 

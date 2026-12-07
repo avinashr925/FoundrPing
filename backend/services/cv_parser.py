@@ -8,13 +8,21 @@ uploaded CVs to disk.
 import io
 import json
 import re
+import zipfile
 from pathlib import Path
 from typing import Any
 
 from docx import Document
 from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 
 from backend.schemas import ProjectItem, UserProfilePayload
+
+MAX_PDF_PAGES = 50
+MAX_DOCX_ENTRIES = 500
+MAX_DOCX_UNCOMPRESSED_BYTES = 20 * 1024 * 1024  # 20 MB total decompressed cap
+MAX_DOCX_SINGLE_ENTRY_BYTES = 10 * 1024 * 1024  # 10 MB per entry cap
+_PDF_HEADER_RE = re.compile(rb"^\s*%PDF-[12]\.\d")
 
 TAXONOMY_PATH = Path(__file__).resolve().parent.parent / "data" / "skills_taxonomy.json"
 
@@ -70,22 +78,99 @@ def load_taxonomy() -> tuple[list[str], dict[str, str]]:
 ALL_SKILLS, SKILL_ALIASES = load_taxonomy()
 
 
+def _validate_pdf_bytes(content: bytes) -> None:
+    if not _PDF_HEADER_RE.match(content[:32]):
+        raise ValueError("Invalid PDF file header.")
+    if b"%%EOF" not in content[-2048:]:
+        raise ValueError("Malformed or truncated PDF document (missing EOF marker).")
+
+
+def _validate_docx_archive(content: bytes) -> None:
+    """Validates DOCX ZIP structure, rejects encrypted/malformed archives, and blocks ZIP bombs."""
+    with io.BytesIO(content) as bio:
+        try:
+            with zipfile.ZipFile(bio, "r") as zf:
+                infos = zf.infolist()
+                if not infos:
+                    raise ValueError("Empty DOCX archive.")
+                if len(infos) > MAX_DOCX_ENTRIES:
+                    raise ValueError(f"DOCX archive has too many entries (max {MAX_DOCX_ENTRIES}).")
+
+                names = {info.filename for info in infos}
+                if "EncryptedPackage" in names or any(info.flag_bits & 0x1 for info in infos):
+                    raise ValueError("Encrypted or password-protected DOCX files are not supported.")
+                if "[Content_Types].xml" not in names or "word/document.xml" not in names:
+                    raise ValueError("Invalid DOCX structure (missing required Word document entries).")
+
+                declared_total = sum(max(0, info.file_size) for info in infos)
+                if declared_total > MAX_DOCX_UNCOMPRESSED_BYTES:
+                    raise ValueError("DOCX archive exceeds safe decompressed size limit.")
+
+                total_uncompressed = 0
+                for info in infos:
+                    if info.file_size < 0 or info.file_size > MAX_DOCX_SINGLE_ENTRY_BYTES:
+                        raise ValueError("DOCX entry exceeds safe decompressed size limit.")
+                    entry_read = 0
+                    with zf.open(info, "r") as member:
+                        while True:
+                            chunk = member.read(65536)
+                            if not chunk:
+                                break
+                            entry_read += len(chunk)
+                            total_uncompressed += len(chunk)
+                            if entry_read > MAX_DOCX_SINGLE_ENTRY_BYTES or total_uncompressed > MAX_DOCX_UNCOMPRESSED_BYTES:
+                                raise ValueError("DOCX archive exceeds safe decompressed size limit.")
+        except ValueError:
+            raise
+        except (zipfile.BadZipFile, zipfile.LargeZipFile, EOFError, OSError, RuntimeError) as exc:
+            raise ValueError("Invalid, corrupted, or unsupported DOCX archive.") from exc
+
+
 def extract_text_from_bytes(content: bytes, filename: str) -> str:
     """Extracts plain text from PDF or DOCX bytes completely in memory."""
     lower = filename.lower()
     if lower.endswith(".pdf"):
-        reader = PdfReader(io.BytesIO(content))
-        pages = [page.extract_text() or "" for page in reader.pages]
-        return "\n".join(pages)
+        _validate_pdf_bytes(content)
+        with io.BytesIO(content) as bio:
+            try:
+                reader = PdfReader(bio)
+                if reader.is_encrypted:
+                    raise ValueError("Encrypted or password-protected PDF files are not supported.")
+                page_count = len(reader.pages)
+                if page_count == 0:
+                    raise ValueError("PDF document contains no pages.")
+                if page_count > MAX_PDF_PAGES:
+                    raise ValueError(f"PDF exceeds maximum supported length ({MAX_PDF_PAGES} pages).")
+                pages = [page.extract_text() or "" for page in reader.pages]
+            except ValueError:
+                raise
+            except (PdfReadError, Exception) as exc:
+                raise ValueError("Malformed or unreadable PDF document.") from exc
+        text = "\n".join(pages)
+        if not text.strip():
+            raise ValueError("No readable text found in PDF (scanned or image-only PDFs are not supported).")
+        return text
+
     if lower.endswith(".docx"):
-        doc = Document(io.BytesIO(content))
-        parts = [p.text for p in doc.paragraphs if p.text.strip()]
-        for table in doc.tables:
-            for row in table.rows:
-                row_txt = " | ".join(cell.text.strip() for cell in row.cells if cell.text.strip())
-                if row_txt:
-                    parts.append(row_txt)
-        return "\n".join(parts)
+        _validate_docx_archive(content)
+        with io.BytesIO(content) as bio:
+            try:
+                doc = Document(bio)
+                parts = [p.text for p in doc.paragraphs if p.text.strip()]
+                for table in doc.tables:
+                    for row in table.rows:
+                        row_txt = " | ".join(cell.text.strip() for cell in row.cells if cell.text.strip())
+                        if row_txt:
+                            parts.append(row_txt)
+            except ValueError:
+                raise
+            except Exception as exc:
+                raise ValueError("Could not parse DOCX document.") from exc
+        text = "\n".join(parts)
+        if not text.strip():
+            raise ValueError("No readable text found in DOCX document.")
+        return text
+
     raise ValueError("Unsupported file type. Upload a .pdf or .docx file.")
 
 

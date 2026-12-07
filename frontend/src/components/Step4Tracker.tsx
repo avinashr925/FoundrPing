@@ -38,7 +38,7 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
   const load = () => {
     setLoading(true);
     api
-      .listOutreach(statusFilter || undefined)
+      .listOutreach()
       .then(setItems)
       .catch((e) => notify(e.message || "Failed to load tracker", "err"))
       .finally(() => setLoading(false));
@@ -46,7 +46,16 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
 
   useEffect(() => {
     load();
-  }, [statusFilter]);
+  }, []);
+
+  useEffect(() => {
+    if (!followupModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFollowupModal(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [followupModal]);
 
   const handleUpdate = async (
     id: string,
@@ -84,6 +93,10 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
     acc[st] = items.filter((i) => i.status === st).length;
     return acc;
   }, {} as Record<string, number>);
+
+  const visibleItems = statusFilter
+    ? items.filter((i) => i.status === statusFilter)
+    : items;
 
   return (
     <div className="space-y-5">
@@ -137,18 +150,20 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
 
       {loading && <div className="h-40 animate-pulse rounded-2xl bg-white dark:bg-slate-900" />}
 
-      {!loading && items.length === 0 && (
+      {!loading && visibleItems.length === 0 && (
         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center dark:border-slate-700 dark:bg-slate-900">
           <p className="text-base font-semibold text-slate-700 dark:text-slate-200">
-            No tracked outreach yet.
+            {items.length === 0 ? "No tracked outreach yet." : `No outreach items in "${statusFilter}".`}
           </p>
           <p className="mt-1 text-sm text-slate-500">
-            Save, copy, or mark an email as sent in Step 3 to track it here.
+            {items.length === 0
+              ? "Save, copy, or mark an email as sent in Step 3 to track it here."
+              : "Select another status filter above to see all entries."}
           </p>
         </div>
       )}
 
-      {!loading && items.length > 0 && (
+      {!loading && visibleItems.length > 0 && (
         <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <table className="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-800">
             <thead className="bg-slate-50 text-left text-xs font-bold uppercase tracking-wide text-slate-500 dark:bg-slate-950">
@@ -162,7 +177,7 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {items.map((item) => (
+              {visibleItems.map((item) => (
                 <tr key={item.id} className="align-top">
                   <td className="px-4 py-3">
                     <div className="font-semibold text-slate-900 dark:text-white">
@@ -225,6 +240,7 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
 
                   <td className="px-4 py-3">
                     <input
+                      key={`${item.id}-${item.notes}`}
                       aria-label={`Notes for ${item.founder_name}`}
                       defaultValue={item.notes}
                       onBlur={(e) => {
@@ -256,7 +272,12 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
 
       {/* Follow-up Template Modal */}
       {followupModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Suggested Follow-Up for ${followupModal.founder_name}`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 p-4"
+        >
           <div className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-xl dark:bg-slate-900">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-bold text-slate-900 dark:text-white">
@@ -264,6 +285,7 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
               </h3>
               <button
                 type="button"
+                aria-label="Close follow-up modal"
                 onClick={() => setFollowupModal(null)}
                 className="rounded-lg p-1 text-slate-400 hover:bg-slate-100"
               >
@@ -283,9 +305,13 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
               <button
                 type="button"
                 onClick={async () => {
-                  await navigator.clipboard.writeText(followupModal.suggested_followup_template || "");
-                  notify("Follow-up template copied!");
-                  setFollowupModal(null);
+                  try {
+                    await navigator.clipboard.writeText(followupModal.suggested_followup_template || "");
+                    notify("Follow-up template copied!");
+                    setFollowupModal(null);
+                  } catch {
+                    notify("Clipboard permission denied — copy manually from textarea.", "err");
+                  }
                 }}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
               >

@@ -59,3 +59,7 @@ This document records key engineering, data, and product trade-offs made while b
 ## 12. Strict Session Header Requirement (No Shared Default Session)
 - **Decision:** Remove `"default-session"` fallback in `_get_session_id` so missing/invalid `X-Session-Id` returns HTTP `400` on all profile/email/outreach endpoints, require Web Crypto (`getRandomValues` / `randomUUID`) in `frontend/src/session.ts` with fail-closed error handling, and rotate session IDs on reset.
 - **Why:** Prevents unauthenticated requests without `X-Session-Id` from sharing a single global session bucket. Still documented honestly as demo session isolation (not full user auth).
+
+## 13. Bounded Chunked CV Ingestion & DOCX ZIP-Bomb Protection
+- **Decision:** Read uploaded CV files in 64 KB chunks in `backend/main.py` (aborting immediately once `> 5 MB`), validate PDF headers/EOF markers/encryption/page limits, and verify DOCX ZIP structure (`[Content_Types].xml`, `word/document.xml`), entry counts (`<= 500`), and streaming uncompressed sizes (`<= 20 MB` total, `<= 10 MB` per entry) in `backend/services/cv_parser.py` before invoking `python-docx`.
+- **Why:** Prevents oversized uploads or compressed DOCX ZIP bombs from exhausting container memory before rejection.

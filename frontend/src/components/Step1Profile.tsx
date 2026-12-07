@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useId, useState } from "react";
 import {
   CheckCircle2,
   FileUp,
@@ -43,6 +43,7 @@ function TagInput({
   placeholder: string;
   onChange: (next: string[]) => void;
 }) {
+  const inputId = useId();
   const [draft, setDraft] = useState("");
   const add = () => {
     const parts = draft
@@ -56,7 +57,10 @@ function TagInput({
   };
   return (
     <div>
-      <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300">
+      <label
+        htmlFor={inputId}
+        className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-300"
+      >
         {label}
       </label>
       <div className="mb-2 flex flex-wrap gap-1.5">
@@ -82,6 +86,7 @@ function TagInput({
       </div>
       <div className="flex gap-2">
         <input
+          id={inputId}
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
@@ -142,7 +147,21 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
     }
   };
 
+  const formId = useId();
   const handleFileUpload = async (file: File) => {
+    const lower = file.name.toLowerCase();
+    if (!lower.endsWith(".pdf") && !lower.endsWith(".docx")) {
+      notify("Only .pdf and .docx CV files are supported.", "err");
+      return;
+    }
+    if (file.size === 0) {
+      notify("Uploaded file is empty.", "err");
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      notify("CV file exceeds 5 MB limit.", "err");
+      return;
+    }
     setLoading(true);
     try {
       const res = await api.parseCVFile(file);
@@ -180,10 +199,18 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
       notify("Please enter your name before confirming.", "err");
       return;
     }
+    if (draft.grad_year !== null && (draft.grad_year < 1990 || draft.grad_year > 2035)) {
+      notify("Graduation year must be between 1990 and 2035.", "err");
+      return;
+    }
     setLoading(true);
     try {
       const saved = await api.confirmProfile({
         ...draft,
+        name: draft.name.trim(),
+        college: draft.college?.trim() || null,
+        degree: draft.degree?.trim() || null,
+        raw_summary: draft.raw_summary?.trim() || null,
         projects: draft.projects.filter((p) => p.name.trim()),
       });
       notify("Profile confirmed! Ranking Indian startup founders...");
@@ -240,6 +267,7 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
               onChange={(e) => {
                 const file = e.target.files?.[0];
                 if (file) handleFileUpload(file);
+                e.target.value = "";
               }}
             />
           </label>
@@ -346,10 +374,11 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
 
           <div className="grid gap-4 md:grid-cols-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">
+              <label htmlFor={`${formId}-name`} className="mb-1 block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">
                 Full Name *
               </label>
               <input
+                id={`${formId}-name`}
                 required
                 value={draft.name}
                 onChange={(e) => setDraft({ ...draft, name: e.target.value })}
@@ -357,10 +386,11 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">
+              <label htmlFor={`${formId}-college`} className="mb-1 block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">
                 College / University
               </label>
               <input
+                id={`${formId}-college`}
                 value={draft.college || ""}
                 onChange={(e) => setDraft({ ...draft, college: e.target.value })}
                 placeholder="e.g., IIT Madras, BITS Pilani"
@@ -368,10 +398,11 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">
+              <label htmlFor={`${formId}-degree`} className="mb-1 block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">
                 Degree & Branch
               </label>
               <input
+                id={`${formId}-degree`}
                 value={draft.degree || ""}
                 onChange={(e) => setDraft({ ...draft, degree: e.target.value })}
                 placeholder="e.g., B.Tech CSE"
@@ -379,10 +410,11 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">
+              <label htmlFor={`${formId}-grad`} className="mb-1 block text-xs font-semibold uppercase text-slate-600 dark:text-slate-300">
                 Grad Year
               </label>
               <input
+                id={`${formId}-grad`}
                 type="number"
                 min={1990}
                 max={2035}

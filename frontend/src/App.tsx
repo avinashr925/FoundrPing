@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   Kanban,
   Mail,
@@ -35,22 +35,35 @@ export function App() {
   const [activeFounder, setActiveFounder] = useState<MatchedFounder | null>(null);
   const [toast, setToast] = useState<{ msg: string; type: "ok" | "err" } | null>(null);
 
+  const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
     localStorage.setItem("fp_theme", dark ? "dark" : "light");
   }, [dark]);
 
   useEffect(() => {
-    api.health().then(setHealth).catch(() => {});
-    api.getProfile().then(setProfile).catch(() => {});
+    return () => {
+      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    };
   }, []);
 
-  const notify = (msg: string, type: "ok" | "err" = "ok") => {
+  const notify = useCallback((msg: string, type: "ok" | "err" = "ok") => {
     setToast({ msg, type });
-    setTimeout(() => {
+    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => {
       setToast((curr) => (curr?.msg === msg ? null : curr));
     }, 4200);
-  };
+  }, []);
+
+  useEffect(() => {
+    api.health().then(setHealth).catch(() => {});
+    api.getProfile().then(setProfile).catch((err: unknown) => {
+      if (err instanceof Error && err.message.includes("Web Crypto")) {
+        notify(err.message, "err");
+      }
+    });
+  }, [notify]);
 
   const toggleFounder = (id: string) => {
     setSelectedFounderIds((prev) =>
@@ -64,6 +77,7 @@ export function App() {
       rotateSessionId();
       setProfile(null);
       setSelectedFounderIds([]);
+      setActiveFounder(null);
       setStep(1);
       notify("Session data cleared.");
     } catch {
@@ -105,6 +119,7 @@ export function App() {
                 <button
                   key={s.id}
                   type="button"
+                  aria-current={active ? "step" : undefined}
                   onClick={() => setStep(s.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     active

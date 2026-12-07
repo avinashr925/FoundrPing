@@ -171,6 +171,8 @@ def validate_email(
             words = line.strip().split()
             for idx, raw_w in enumerate(words):
                 clean_w = raw_w.strip(".,!?:;()[]{}\"'")
+                if clean_w.endswith(("'s", "’s")):
+                    clean_w = clean_w[:-2].strip(".,!?:;()[]{}\"'")
                 if not clean_w or len(clean_w) <= 1:
                     continue
                 if not clean_w[0].isupper():
@@ -181,8 +183,6 @@ def validate_email(
                 if prev_ended_sentence and check_sentence_starters and clean_w in SAFE_SENTENCE_STARTERS:
                     continue
                 norm = clean_w.lower()
-                if norm.endswith("'s") or norm.endswith("’s"):
-                    norm = norm[:-2]
                 sub_tokens = [p for p in re.split(r"[-/'&]", norm) if p]
                 if norm not in allowed_tokens and not all(st in allowed_tokens for st in sub_tokens):
                     warnings.append(f"Unverified entity/claim '{clean_w}' not traced to profile or founder facts.")

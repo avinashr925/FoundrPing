@@ -32,6 +32,10 @@ const REFERRAL_CHECKS = [
   "Confirm domain MX status below before opening your mail client",
 ];
 
+function isSafeHttpUrl(url: string | null | undefined): url is string {
+  return Boolean(url && /^https?:\/\//i.test(url.trim()));
+}
+
 export const FounderDrawer: React.FC<Props> = ({ item, onClose, onSelectAndDraft, notify }) => {
   const [finderReport, setFinderReport] = useState<EmailFinderReport | null>(null);
   const [checkingEmail, setCheckingEmail] = useState(false);
@@ -65,7 +69,12 @@ export const FounderDrawer: React.FC<Props> = ({ item, onClose, onSelectAndDraft
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`Founder profile for ${founder.name}`}
+      className="fixed inset-0 z-50 flex justify-end bg-slate-950/50 backdrop-blur-xs"
+    >
       <div className="relative h-full w-full max-w-2xl overflow-y-auto bg-white p-6 shadow-2xl dark:bg-slate-900">
         <button
           type="button"
@@ -150,15 +159,17 @@ export const FounderDrawer: React.FC<Props> = ({ item, onClose, onSelectAndDraft
             <div className="flex items-center justify-between gap-2">
               <h3 className="text-sm font-bold text-slate-900 dark:text-white">{s.name}</h3>
               <div className="flex gap-3 text-xs">
-                <a
-                  href={s.website}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
-                >
-                  Website <ExternalLink className="h-3 w-3" />
-                </a>
-                {s.hiring_url && (
+                {isSafeHttpUrl(s.website) && (
+                  <a
+                    href={s.website}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 font-medium text-indigo-600 hover:underline dark:text-indigo-400"
+                  >
+                    Website <ExternalLink className="h-3 w-3" />
+                  </a>
+                )}
+                {isSafeHttpUrl(s.hiring_url) && (
                   <a
                     href={s.hiring_url}
                     target="_blank"
@@ -273,7 +284,7 @@ export const FounderDrawer: React.FC<Props> = ({ item, onClose, onSelectAndDraft
               <div>
                 <span className="font-semibold text-slate-700 dark:text-slate-300">Founder evidence URLs:</span>
                 <ul className="mt-1 space-y-1">
-                  {founder.source_urls.map((url) => (
+                  {founder.source_urls.filter(isSafeHttpUrl).map((url) => (
                     <li key={`f-${url}`}>
                       <a
                         href={url}
@@ -290,7 +301,7 @@ export const FounderDrawer: React.FC<Props> = ({ item, onClose, onSelectAndDraft
               <div>
                 <span className="font-semibold text-slate-700 dark:text-slate-300">Startup sources:</span>
                 <ul className="mt-1 space-y-1">
-                  {s.source_urls.map((url) => (
+                  {s.source_urls.filter(isSafeHttpUrl).map((url) => (
                     <li key={`s-${url}`}>
                       <a
                         href={url}

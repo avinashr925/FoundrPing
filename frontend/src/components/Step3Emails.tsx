@@ -23,6 +23,20 @@ function countWords(txt: string): number {
   return txt.trim() ? txt.trim().split(/\s+/).length : 0;
 }
 
+async function generateInBatches(
+  founderIds: string[],
+  tone: "friendly" | "formal" | "concise",
+  useOllama: boolean
+): Promise<GeneratedEmail[]> {
+  const results: GeneratedEmail[] = [];
+  for (let i = 0; i < founderIds.length; i += 20) {
+    const batch = founderIds.slice(i, i + 20);
+    const res = await api.generateEmails(batch, tone, useOllama);
+    results.push(...res);
+  }
+  return results;
+}
+
 export const Step3Emails: React.FC<Props> = ({
   selectedFounderIds,
   health,
@@ -48,7 +62,7 @@ export const Step3Emails: React.FC<Props> = ({
           const missingIds = selectedFounderIds.filter((id) => !existingByFounder.has(id));
           let combined = existing.filter((e) => selectedFounderIds.includes(e.founder_id));
           if (missingIds.length > 0) {
-            const generated = await api.generateEmails(missingIds, tone, useOllama);
+            const generated = await generateInBatches(missingIds, tone, useOllama);
             if (!active) return;
             const genMap = new Map(generated.map((e) => [e.founder_id, e]));
             combined = selectedFounderIds
@@ -77,8 +91,9 @@ export const Step3Emails: React.FC<Props> = ({
     if (!ids.length) return;
     setLoading(true);
     try {
-      const res = await api.generateEmails(ids, nextTone, useOllama);
+      const res = await generateInBatches(ids, nextTone, useOllama);
       setEmails(res);
+      setDirtyIds({});
       notify(`Regenerated ${res.length} grounded drafts (${nextTone} tone).`);
     } catch (e: any) {
       notify(e.message || "Regeneration failed", "err");
@@ -319,12 +334,13 @@ export const Step3Emails: React.FC<Props> = ({
               {/* Subject */}
               <div className="mt-4">
                 <div className="mb-1 flex items-center justify-between text-xs">
-                  <label className="font-semibold text-slate-600 dark:text-slate-300">Subject</label>
+                  <label htmlFor={`subj-${email.id}`} className="font-semibold text-slate-600 dark:text-slate-300">Subject</label>
                   <span className={subjWc >= 8 ? "font-semibold text-rose-600" : "text-slate-400"}>
                     {subjWc} words (limit &lt; 8)
                   </span>
                 </div>
                 <input
+                  id={`subj-${email.id}`}
                   value={email.subject}
                   onChange={(e) => {
                     setDirtyIds((prev) => ({ ...prev, [email.id]: true }));
@@ -339,7 +355,7 @@ export const Step3Emails: React.FC<Props> = ({
               {/* Body */}
               <div className="mt-3">
                 <div className="mb-1 flex items-center justify-between text-xs">
-                  <label className="font-semibold text-slate-600 dark:text-slate-300">
+                  <label htmlFor={`body-${email.id}`} className="font-semibold text-slate-600 dark:text-slate-300">
                     Email Body{" "}
                     {dirtyIds[email.id] && (
                       <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
@@ -358,6 +374,7 @@ export const Step3Emails: React.FC<Props> = ({
                   </span>
                 </div>
                 <textarea
+                  id={`body-${email.id}`}
                   rows={7}
                   value={email.body}
                   onChange={(e) => {

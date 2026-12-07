@@ -141,11 +141,21 @@ def test_csv_formula_injection_and_date_validation():
 def test_email_finder_ssrf_and_authoritative_founder_website(monkeypatch):
     assert is_safe_public_url("http://127.0.0.1:8000", resolve_dns=False) is False
     assert is_safe_public_url("http://169.254.169.254/latest/meta-data", resolve_dns=False) is False
+    assert is_safe_public_url("http://192.168.1.10/", resolve_dns=False) is False
+    assert is_safe_public_url("http://10.0.0.5/", resolve_dns=False) is False
+    assert is_safe_public_url("http://172.16.0.1/", resolve_dns=False) is False
     assert is_safe_public_url("http://localhost:7860", resolve_dns=False) is False
     assert is_safe_public_url("file:///etc/passwd", resolve_dns=False) is False
     assert is_safe_public_url("https://[::1]/", resolve_dns=False) is False
+    assert is_safe_public_url("https://[fc00::1]/", resolve_dns=False) is False
+    assert is_safe_public_url("https://[fe80::1]/", resolve_dns=False) is False
     assert is_safe_public_url("http://[::ffff:127.0.0.1]/", resolve_dns=False) is False
+    assert is_safe_public_url("http://[::127.0.0.1]/", resolve_dns=False) is False
+    assert is_safe_public_url("http://[64:ff9b::127.0.0.1]/", resolve_dns=False) is False
+    assert is_safe_public_url("http://[2002:7f00:1::]/", resolve_dns=False) is False
     assert is_safe_public_url("http://100.64.0.1/", resolve_dns=False) is False
+    assert is_safe_public_url("http://0177.0.0.1/", resolve_dns=False) is False
+    assert is_safe_public_url("http://0x7f.0.0.1/", resolve_dns=False) is False
     assert is_safe_public_url("https://example.com:8443/", resolve_dns=False) is False
     assert is_safe_public_url("https://user:pass@example.com/", resolve_dns=False) is False
     assert is_safe_public_url("http://%31%32%37.0.0.1/", resolve_dns=False) is False
@@ -177,6 +187,18 @@ def test_email_finder_ssrf_and_authoritative_founder_website(monkeypatch):
                 json={"founder_name": "Pranay Prateek", "website": bad_url, "check_public_page": True},
             )
             assert r.status_code == 400, f"Expected 400 for {bad_url}"
+
+        # Unknown founder_id must return 404 rather than using attacker-supplied website
+        missing = client.post(
+            "/api/email-finder/check",
+            json={
+                "founder_id": "does-not-exist",
+                "founder_name": "Attacker Name",
+                "website": "https://evil-attacker.example",
+                "check_public_page": False,
+            },
+        )
+        assert missing.status_code == 404
 
         # When founder_id is passed, server uses DB founder/startup website rather than attacker-supplied URL
         res = client.post(

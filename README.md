@@ -108,10 +108,10 @@ Copy `.env.example` to `.env` only if you want optional features:
 
 ## Running Tests & CLI Tools
 ```bash
-# Run full Python unit, security, SSRF/DNS-pinning, upload, non-root SQLite, and API test suite (25 tests)
+# Run full Python unit, security, SSRF/DNS-pinning, upload, non-root SQLite, and API test suite (29 tests)
 pytest -v
 
-# Run frontend TypeScript compilation, session unit tests (4 tests), and production Vite build
+# Run frontend TypeScript compilation, session/API unit tests (7 tests), and production Vite build
 npm --prefix frontend test
 npm --prefix frontend run build
 
@@ -127,7 +127,7 @@ python -c "from data_pipeline.load_db import load_database; print(load_database(
 # Run email_finder CLI on a single verified founder
 python -m email_finder --name "Pranay Prateek" --website "https://signoz.io"
 
-# Run 3-profile matching evaluation -> docs/MATCHING_EVAL.md
+# Run 5-profile matching evaluation -> docs/MATCHING_EVAL.md
 python -m backend.scripts.eval_matching
 
 # Run Docker/HTTP E2E smoke test against a running server
@@ -145,7 +145,8 @@ python -m backend.scripts.eval_matching
 ---
 
 ## Limitations & Security Notes
-- **Session Isolation vs. Full Auth:** Client sessions use a 128-bit Web Crypto random `X-Session-Id` header (never a shared default; missing/malformed headers return HTTP `400`, and resetting rotates the token). This is a bearer-style session isolation token for the demo workflow—not full authentication. Public multi-user deployments should add real user authentication and rate limiting before storing sensitive data.
+- **Session Isolation vs. Full Auth:** Client sessions use a 128-bit Web Crypto random `X-Session-Id` header (never a shared default; missing/malformed headers return HTTP `400`, and resetting rotates the token). This is a bearer-style session isolation token for the demo workflow—not full authentication. Public multi-user deployments should add real user authentication, rate limiting, HTTPS, persistent managed storage (Postgres), backups, monitoring, and operational alerts before storing sensitive data.
+- **CV Upload Hardening:** `POST /api/profile/parse` enforces bounded 64 KB chunked reading rejecting uploads above 5 MB immediately in memory, strict `.pdf`/`.docx` extension and magic-byte validation, PDF EOF/encryption/page-count checks, and ZIP entry-count and streaming decompressed-size limits (`20 MB` total / `10 MB` per entry) against DOCX ZIP bombs.
 - **Ephemeral Container SQLite Disk:** On free container tiers without a persistent volume, SQLite resets on container restart. FastAPI automatically re-seeds the 82 startups and 135 founders from `data_pipeline/seed_*.csv`, while session state is ephemeral unless exported via CSV or backed by Postgres.
 - **Dependency Notes:** `email_finder/finder.py` pins `httpx>=0.28.1,<0.30.0` and `httpcore>=1.0.7,<1.1.0` for `_SafePublicTransport` connection-level SSRF IP pinning (`Starlette 1.10` emits a test-only `httpx2` deprecation warning in `TestClient`). `npm audit --omit=dev` shows 0 production dependency vulnerabilities; dev-only `esbuild <=0.24.2` (moderate) and `vite <=6.4.3` (high) advisories affect local dev tooling only (fixing requires a breaking major upgrade to Vite 8).
 - **Email Verification Honesty:** Because 19/20 sampled startup domains use Google Workspace and 1/20 uses Microsoft 365 (see `docs/EMAIL_SAMPLE_RESULTS.md`), which often act as catch-alls or rate-limit port 25 probes, candidates without a public website listing are honestly marked `pattern+MX-ok` or `unverified`.
@@ -158,7 +159,7 @@ python -m backend.scripts.eval_matching
 - `SUBMISSION_NOTES.md` — Tally form <150-word snippet, checklist, and 3-minute walkthrough script
 - `docs/DECISIONS.md` — Architecture & trade-off log
 - `docs/DATA_REPORT.md`, `docs/VERIFICATION_LOG.md` & `REVIEW_ME.md` — Dataset completeness & public-page verification ledger
-- `docs/MATCHING_EVAL.md` — 3-profile ranking evaluation
+- `docs/MATCHING_EVAL.md` — 5-profile small qualitative ranking evaluation
 - `docs/EMAIL_SAMPLE_RESULTS.md` & `docs/EMAIL_COST.md` — 20-founder sample run & cost/deliverability analysis
 - `docs/BEYOND.md` — Scaling, DPDP Act compliance, anti-abuse, and roadmap
 - `docs/COMPLIANCE_CHECKLIST.md` — Submission readiness & requirement verification matrix

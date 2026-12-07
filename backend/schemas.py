@@ -1,14 +1,25 @@
 """Pydantic schemas for request/response validation."""
 
 from datetime import date
-from typing import Any, Dict, List, Literal, Optional
-from pydantic import BaseModel, Field, field_validator
+from typing import Annotated, Any, Dict, List, Literal, Optional
+from pydantic import BaseModel, Field, StringConstraints, field_validator
+
+
+def _require_non_blank(v: str) -> str:
+    cleaned = v.strip()
+    if not cleaned:
+        raise ValueError("Value cannot be blank.")
+    return cleaned
+
+
+ShortTag = Annotated[str, StringConstraints(max_length=120)]
+ExpItem = Annotated[str, StringConstraints(max_length=300)]
 
 
 class ProjectItem(BaseModel):
     name: str = Field(..., max_length=120)
     description: str = Field(default="", max_length=600)
-    tech_stack: List[str] = Field(default_factory=list, max_length=25)
+    tech_stack: List[ShortTag] = Field(default_factory=list, max_length=25)
 
 
 class UserProfilePayload(BaseModel):
@@ -16,14 +27,19 @@ class UserProfilePayload(BaseModel):
     college: Optional[str] = Field(default=None, max_length=200)
     degree: Optional[str] = Field(default=None, max_length=150)
     grad_year: Optional[int] = Field(default=None, ge=1990, le=2035)
-    skills: List[str] = Field(default_factory=list, max_length=80)
-    interests: List[str] = Field(default_factory=list, max_length=20)
-    target_roles: List[str] = Field(default_factory=list, max_length=15)
+    skills: List[ShortTag] = Field(default_factory=list, max_length=80)
+    interests: List[ShortTag] = Field(default_factory=list, max_length=20)
+    target_roles: List[ShortTag] = Field(default_factory=list, max_length=15)
     projects: List[ProjectItem] = Field(default_factory=list, max_length=10)
-    past_experience: List[str] = Field(default_factory=list, max_length=15)
-    preferred_cities: List[str] = Field(default_factory=list, max_length=15)
+    past_experience: List[ExpItem] = Field(default_factory=list, max_length=15)
+    preferred_cities: List[ShortTag] = Field(default_factory=list, max_length=15)
     raw_summary: Optional[str] = Field(default=None, max_length=2000)
     persist_opt_in: bool = False
+
+    @field_validator("name")
+    @classmethod
+    def check_name(cls, v: str) -> str:
+        return _require_non_blank(v)
 
 
 class ParsedCVResponse(BaseModel):
@@ -93,7 +109,7 @@ class MatchedFounderOut(BaseModel):
 
 
 class GenerateEmailsRequest(BaseModel):
-    founder_ids: List[str] = Field(..., min_length=1, max_length=20)
+    founder_ids: List[Annotated[str, StringConstraints(min_length=1, max_length=64)]] = Field(..., min_length=1, max_length=20)
     tone: Literal["friendly", "formal", "concise"] = "friendly"
     use_ollama: bool = False
 
@@ -102,6 +118,11 @@ class EmailUpdateRequest(BaseModel):
     subject: str = Field(..., min_length=1, max_length=300)
     body: str = Field(..., min_length=10, max_length=5000)
     status: Optional[Literal["Drafted", "Test-sent", "Marked as sent"]] = None
+
+    @field_validator("subject", "body")
+    @classmethod
+    def check_non_blank(cls, v: str) -> str:
+        return _require_non_blank(v)
 
 
 class GeneratedEmailOut(BaseModel):
@@ -139,7 +160,12 @@ class OutreachCreateRequest(BaseModel):
     notes: str = Field(default="", max_length=2000)
     last_contacted_date: Optional[str] = None
     next_followup_date: Optional[str] = None
-    match_score: Optional[float] = None
+    match_score: Optional[float] = Field(default=None, ge=0.0, le=100.0)
+
+    @field_validator("founder_id")
+    @classmethod
+    def check_founder_id(cls, v: str) -> str:
+        return _require_non_blank(v)
 
     @field_validator("last_contacted_date", "next_followup_date")
     @classmethod

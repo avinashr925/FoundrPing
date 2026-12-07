@@ -86,6 +86,8 @@ def compute_semantic_scores(profile_text: str, founder_texts: list[str]) -> tupl
     """Computes cosine similarity using MiniLM embeddings or TF-IDF fallback."""
     if not founder_texts:
         return [], "tfidf-fallback"
+    if not profile_text.strip():
+        return [0.0] * len(founder_texts), "tfidf-fallback"
 
     model = _get_embedding_model()
     if model is not None:
@@ -98,12 +100,15 @@ def compute_semantic_scores(profile_text: str, founder_texts: list[str]) -> tupl
         except Exception:
             pass
 
-    vec = TfidfVectorizer(ngram_range=(1, 2), stop_words="english", min_df=1)
-    matrix = vec.fit_transform([profile_text] + founder_texts)
-    sims = cosine_similarity(matrix[0:1], matrix[1:]).flatten().tolist()
-    # TF-IDF cosine values on short texts tend to cluster in 0.0-0.45; rescale gently
-    scaled = [max(0.0, min(1.0, float(s) * 2.2)) for s in sims]
-    return scaled, "tfidf-fallback"
+    try:
+        vec = TfidfVectorizer(ngram_range=(1, 2), stop_words="english", min_df=1)
+        matrix = vec.fit_transform([profile_text] + founder_texts)
+        sims = cosine_similarity(matrix[0:1], matrix[1:]).flatten().tolist()
+        # TF-IDF cosine values on short texts tend to cluster in 0.0-0.45; rescale gently
+        scaled = [max(0.0, min(1.0, float(s) * 2.2)) for s in sims]
+        return scaled, "tfidf-fallback"
+    except ValueError:
+        return [0.0] * len(founder_texts), "tfidf-fallback"
 
 
 def _normalize_token(val: str) -> str:

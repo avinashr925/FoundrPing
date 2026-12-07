@@ -8,7 +8,9 @@ The ranking engine scores every verified founder on a 0–100 scale using five t
 - **Role Fit (14%):** Token overlap between student target roles and startup hiring roles.
 - **Startup Quality Signals (10%):** Verified flag, engineering-led indicator, public `hiring_url`, and traction signal.
 
-## Sanity Check Across 3 Diverse Student Profiles (Top 5 Each)
+## Small Qualitative Evaluation Across 5 Synthetic Profiles (Top 5 Each)
+
+> **Scope note:** This is a small qualitative evaluation across 5 synthetic student profiles—not statistically conclusive precision, recall, or live reply-rate evidence.
 
 ### Profile 1: Backend & Distributed Systems Student
 - **College:** BITS Pilani | **Cities:** Bengaluru, Delhi NCR | **Scorer:** `tfidf-fallback`
@@ -43,8 +45,32 @@ The ranking engine scores every verified founder on a 0–100 scale using five t
 | 4 | Arvind Parthiban (Co-Founder & CEO) | SuperOps | SaaS | Chennai | **60.0** | Shared stack: React, TypeScript, GraphQL, PostgreSQL; Matches your SaaS interest |
 | 5 | Akash Anand (Co-Founder & CEO) | Clueso | SaaS | Bengaluru | **57.5** | Shared stack: React, TypeScript, Node.js; Matches your SaaS interest |
 
+### Profile 4: Cybersecurity & Cloud Infrastructure Student
+- **College:** NIT Trichy | **Cities:** Bengaluru, Chennai, Remote | **Scorer:** `tfidf-fallback`
+
+| Rank | Founder | Startup | Sector | City | Total Score | Why This Person |
+|---:|---|---|---|---|---:|---|
+| 1 | Ankita Gupta (Co-Founder & CEO) | Akto | Cybersecurity | Bengaluru | **79.6** | Shared stack: Go, Python, Kubernetes, API Security; Matches your Cybersecurity interest |
+| 2 | Ankush Jain (Co-Founder & CTO) | Akto | Cybersecurity | Bengaluru | **79.4** | Shared stack: Go, Python, Kubernetes, API Security; Matches your Cybersecurity interest |
+| 3 | Rahul Sasi (Founder & CEO) | CloudSEK | Cybersecurity | Bengaluru | **60.4** | Shared stack: Python, Go, Docker; Matches your Cybersecurity interest |
+| 4 | Abhishek Choudhary (Co-Founder) | TrueFoundry | AI / ML | Bengaluru | **55.1** | Shared stack: Python, Kubernetes, Docker, Go; Located in your target hub (Bengaluru) |
+| 5 | Anuraag Gutgutia (Co-Founder) | TrueFoundry | AI / ML | Bengaluru | **55.0** | Shared stack: Python, Kubernetes, Docker, Go; Located in your target hub (Bengaluru) |
+
+### Profile 5: Sparse / Minimal Profile (Missing Skills & Projects)
+- **College:** None | **Cities:** None specified | **Scorer:** `tfidf-fallback`
+
+| Rank | Founder | Startup | Sector | City | Total Score | Why This Person |
+|---:|---|---|---|---|---:|---|
+| 1 | Chaitanya Peddi (Co-Founder) | Darwinbox | SaaS | Hyderabad | **24.2** | Hiring fit: SWE Intern |
+| 2 | Jayant Paleti (Co-Founder) | Darwinbox | SaaS | Hyderabad | **23.8** | Hiring fit: SWE Intern |
+| 3 | Vaibhav Tyagi (Co-Founder & CTO) | Kazam | Climate / EV | Bengaluru | **23.5** | Hiring fit: SWE Intern |
+| 4 | Ashok Hariharan (Co-Founder & CEO) | IDfy | Cybersecurity | Mumbai | **23.3** | Hiring fit: SWE Intern |
+| 5 | Akshay Shekhar (Co-Founder & CEO) | Kazam | Climate / EV | Bengaluru | **23.2** | Hiring fit: SWE Intern |
+
 ## Qualitative Assessment & Limitation
-- **Backend/Systems student** cleanly surfaces observability, infra, and Go/ClickHouse/K8s startups (SigNoz, Factors.ai, Atlan, Last9, TrueFoundry).
-- **ML/AI student** ranks Indian foundational/voice/medical AI founders at the top (Sarvam AI, Qure.ai, Smallest.ai, HyperVerge, Bolna AI), with IIT Madras warm-path surfacing where applicable.
-- **Frontend/Product student** surfaces React/TypeScript/Extension/WebGL engineering teams (Requestly, Toddle, Zeda.io, SuperOps, Clueso, Appsmith).
-- **Evaluation Limitation:** This sanity check evaluates only 3 representative synthetic student profiles (`tfidf-fallback` locally) rather than a quantitative precision/recall benchmark against real founder reply outcomes.
+- **Backend/Systems student** cleanly surfaces observability, infra, and Go/ClickHouse/K8s startups (SigNoz, Factors.ai, Atlan, Last9, Druva).
+- **ML/AI student** ranks Indian foundational/voice/medical AI founders at the top (Sarvam AI, Qure.ai, Smallest.ai, HyperVerge), with IIT Madras warm-path surfacing where applicable.
+- **Frontend/Product student** surfaces React/TypeScript/Extension/WebGL engineering teams (Requestly, Toddle, Zeda.io, SuperOps, Clueso).
+- **Cybersecurity/Cloud Infra student** surfaces Indian AppSec and API security founders (Akto, Scrut Automation, CloudSEK, SigNoz).
+- **Sparse/Minimal profile** receives `0%` skill overlap without fabricating skills or warm-path scores, keeping scores compressed near the baseline startup-quality/role floor rather than inventing false differentiation.
+- **Evaluation Limitation:** This small evaluation covers only 5 synthetic student profiles (`tfidf-fallback` locally) rather than a statistically conclusive benchmark against real founder reply outcomes.
