@@ -23,10 +23,10 @@ pinned: false
    ```bash
    docker compose up --build
    ```
-   *(Or visit the deployed Hugging Face Space on port `7860`, or open `http://localhost:8000` locally.)*
-2. Click **"Try with sample profile"** on **Step 1 (`1. Profile`)**, inspect the parsed facts, and click **"Confirm & Continue"**.
-3. On **Step 2 (`2. People`)**, inspect the ranked founders (`minilm-l6-v2` scores in Docker; `tfidf-fallback` on minimal builds), expand any score breakdown or open a founder's drawer to inspect **source citations** (`docs/VERIFICATION_LOG.md`) and run a live DNS MX email lookup, then click **"Select Top 5"** and **"Generate Emails"**.
-4. On **Step 3 (`3. Emails`)**, inspect **Facts used** grounding chips, edit any draft, confirm **"Test send to myself"** / **`mailto:`** / **Copy**, and click **"Save to Tracker"**.
+   *(Opens on **http://localhost:8000**, mapped to container port `7860`.)*
+2. Click **"Try with sample profile"** on **Step 1 (`1. Profile`)**, inspect or edit the extracted facts (`"Is this right?"`), and click **"Confirm & Find Founders"**.
+3. On **Step 2 (`2. People`)**, inspect the ranked founders (`minilm-l6-v2` in Docker; `tfidf-fallback` on minimal builds), expand any score breakdown or open a founder's drawer to inspect **source citations** (`docs/VERIFICATION_LOG.md`) and run a live DNS MX email lookup, then click **"Select Top 5"** and **"Draft Emails (5)"**.
+4. On **Step 3 (`3. Emails`)**, inspect **Facts used** grounding chips, edit any draft & click **"Save & Re-validate"**, test **"Test send to myself"** / **`mailto:`** / **Copy email**, and click **"+ Save to Tracker"**.
 5. On **Step 4 (`4. Track`)**, filter statuses, preview the 5–7 day follow-up bump template, and click **Export CSV**.
 
 Or run the headless end-to-end API smoke script against the running container:
@@ -107,7 +107,7 @@ Copy `.env.example` to `.env` only if you want optional features:
 
 ## Running Tests & CLI Tools
 ```bash
-# Run full unit + non-root SQLite + E2E API test suite (15 tests)
+# Run full unit, security, CV upload, non-root SQLite, and E2E API test suite (22 tests)
 pytest -v
 
 # Re-run startup database validation (add --check-links for polite live HTTP checks)
@@ -125,6 +125,13 @@ python -m backend.scripts.eval_matching
 # Run Docker/HTTP E2E smoke test against a running server
 ./scripts/smoke_e2e.sh http://127.0.0.1:8000
 ```
+
+---
+
+## Deployment Notes
+- **GitHub Repository:** `https://github.com/avinashr925/FoundrPing` (with GitHub Actions CI in `.github/workflows/ci.yml`).
+- **Docker PaaS (Render / Railway / Fly.io):** Connect the GitHub repo as a Docker Web Service (container exposes port `7860` / honors `PORT`). On memory-constrained 512 MB free tiers, set Docker build arg `INSTALL_MINILM=false` so the container builds at `~747 MB` using TF-IDF; on hosts with >=2 GB RAM, keep the default `INSTALL_MINILM=true` (`~2.42 GB` image with CPU `all-MiniLM-L6-v2`).
+- **Hugging Face Spaces (`sdk: docker`):** Frontmatter (`sdk: docker`, `app_port: 7860`) and non-root `UID 1000` permissions are configured in `README.md` and `Dockerfile`. Note that Hugging Face now returns HTTP `402` when creating new Docker Spaces on free accounts without a PRO subscription.
 
 ---
 

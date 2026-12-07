@@ -1,7 +1,7 @@
 """Rule-based CV parser for PDF, DOCX, and plain text.
 
 Uses pypdf / python-docx, regex patterns, section detection, and a curated
-330+ tech skills taxonomy. Zero paid APIs; parses in-memory without writing
+319-skill tech taxonomy. Zero paid APIs; parses in-memory without writing
 uploaded CVs to disk.
 """
 

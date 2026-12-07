@@ -34,6 +34,7 @@ export const Step3Emails: React.FC<Props> = ({
   const [useOllama, setUseOllama] = useState(false);
   const [loading, setLoading] = useState(false);
   const [savingId, setSavingId] = useState<string | null>(null);
+  const [dirtyIds, setDirtyIds] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let active = true;
@@ -80,6 +81,7 @@ export const Step3Emails: React.FC<Props> = ({
     try {
       const updated = await api.regenerateEmail(email.id, tone, useOllama);
       setEmails((prev) => prev.map((e) => (e.id === email.id ? updated : e)));
+      setDirtyIds((prev) => ({ ...prev, [email.id]: false }));
       notify(`Regenerated draft for ${email.founder_name}.`);
     } catch (e: any) {
       notify(e.message || "Regeneration failed", "err");
@@ -93,6 +95,7 @@ export const Step3Emails: React.FC<Props> = ({
     try {
       const updated = await api.updateEmail(email.id, email.subject, email.body, nextStatus || email.status);
       setEmails((prev) => prev.map((e) => (e.id === email.id ? updated : e)));
+      setDirtyIds((prev) => ({ ...prev, [email.id]: false }));
       if (nextStatus === "Marked as sent") {
         await api.upsertOutreach({
           founder_id: email.founder_id,
@@ -290,6 +293,7 @@ export const Step3Emails: React.FC<Props> = ({
                   )}
 
                   <select
+                    aria-label={`Status for ${email.founder_name}`}
                     value={email.status}
                     onChange={(e) => saveEdit(email, e.target.value as GeneratedEmail["status"])}
                     className="rounded-lg border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-semibold dark:border-slate-700 dark:bg-slate-950"
@@ -311,11 +315,12 @@ export const Step3Emails: React.FC<Props> = ({
                 </div>
                 <input
                   value={email.subject}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    setDirtyIds((prev) => ({ ...prev, [email.id]: true }));
                     setEmails((prev) =>
                       prev.map((x) => (x.id === email.id ? { ...x, subject: e.target.value } : x))
-                    )
-                  }
+                    );
+                  }}
                   className="w-full rounded-lg border border-slate-200 bg-slate-50/70 px-3 py-2 text-sm font-medium focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>
@@ -323,7 +328,14 @@ export const Step3Emails: React.FC<Props> = ({
               {/* Body */}
               <div className="mt-3">
                 <div className="mb-1 flex items-center justify-between text-xs">
-                  <label className="font-semibold text-slate-600 dark:text-slate-300">Email Body</label>
+                  <label className="font-semibold text-slate-600 dark:text-slate-300">
+                    Email Body{" "}
+                    {dirtyIds[email.id] && (
+                      <span className="ml-1.5 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                        Edited — click Save &amp; Re-validate
+                      </span>
+                    )}
+                  </label>
                   <span
                     className={
                       liveWc >= 85 && liveWc <= 135
@@ -337,11 +349,12 @@ export const Step3Emails: React.FC<Props> = ({
                 <textarea
                   rows={7}
                   value={email.body}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    setDirtyIds((prev) => ({ ...prev, [email.id]: true }));
                     setEmails((prev) =>
                       prev.map((x) => (x.id === email.id ? { ...x, body: e.target.value } : x))
-                    )
-                  }
+                    );
+                  }}
                   className="w-full rounded-lg border border-slate-200 bg-slate-50/70 p-3 text-sm leading-relaxed focus:border-indigo-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-950"
                 />
               </div>

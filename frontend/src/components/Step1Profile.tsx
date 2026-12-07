@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   CheckCircle2,
   FileUp,
@@ -112,6 +112,17 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
   const [rawText, setRawText] = useState("");
   const [showPaste, setShowPaste] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (profile) {
+      setDraft(profile);
+      setReviewReady(true);
+    } else {
+      setDraft(EMPTY_PROFILE);
+      setReviewReady(false);
+      setExtractionNotes([]);
+    }
+  }, [profile]);
 
   const handleSample = async () => {
     setLoading(true);
@@ -373,6 +384,8 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
               </label>
               <input
                 type="number"
+                min={1990}
+                max={2035}
                 value={draft.grad_year || ""}
                 onChange={(e) =>
                   setDraft({ ...draft, grad_year: e.target.value ? Number(e.target.value) : null })

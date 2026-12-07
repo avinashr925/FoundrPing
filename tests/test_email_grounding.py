@@ -65,3 +65,20 @@ def test_validator_rejects_flattery_multiple_asks_and_product_usage():
     assert any("spammy/flattery" in w for w in val.warnings)
     assert any("one clear ask" in w for w in val.warnings)
     assert any("product usage" in w for w in val.warnings)
+
+
+def test_validator_rejects_ungrounded_subject_and_sentence_starter():
+    profile = get_sample_profile()
+    founder = _get_founder("signoz")
+    clean_body = (
+        "Hi Pranay,\n\n"
+        "Stanford grad experience aside, I have been following SigNoz in Bengaluru and built TraceLite with Python and OpenTelemetry. "
+        "I am Aarav Mehta at IIT Madras targeting Backend Engineer Intern roles and enjoy building observability collectors, ingestion pipelines, and storage tools. "
+        "Recently I built IndicDocRAG in PyTorch and Docker for fast technical Q&A retrieval workflows.\n\n"
+        "Would you have 15 minutes for a brief chat next week?\n\nBest,\nAarav Mehta"
+    )
+    # Ungrounded proper noun in subject ("SpaceX") and at sentence start ("Stanford") must both be caught
+    val = validate_email("SpaceX Intern <> SigNoz", clean_body, profile, founder, founder.startup, facts_used=["Project: TraceLite"])
+    assert not val.passed
+    assert any("SpaceX" in w for w in val.warnings)
+    assert any("Stanford" in w for w in val.warnings)

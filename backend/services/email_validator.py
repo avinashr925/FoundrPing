@@ -44,7 +44,7 @@ ALLOWED_COMMON_CAPS = {
     "Hi", "Hello", "Dear", "Best", "Thanks", "Thank", "Regards", "Sincerely",
     "Warm", "Cheers", "I", "I'm", "I've", "I'd", "My", "We", "India", "Indian",
     "AI", "ML", "API", "APIs", "LLM", "LLMs", "UI", "UX", "SWE", "SDE", "CTO",
-    "CEO", "COO", "CPO", "B.Tech", "M.Tech", "CS", "CSE", "IT", "SDK", "RAG",
+    "CEO", "COO", "CPO", "CBO", "B.Tech", "M.Tech", "CS", "CSE", "IT", "SDK", "RAG",
     "SQL", "SaaS", "FinTech", "Fintech", "DevTools", "HealthTech", "DeepTech",
     "Seed", "Series", "A", "B", "C", "YC", "Intern", "Internship", "Engineering",
     "Engineer", "Software", "Backend", "Frontend", "Full-Stack", "Systems",
@@ -52,6 +52,14 @@ ALLOWED_COMMON_CAPS = {
     "Saturday", "Sunday", "Bengaluru", "Mumbai", "Hyderabad", "Pune", "Chennai",
     "Delhi", "NCR", "Remote", "OpenTelemetry", "Kubernetes", "GraphQL",
     "Class", "Computer", "Science", "Information", "Technology", "Degree",
+}
+
+SAFE_SENTENCE_STARTERS = {
+    "Recently", "Working", "Building", "Reading", "As", "Could", "Would", "Can",
+    "During", "Currently", "Before", "After", "Since", "If", "When", "While",
+    "For", "In", "At", "On", "With", "Just", "Either", "Looking", "Additionally",
+    "Beyond", "Having", "Please", "Here", "This", "That", "Thank", "Thanks",
+    "Wishing", "Happy", "Excited", "Intern", "Outreach", "Subject", "Quick",
 }
 
 
@@ -129,9 +137,9 @@ def validate_email(
     elif subj_words >= 8:
         warnings.append(f"Subject has {subj_words} words (must be under 8 words).")
 
-    if body_words < 65:
+    if body_words < 70:
         warnings.append(f"Body is too short ({body_words} words; aim for 90-130 words).")
-    elif body_words > 150:
+    elif body_words > 145:
         warnings.append(f"Body is too long ({body_words} words; aim for 90-130 words).")
 
     for phrase in BANNED_PHRASES:
@@ -155,22 +163,23 @@ def validate_email(
             warnings.append("Claims product usage not stated in your profile.")
             break
 
-    # Grounding check: capitalized non-starter words/entities must trace to allowed facts
+    # Grounding check: capitalized words/entities in subject and body must trace to allowed facts
     allowed_tokens = build_allowed_fact_tokens(profile, founder, startup)
-    # Check capitalized phrases/tokens inside sentences (not at start of line/sentence)
-    lines = body.splitlines()
-    for line in lines:
-        # Remove greeting/signoff lines when simple
-        words = line.strip().split()
-        for idx, raw_w in enumerate(words):
-            clean_w = raw_w.strip(".,!?:;()[]{}\"'")
-            if not clean_w or len(clean_w) <= 1:
-                continue
-            # Skip first word of a line or word right after sentence-ending punctuation
-            prev_ended_sentence = idx == 0 or words[idx - 1].endswith((".", "!", "?", ":"))
-            if prev_ended_sentence:
-                continue
-            if clean_w[0].isupper() and clean_w not in ALLOWED_COMMON_CAPS:
+
+    def _scan_text_entities(text_block: str, check_sentence_starters: bool = True):
+        for line in text_block.splitlines():
+            words = line.strip().split()
+            for idx, raw_w in enumerate(words):
+                clean_w = raw_w.strip(".,!?:;()[]{}\"'")
+                if not clean_w or len(clean_w) <= 1:
+                    continue
+                if not clean_w[0].isupper():
+                    continue
+                if clean_w in ALLOWED_COMMON_CAPS:
+                    continue
+                prev_ended_sentence = idx == 0 or words[idx - 1].endswith((".", "!", "?", ":"))
+                if prev_ended_sentence and check_sentence_starters and clean_w in SAFE_SENTENCE_STARTERS:
+                    continue
                 norm = clean_w.lower()
                 if norm.endswith("'s") or norm.endswith("’s"):
                     norm = norm[:-2]
@@ -178,16 +187,15 @@ def validate_email(
                 if norm not in allowed_tokens and not all(st in allowed_tokens for st in sub_tokens):
                     warnings.append(f"Unverified entity/claim '{clean_w}' not traced to profile or founder facts.")
 
+    _scan_text_entities(subject, check_sentence_starters=True)
+    _scan_text_entities(body, check_sentence_starters=True)
+
     if facts_used is not None and len(facts_used) == 0:
         warnings.append("No traceable facts_used recorded for this email.")
 
-    # Strict pass criteria: no unverified entities, no banned phrases, subject < 8, max 1 ask, reasonable length
-    blocking_warnings = [
-        w for w in warnings
-        if not (w.startswith("Body is too") and 75 <= body_words <= 145)
-    ]
+    # Strict pass criteria: no unverified entities, no banned phrases, subject < 8, max 1 ask, length 70-145
     return ValidationResult(
-        passed=len(blocking_warnings) == 0,
+        passed=len(warnings) == 0,
         warnings=warnings,
         word_count=body_words,
         subject_word_count=subj_words,

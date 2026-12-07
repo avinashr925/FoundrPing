@@ -2,6 +2,7 @@
 
 import csv
 import io
+import re
 import uuid
 from contextlib import asynccontextmanager
 from datetime import date, datetime, timedelta
@@ -45,7 +46,7 @@ from backend.services.email_validator import validate_email
 from backend.services.mailer import send_test_email_to_self, smtp_is_configured
 from backend.services.matcher import rank_founders, to_founder_out
 from data_pipeline.load_db import load_database
-from email_finder.finder import verify_founder_emails
+from email_finder.finder import is_safe_public_url, verify_founder_emails
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 FRONTEND_DIST = ROOT_DIR / "frontend" / "dist"
@@ -80,8 +81,18 @@ app.add_middleware(
 
 def _get_session_id(x_session_id: Optional[str] = Header(default=None)) -> str:
     if x_session_id and x_session_id.strip():
-        return x_session_id.strip()[:64]
+        cleaned = re.sub(r"[^A-Za-z0-9_.-]", "", x_session_id.strip())[:64]
+        if cleaned:
+            return cleaned
     return "default-session"
+
+
+def _csv_safe(val: object) -> str:
+    """Neutralizes spreadsheet formula injection in exported CSV cells."""
+    s = "" if val is None else str(val)
+    if s and s[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return f"'{s}"
+    return s
 
 
 def _db_profile_to_payload(row: UserProfile) -> UserProfilePayload:
@@ -491,6 +502,8 @@ def generate_emails(
         db.refresh(existing)
         results.append(_to_email_out(existing, founder))
 
+    if not results:
+        raise HTTPException(status_code=404, detail="No matching founders found for provided founder_ids.")
     return results
 
 
@@ -500,9 +513,14 @@ def list_emails(
     session_id: str = Depends(_get_session_id),
 ):
     rows = db.query(GeneratedEmail).filter(GeneratedEmail.session_id == session_id).all()
+    if not rows:
+        return []
+    fids = {r.founder_id for r in rows}
+    founders = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id.in_(fids)).all()
+    by_id = {f.id: f for f in founders}
     out: list[GeneratedEmailOut] = []
     for r in rows:
-        founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == r.founder_id).first()
+        founder = by_id.get(r.founder_id)
         if founder:
             out.append(_to_email_out(r, founder))
     return out
@@ -522,7 +540,12 @@ def update_email(
     if not founder:
         raise HTTPException(status_code=404, detail="Founder not found.")
 
-    profile = _get_confirmed_profile(db, session_id) or get_sample_profile()
+    profile = _get_confirmed_profile(db, session_id)
+    if not profile:
+        raise HTTPException(
+            status_code=400,
+            detail="Confirm your student profile before editing or validating emails.",
+        )
     val = validate_email(
         payload.subject,
         payload.body,
@@ -725,10 +748,14 @@ def export_outreach_csv(
     ])
     for r in rows:
         writer.writerow([
-            r.founder_name, r.startup_name, r.status,
-            r.last_contacted_date or "", r.next_followup_date or "",
+            _csv_safe(r.founder_name),
+            _csv_safe(r.startup_name),
+            _csv_safe(r.status),
+            _csv_safe(r.last_contacted_date or ""),
+            _csv_safe(r.next_followup_date or ""),
             r.match_score if r.match_score is not None else "",
-            r.email_subject or "", r.notes or "",
+            _csv_safe(r.email_subject or ""),
+            _csv_safe(r.notes or ""),
         ])
     buf.seek(0)
     return StreamingResponse(
@@ -743,31 +770,45 @@ def check_founder_email_candidates(
     payload: EmailFinderRequest,
     db: Session = Depends(get_db),
 ):
-    report = verify_founder_emails(
-        founder_name=payload.founder_name,
-        website=payload.website,
-        enable_smtp_probe=False,
-        check_public_page=payload.check_public_page,
-    )
+    target_name = payload.founder_name
+    target_website = payload.website
+    founder = None
     if payload.founder_id:
-        founder = db.get(Founder, payload.founder_id)
-        if founder:
-            founder.email_status = report.best_confidence
-            founder.email_candidates = [
-                {
-                    "email": c.email,
-                    "pattern": c.pattern,
-                    "confidence": c.confidence,
-                    "reason": c.reason,
-                }
-                for c in report.candidates
-            ]
-            db.commit()
+        founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == payload.founder_id).first()
+        if founder and founder.startup:
+            target_name = founder.name
+            target_website = founder.startup.website
+
+    if target_website and "://" in target_website:
+        scheme = target_website.split("://", 1)[0].lower()
+        if scheme not in ("http", "https"):
+            raise HTTPException(status_code=400, detail="Only http:// and https:// website URLs are supported.")
+
+    check_pub = payload.check_public_page and is_safe_public_url(target_website)
+    report = verify_founder_emails(
+        founder_name=target_name,
+        website=target_website,
+        enable_smtp_probe=False,
+        check_public_page=check_pub,
+    )
+    if founder is not None:
+        founder.email_status = report.best_confidence
+        founder.email_candidates = [
+            {
+                "email": c.email,
+                "pattern": c.pattern,
+                "confidence": c.confidence,
+                "reason": c.reason,
+            }
+            for c in report.candidates
+        ]
+        db.commit()
     return report.to_dict()
 
 
 # Serve built React SPA when frontend/dist exists
 if FRONTEND_DIST.exists():
+    resolved_dist = FRONTEND_DIST.resolve()
     assets_dir = FRONTEND_DIST / "assets"
     if assets_dir.exists():
         app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
@@ -776,7 +817,7 @@ if FRONTEND_DIST.exists():
     def serve_spa(full_path: str):
         if full_path.startswith("api/"):
             return JSONResponse({"detail": "Not found"}, status_code=404)
-        candidate = FRONTEND_DIST / full_path
-        if full_path and candidate.is_file():
+        candidate = (resolved_dist / full_path).resolve()
+        if full_path and candidate.is_relative_to(resolved_dist) and candidate.is_file():
             return FileResponse(candidate)
-        return FileResponse(FRONTEND_DIST / "index.html")
+        return FileResponse(resolved_dist / "index.html")

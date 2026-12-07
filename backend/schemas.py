@@ -1,7 +1,8 @@
 """Pydantic schemas for request/response validation."""
 
+from datetime import date
 from typing import Any, Dict, List, Literal, Optional
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 
 class ProjectItem(BaseModel):
@@ -120,6 +121,16 @@ class GeneratedEmailOut(BaseModel):
     best_email_candidate: Optional[EmailCandidateOut] = None
 
 
+def _validate_iso_date_str(v: Optional[str]) -> Optional[str]:
+    if v is None:
+        return None
+    cleaned = v.strip()
+    if not cleaned:
+        return None
+    date.fromisoformat(cleaned)
+    return cleaned
+
+
 class OutreachCreateRequest(BaseModel):
     founder_id: str
     email_subject: Optional[str] = None
@@ -130,6 +141,11 @@ class OutreachCreateRequest(BaseModel):
     next_followup_date: Optional[str] = None
     match_score: Optional[float] = None
 
+    @field_validator("last_contacted_date", "next_followup_date")
+    @classmethod
+    def check_dates(cls, v: Optional[str]) -> Optional[str]:
+        return _validate_iso_date_str(v)
+
 
 class OutreachUpdateRequest(BaseModel):
     status: Optional[Literal["Drafted", "Sent", "Replied", "Follow-up due", "Closed"]] = None
@@ -138,6 +154,11 @@ class OutreachUpdateRequest(BaseModel):
     next_followup_date: Optional[str] = None
     email_subject: Optional[str] = None
     email_body: Optional[str] = None
+
+    @field_validator("last_contacted_date", "next_followup_date")
+    @classmethod
+    def check_dates(cls, v: Optional[str]) -> Optional[str]:
+        return _validate_iso_date_str(v)
 
 
 class OutreachItemOut(BaseModel):

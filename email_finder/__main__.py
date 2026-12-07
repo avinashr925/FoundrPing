@@ -1,7 +1,7 @@
 """CLI entrypoint for email_finder module.
 
 Usage:
-  python -m email_finder --name "Tanmai Gopal" --website "https://hasura.io"
+  python -m email_finder --name "Pranay Prateek" --website "https://signoz.io"
   python -m email_finder --sample 20 --out docs/EMAIL_SAMPLE_RESULTS.md
 """
 

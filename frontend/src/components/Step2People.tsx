@@ -138,6 +138,7 @@ export const Step2People: React.FC<Props> = ({
           />
         </div>
         <select
+          aria-label="Filter by sector"
           value={sector}
           onChange={(e) => setSector(e.target.value)}
           className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
@@ -148,6 +149,7 @@ export const Step2People: React.FC<Props> = ({
           ))}
         </select>
         <select
+          aria-label="Filter by city"
           value={city}
           onChange={(e) => setCity(e.target.value)}
           className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
@@ -158,6 +160,7 @@ export const Step2People: React.FC<Props> = ({
           ))}
         </select>
         <select
+          aria-label="Filter by stage"
           value={stage}
           onChange={(e) => setStage(e.target.value)}
           className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"
@@ -168,6 +171,7 @@ export const Step2People: React.FC<Props> = ({
           ))}
         </select>
         <select
+          aria-label="Filter by stack"
           value={stack}
           onChange={(e) => setStack(e.target.value)}
           className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm dark:border-slate-700 dark:bg-slate-950"

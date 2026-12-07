@@ -15,9 +15,11 @@ Confidence tiers (never overstated):
 - 'unverified': pattern guess only (no MX found, offline, or non-company domain)
 """
 
+import ipaddress
 import random
 import re
 import smtplib
+import socket
 import string
 import time
 from dataclasses import asdict, dataclass, field
@@ -106,7 +108,39 @@ def is_disposable_or_role(email: str) -> bool:
     return domain in DISPOSABLE_DOMAINS or local in ROLE_LOCAL_PARTS
 
 
+def is_safe_public_url(url: str) -> bool:
+    """Blocks non-HTTP(S) schemes and loopback/private/link-local targets (SSRF guard)."""
+    if not url:
+        return False
+    if "://" not in url:
+        url = f"https://{url}"
+    parsed = urlparse(url)
+    if parsed.scheme not in ("http", "https") or not parsed.netloc:
+        return False
+    host = (parsed.hostname or "").lower()
+    if not host or host in ("localhost", "ip6-localhost") or host.endswith(".local"):
+        return False
+    try:
+        ip = ipaddress.ip_address(host)
+        if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+            return False
+    except ValueError:
+        try:
+            infos = socket.getaddrinfo(host, None)
+            for info in infos:
+                addr = info[4][0]
+                ip = ipaddress.ip_address(addr)
+                if ip.is_private or ip.is_loopback or ip.is_link_local or ip.is_reserved or ip.is_multicast:
+                    return False
+        except Exception:
+            # DNS failure or sandboxed lookup should fail safely without crashing
+            return False
+    return True
+
+
 def _can_fetch_polite(url: str, user_agent: str = "FoundrPingEmailFinder/1.0") -> bool:
+    if not is_safe_public_url(url):
+        return False
     parsed = urlparse(url)
     robots_url = f"{parsed.scheme}://{parsed.netloc}/robots.txt"
     rp = RobotFileParser()
@@ -123,6 +157,10 @@ def _can_fetch_polite(url: str, user_agent: str = "FoundrPingEmailFinder/1.0") -
 def find_public_emails_on_site(website: str, domain: str) -> list[str]:
     """Politely checks homepage and /contact or /about if robots.txt allows."""
     if not domain or domain == "ycombinator.com":
+        return []
+    if "://" not in website:
+        website = f"https://{website}"
+    if not is_safe_public_url(website):
         return []
     base = website.rstrip("/")
     urls = [base, f"{base}/contact", f"{base}/about"]

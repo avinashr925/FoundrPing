@@ -13,7 +13,10 @@ const SESSION_KEY = "foundrping_session_id";
 export function getSessionId(): string {
   let id = localStorage.getItem(SESSION_KEY);
   if (!id) {
-    id = "fp_" + Math.random().toString(36).slice(2, 12);
+    id =
+      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+        ? `fp_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`
+        : "fp_" + Math.random().toString(36).slice(2, 12);
     localStorage.setItem(SESSION_KEY, id);
   }
   return id;

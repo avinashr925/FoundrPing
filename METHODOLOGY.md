@@ -31,6 +31,11 @@ I built a standalone `email_finder` module (CLI + API) using a cheapest-first ve
 5. Live DNS MX lookup via `dnspython`, classifying the mail provider (Google Workspace, Microsoft 365, Zoho, etc.).
 6. Optional rate-limited SMTP `RCPT TO` catch-all probe, kept OFF by default because cloud hosts block port 25, Workspace/M365 often accept or throttle probes, and probing hurts IP reputation.
 
+Candidate emails are classified strictly into three tiers so students never mistake domain pattern guesses for confirmed inboxes:
+- `verified-public`: the exact personal founder address appeared publicly on the startup's own website.
+- `pattern+MX-ok`: a candidate email pattern was generated and live DNS MX confirms the domain accepts mail, while the individual mailbox remains unconfirmed.
+- `unverified`: missing MX confirmation, unresolvable domain, or non-company directory domain.
+
 Running the pipeline on 20 verified founders (`docs/EMAIL_SAMPLE_RESULTS.md`) without sending any emails produced:
 - 20/20 `pattern+MX-ok` (19 Google Workspace, 1 Microsoft 365)
 - 0/20 `verified-public` personal founder emails (public pages only listed role addresses such as `privacy@clueso.io`, `partners@neysa.ai`, `enterprise@murf.ai`, and `help@spotdraft.com`, which the role filter properly ignored)
@@ -56,19 +61,17 @@ For personalisation, I built a deterministic template-and-facts generator (`frie
 
 ## Tools and AI used
 
-I built this project using Antigravity (AI coding assistant) for accelerating FastAPI/React scaffolding, structuring pytest tests, running concurrent public-page verification scripts, and tightening documentation consistency.
+This project was built using Antigravity (AI coding assistant) alongside standard open-source tools (Python, FastAPI, React, Vite, SQLite, PyTorch/MiniLM, scikit-learn, dnspython, pytest, Docker). AI assistance accelerated FastAPI endpoint wiring, React/Tailwind UI scaffolding, pytest test expansion, concurrent public-page verification scripts, and documentation alignment.
 
-[FILL IN: Total hours you spent personally across planning, source verification, coding, debugging, and writing — e.g., "~11 hours total: 2h architecture & data verification, 5h backend/UI, 2h debugging Docker/tests, 2h docs".]
+Concrete technical issues uncovered and resolved during engineering & security review included:
+- Non-root container permissions: Hugging Face Spaces executes containers as UID 1000, which would fail SQLite writes with `readonly database`; resolved by configuring UID 1000 ownership in `Dockerfile` (`/app` and `/app/data`) and adding `tests/test_nonroot_writes.py` + `scripts/smoke_e2e.sh`.
+- Data verification audit: Automated HTTP 200 verification against opened public pages exposed incorrect or uncited founder rows (`HyperVerge`, `TrueFoundry`, `Akto` spelling typo) and 32 bot-blocked or JS-SPA sites lacking static founder listings; resolved via `data_pipeline/verify_sources.py` + `data_pipeline/write_verification_log.py` (`82/82` verified startups, `135/135` verified founders).
+- Validation & security hardening: Patched `email_validator.py` to scan subject lines and sentence-initial entities cleanly, removed the silent sample-profile fallback on `PUT /api/emails/{id}`, added CSV formula-injection neutralization on exports, ISO date validation on tracker updates, and loopback/private-IP SSRF guards on URL checks.
 
-My own product and engineering calls:
-- Defining the strict public-page verification bar and pruning 32 unconfirmable startups and 12 unconfirmed/wrong founder entries rather than keeping padded rows.
-- Keeping real founder email sending disabled, using a deterministic template-and-facts generator + strict post-generation entity validator as the guaranteed baseline, and labeling MX lookups honestly as `pattern+MX-ok`.
-- Bundling CPU-only `all-MiniLM-L6-v2` directly in the Hugging Face Docker image while retaining `tfidf-fallback` for fast local iteration.
-- [FILL IN: Confirm or adjust which architectural/product decisions were yours vs AI-assisted.]
-
-Two concrete bugs/problems I hit and solved:
-- [FILL IN: Problem 1 you actually debugged — e.g., Hugging Face Spaces runs containers as non-root UID 1000, which would have caused SQLite `readonly database` failures at runtime; fixed by chowning `/app` & `/app/data` to UID 1000 and adding `tests/test_nonroot_writes.py` + `scripts/smoke_e2e.sh` tested with `docker run --user 1000:1000`.]
-- [FILL IN: Problem 2 you actually debugged — e.g., auditing seed records revealed subtle wrong co-founders (e.g., HyperVerge, TrueFoundry, Akto typo) and uncited college/company strings; built `data_pipeline/verify_sources.py` + YC `data-page` JSON parsing to confirm every `verified` founder and enrichment verbatim on HTTP 200 opened pages.]
+Personal details reserved for the author to add directly before pasting into Google Docs (not fabricated here):
+- Exact personal hours spent across planning, manual data checks, coding, debugging, and writing.
+- Which architecture and trade-off decisions the author initiated directly vs iterated on with AI assistance.
+- Any personal debugging story or product lesson from the author's own workflow.
 
 ## Tech stack and architecture
 
@@ -76,7 +79,7 @@ Two concrete bugs/problems I hit and solved:
 - CV Parsing: `pypdf` and `python-docx` running purely in memory (5 MB cap, `.pdf`/`.docx` only) with regex section detection and a curated 319-skill taxonomy with aliases.
 - Matching & Email Finder: CPU-only PyTorch + `sentence-transformers` (`all-MiniLM-L6-v2` default in Docker) with `scikit-learn` TF-IDF fallback, `dnspython` for DNS MX lookups, `httpx` + `urllib.robotparser` for polite page checks.
 - Frontend: React 18, Vite, TypeScript, Tailwind CSS, `lucide-react`, built into `frontend/dist` and served by FastAPI as one container on port 7860 (Hugging Face Spaces / Docker) or port 8000 locally.
-- Tests: 15 `pytest` unit and API smoke tests (including non-root SQLite write verification) plus `scripts/smoke_e2e.sh` end-to-end container verification.
+- Tests & CI: 22 `pytest` unit, security/session-isolation, CV upload, and API smoke tests plus `scripts/smoke_e2e.sh` end-to-end UID 1000 container verification and GitHub Actions workflow (`.github/workflows/ci.yml`).
 
 ## Costs
 

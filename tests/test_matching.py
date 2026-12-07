@@ -73,3 +73,32 @@ def test_matching_rewards_warm_path_and_stack():
     sarvam_match = next(m for m in ranked if m.founder.startup.name == "Sarvam AI")
     assert sarvam_match.score_breakdown.total_score > 50
     assert any("Shared" in w or "Matches" in w or "Alma mater" in w for w in sarvam_match.why_this_person)
+
+
+def test_matching_determinism_and_api_filters():
+    from fastapi.testclient import TestClient
+    from backend.main import app
+
+    founders = _load_founders()
+    p = UserProfilePayload(
+        name="Deterministic Tester",
+        college="BITS Pilani",
+        skills=["Go", "Kubernetes", "PostgreSQL"],
+        interests=["DevTools", "SaaS"],
+        target_roles=["Backend Engineer Intern"],
+        preferred_cities=["Bengaluru"],
+    )
+    run1 = rank_founders(p, founders)
+    run2 = rank_founders(p, founders)
+    assert [m.founder.id for m in run1[:15]] == [m.founder.id for m in run2[:15]]
+    assert [m.score_breakdown.total_score for m in run1[:15]] == [m.score_breakdown.total_score for m in run2[:15]]
+
+    with TestClient(app) as client:
+        res = client.get("/api/founders?city=Bengaluru&sector=DevTools&sort=name&limit=10&offset=0")
+        assert res.status_code == 200
+        data = res.json()
+        assert data["total"] >= 1
+        names = [it["founder"]["name"] for it in data["items"]]
+        assert names == sorted(names)
+        assert all(it["founder"]["startup"]["city"] == "Bengaluru" for it in data["items"])
+        assert all(it["founder"]["startup"]["sector"] == "DevTools" for it in data["items"])
