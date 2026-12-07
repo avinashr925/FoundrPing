@@ -13,7 +13,8 @@ Real sending to founders is permanently disabled. My `email_finder` runs a cheap
 ## (b) Tally Form Links & Readiness Checklist
 - **GitHub Repository Link:** `https://github.com/avinashr925/FoundrPing`
 - **Hosted Application URL:** `https://foundrping.onrender.com` *(Render Docker Web Service, Singapore, Free plan; Health: `https://foundrping.onrender.com/api/health`)*
-- **Methodology Link (GitHub):** `https://github.com/avinashr925/FoundrPing/blob/main/METHODOLOGY.md` *(Google Docs copy not created; paste `METHODOLOGY.md` into Google Docs with Viewer sharing if a separate Google Docs URL is required)*
+- **Methodology Link (GitHub):** `https://github.com/avinashr925/FoundrPing/blob/main/METHODOLOGY.md` *
+- https://docs.google.com/document/d/1CBBwuQe6hloZ5kPNUOre99W9_Wuhn1qwo9FHPuaorVk/edit?usp=sharing
 - [x] GitHub repository live & clean (`0` committed secrets, `.env.example` present, CI workflow passing)
 - [x] Added approximately 24 hours of self-reported development estimates, personal technical decisions, honest AI-use disclosure, and Docker/SQLite `UID 1000` debugging lesson to `METHODOLOGY.md`
 - [ ] Optional: paste `METHODOLOGY.md` into a Google Doc with `Anyone with the link — Viewer` sharing if a Google Docs URL is needed
