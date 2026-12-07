@@ -2,6 +2,7 @@
 
 import csv
 import io
+import os
 import re
 import uuid
 from contextlib import asynccontextmanager
@@ -71,20 +72,45 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+_DEFAULT_CORS = ",".join([
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+    "http://localhost:8000",
+    "http://127.0.0.1:8000",
+    "http://localhost:7860",
+    "http://127.0.0.1:7860",
+])
+CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", _DEFAULT_CORS).split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_origins=CORS_ORIGINS,
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "X-Session-Id"],
 )
 
 
+@app.middleware("http")
+async def security_headers_middleware(request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+_SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{6,64}$")
+
+
 def _get_session_id(x_session_id: Optional[str] = Header(default=None)) -> str:
-    if x_session_id and x_session_id.strip():
-        cleaned = re.sub(r"[^A-Za-z0-9_.-]", "", x_session_id.strip())[:64]
-        if cleaned:
-            return cleaned
-    return "default-session"
+    if x_session_id is None or not x_session_id.strip():
+        return "default-session"
+    candidate = x_session_id.strip()
+    if not _SESSION_ID_RE.fullmatch(candidate) or ".." in candidate:
+        raise HTTPException(status_code=400, detail="Invalid X-Session-Id header format.")
+    return candidate
 
 
 def _csv_safe(val: object) -> str:
@@ -779,12 +805,13 @@ def check_founder_email_candidates(
             target_name = founder.name
             target_website = founder.startup.website
 
-    if target_website and "://" in target_website:
-        scheme = target_website.split("://", 1)[0].lower()
-        if scheme not in ("http", "https"):
-            raise HTTPException(status_code=400, detail="Only http:// and https:// website URLs are supported.")
+    if not is_safe_public_url(target_website, resolve_dns=False):
+        raise HTTPException(
+            status_code=400,
+            detail="Website must be a valid public http:// or https:// URL without private/loopback targets.",
+        )
 
-    check_pub = payload.check_public_page and is_safe_public_url(target_website)
+    check_pub = payload.check_public_page and is_safe_public_url(target_website, resolve_dns=True)
     report = verify_founder_emails(
         founder_name=target_name,
         website=target_website,

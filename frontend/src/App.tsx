@@ -9,7 +9,7 @@ import {
   UserCheck,
   Users,
 } from "lucide-react";
-import { api } from "./api";
+import { api, rotateSessionId } from "./api";
 import { FounderDrawer } from "./components/FounderDrawer";
 import { Step1Profile } from "./components/Step1Profile";
 import { Step2People } from "./components/Step2People";
@@ -61,6 +61,7 @@ export function App() {
   const handleReset = async () => {
     try {
       await api.clearSession();
+      rotateSessionId();
       setProfile(null);
       setSelectedFounderIds([]);
       setStep(1);

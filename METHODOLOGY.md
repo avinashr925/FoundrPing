@@ -79,7 +79,7 @@ Personal details reserved for the author to add directly before pasting into Goo
 - CV Parsing: `pypdf` and `python-docx` running purely in memory (5 MB cap, `.pdf`/`.docx` only) with regex section detection and a curated 319-skill taxonomy with aliases.
 - Matching & Email Finder: CPU-only PyTorch + `sentence-transformers` (`all-MiniLM-L6-v2` default in Docker) with `scikit-learn` TF-IDF fallback, `dnspython` for DNS MX lookups, `httpx` + `urllib.robotparser` for polite page checks.
 - Frontend: React 18, Vite, TypeScript, Tailwind CSS, `lucide-react`, built into `frontend/dist` and served by FastAPI as one container on port 7860 (Hugging Face Spaces / Docker) or port 8000 locally.
-- Tests & CI: 22 `pytest` unit, security/session-isolation, CV upload, and API smoke tests plus `scripts/smoke_e2e.sh` end-to-end UID 1000 container verification and GitHub Actions workflow (`.github/workflows/ci.yml`).
+- Tests & CI: 24 `pytest` unit, security/session-isolation, connection-pinned SSRF, CV upload, and API smoke tests plus `scripts/smoke_e2e.sh` end-to-end container verification and GitHub Actions workflow (`.github/workflows/ci.yml`).
 
 ## Costs
 

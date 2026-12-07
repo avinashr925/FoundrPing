@@ -107,7 +107,7 @@ Copy `.env.example` to `.env` only if you want optional features:
 
 ## Running Tests & CLI Tools
 ```bash
-# Run full unit, security, CV upload, non-root SQLite, and E2E API test suite (22 tests)
+# Run full unit, security, SSRF/DNS-pinning, CV upload, non-root SQLite, and E2E API test suite (24 tests)
 pytest -v
 
 # Re-run startup database validation (add --check-links for polite live HTTP checks)

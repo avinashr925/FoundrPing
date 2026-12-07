@@ -10,16 +10,32 @@ import type {
 
 const SESSION_KEY = "foundrping_session_id";
 
+function generateStrongSessionId(): string {
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const bytes = new Uint8Array(16);
+    crypto.getRandomValues(bytes);
+    const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    return `fp_${hex}`;
+  }
+  if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
+    return `fp_${crypto.randomUUID().replace(/-/g, "")}`;
+  }
+  return `fp_${Date.now().toString(36)}`;
+}
+
 export function getSessionId(): string {
   let id = localStorage.getItem(SESSION_KEY);
-  if (!id) {
-    id =
-      typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
-        ? `fp_${crypto.randomUUID().replace(/-/g, "").slice(0, 16)}`
-        : "fp_" + Math.random().toString(36).slice(2, 12);
+  if (!id || !/^[A-Za-z0-9_.-]{6,64}$/.test(id)) {
+    id = generateStrongSessionId();
     localStorage.setItem(SESSION_KEY, id);
   }
   return id;
+}
+
+export function rotateSessionId(): string {
+  const next = generateStrongSessionId();
+  localStorage.setItem(SESSION_KEY, next);
+  return next;
 }
 
 async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {

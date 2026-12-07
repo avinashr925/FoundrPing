@@ -139,24 +139,44 @@ def test_csv_formula_injection_and_date_validation():
 
 
 def test_email_finder_ssrf_and_authoritative_founder_website(monkeypatch):
-    assert is_safe_public_url("http://127.0.0.1:8000") is False
-    assert is_safe_public_url("http://169.254.169.254/latest/meta-data") is False
-    assert is_safe_public_url("http://localhost:7860") is False
-    assert is_safe_public_url("file:///etc/passwd") is False
+    assert is_safe_public_url("http://127.0.0.1:8000", resolve_dns=False) is False
+    assert is_safe_public_url("http://169.254.169.254/latest/meta-data", resolve_dns=False) is False
+    assert is_safe_public_url("http://localhost:7860", resolve_dns=False) is False
+    assert is_safe_public_url("file:///etc/passwd", resolve_dns=False) is False
+    assert is_safe_public_url("https://[::1]/", resolve_dns=False) is False
+    assert is_safe_public_url("http://[::ffff:127.0.0.1]/", resolve_dns=False) is False
+    assert is_safe_public_url("http://100.64.0.1/", resolve_dns=False) is False
+    assert is_safe_public_url("https://example.com:8443/", resolve_dns=False) is False
+    assert is_safe_public_url("https://user:pass@example.com/", resolve_dns=False) is False
+    assert is_safe_public_url("http://%31%32%37.0.0.1/", resolve_dns=False) is False
+    assert is_safe_public_url("https://example.com\\@127.0.0.1/", resolve_dns=False) is False
 
     from email_finder import finder
     from backend import main as backend_main
 
-    # Avoid live network in offline sandbox while testing endpoint behavior
+    # Avoid live network in offline sandbox while preserving real syntax validation
     monkeypatch.setattr(finder, "lookup_mx", lambda domain: (True, ["aspmx.l.google.com"], "Google Workspace"))
-    monkeypatch.setattr(backend_main, "is_safe_public_url", lambda url: url.startswith("http") and "127.0.0.1" not in url)
+    monkeypatch.setattr(
+        backend_main,
+        "is_safe_public_url",
+        lambda url, resolve_dns=True, allowed_domain=None: finder.is_safe_public_url(
+            url, resolve_dns=False, allowed_domain=allowed_domain
+        ),
+    )
 
     with TestClient(app) as client:
-        bad_scheme = client.post(
-            "/api/email-finder/check",
-            json={"founder_name": "Pranay Prateek", "website": "file:///etc/passwd", "check_public_page": True},
-        )
-        assert bad_scheme.status_code == 400
+        for bad_url in (
+            "file:///etc/passwd",
+            "http://127.0.0.1:8000",
+            "http://100.64.0.1",
+            "https://[::1]/",
+            "https://signoz.io:8443",
+        ):
+            r = client.post(
+                "/api/email-finder/check",
+                json={"founder_name": "Pranay Prateek", "website": bad_url, "check_public_page": True},
+            )
+            assert r.status_code == 400, f"Expected 400 for {bad_url}"
 
         # When founder_id is passed, server uses DB founder/startup website rather than attacker-supplied URL
         res = client.post(
@@ -170,3 +190,98 @@ def test_email_finder_ssrf_and_authoritative_founder_website(monkeypatch):
         )
         assert res.status_code == 200
         assert res.json()["domain"] == "signoz.io"
+
+
+def test_ssrf_connection_pinning_and_redirect_blocking(monkeypatch):
+    import socket
+    import httpcore
+    import httpx
+    import pytest
+    from email_finder import finder
+
+    backend = finder._SafePublicNetworkBackend()
+
+    # Private / loopback DNS resolution (including DNS rebinding / IPv4-mapped IPv6) must abort at TCP connect
+    for bad_ip in ("127.0.0.1", "10.0.0.5", "169.254.169.254", "100.64.0.1", "::1", "::ffff:127.0.0.1"):
+        monkeypatch.setattr(
+            socket,
+            "getaddrinfo",
+            lambda h, p, type=0, _ip=bad_ip: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", (_ip, p))],
+        )
+        with pytest.raises(httpcore.ConnectError):
+            backend.connect_tcp("rebind.example.com", 443)
+
+    # Non-80/443 ports must fail before DNS/socket
+    with pytest.raises(httpcore.ConnectError):
+        backend.connect_tcp("example.com", 22)
+
+    # Public IP must pin connect_tcp directly to the validated IP (preventing TOCTOU/rebinding)
+    seen_targets = []
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda h, p, type=0: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("93.184.216.34", p))],
+    )
+    monkeypatch.setattr(
+        httpcore.SyncBackend,
+        "connect_tcp",
+        lambda self, host, port, timeout=None, local_address=None, socket_options=None: seen_targets.append((host, port)),
+    )
+    backend.connect_tcp("example.com", 443)
+    assert seen_targets == [("93.184.216.34", 443)]
+
+    # Redirects to loopback or unrelated hosts must be dropped by _safe_fetch_text
+    calls = []
+
+    class _FakeResp:
+        def __init__(self, status_code, location=None, body=b"ok"):
+            self.status_code = status_code
+            self.headers = {"location": location} if location else {}
+            self._body = body
+            self.encoding = "utf-8"
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def iter_bytes(self):
+            yield self._body
+
+    class _RedirectClient:
+        def stream(self, method, url):
+            calls.append(url)
+            if "loopback-redir" in url:
+                return _FakeResp(302, "http://127.0.0.1:8000/secret")
+            if "cross-domain" in url:
+                return _FakeResp(302, "https://attacker-other.com/about")
+            if "loop-" in url:
+                return _FakeResp(302, "https://signoz.io/loop-next")
+            return _FakeResp(200, body=b"x" * (finder.MAX_RESPONSE_BYTES + 2048))
+
+    assert finder._safe_fetch_text(_RedirectClient(), "https://signoz.io/loopback-redir", allowed_domain="signoz.io") == (0, "")
+    assert "http://127.0.0.1:8000/secret" not in calls
+
+    assert finder._safe_fetch_text(_RedirectClient(), "https://signoz.io/cross-domain", allowed_domain="signoz.io") == (0, "")
+    assert "https://attacker-other.com/about" not in calls
+
+    # Excessive redirect loop terminates safely
+    assert finder._safe_fetch_text(_RedirectClient(), "https://signoz.io/loop-0", allowed_domain="signoz.io") == (0, "")
+
+    # Oversized body is capped strictly at MAX_RESPONSE_BYTES
+    st, txt = finder._safe_fetch_text(_RedirectClient(), "https://signoz.io/big", allowed_domain="signoz.io")
+    assert st == 200 and len(txt) == finder.MAX_RESPONSE_BYTES
+
+
+def test_session_header_validation_and_security_headers():
+    with TestClient(app) as client:
+        for bad_sid in ("short", "../admin", "bad session!", "a;drop table"):
+            r = client.get("/api/profile", headers={"X-Session-Id": bad_sid})
+            assert r.status_code == 400
+
+        ok = client.get("/api/health")
+        assert ok.status_code == 200
+        assert ok.headers.get("x-content-type-options") == "nosniff"
+        assert ok.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
+        assert "no-store" in ok.headers.get("cache-control", "")

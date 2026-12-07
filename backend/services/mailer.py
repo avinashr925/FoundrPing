@@ -44,6 +44,6 @@ def send_test_email_to_self(subject: str, body: str, founder_name: str, startup_
             server.starttls()
             server.login(SMTP_USER, SMTP_PASS)
             server.send_message(msg)
-        return True, f"Test preview sent to your configured address ({SMTP_TEST_TO_EMAIL})."
+        return True, "Test preview sent to your configured test email address."
     except Exception as exc:
         return False, f"SMTP test-send failed: {type(exc).__name__}"

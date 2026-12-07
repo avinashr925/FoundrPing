@@ -6,9 +6,9 @@ from pydantic import BaseModel, Field, field_validator
 
 
 class ProjectItem(BaseModel):
-    name: str
-    description: str = ""
-    tech_stack: List[str] = Field(default_factory=list)
+    name: str = Field(..., max_length=120)
+    description: str = Field(default="", max_length=600)
+    tech_stack: List[str] = Field(default_factory=list, max_length=25)
 
 
 class UserProfilePayload(BaseModel):
@@ -16,13 +16,13 @@ class UserProfilePayload(BaseModel):
     college: Optional[str] = Field(default=None, max_length=200)
     degree: Optional[str] = Field(default=None, max_length=150)
     grad_year: Optional[int] = Field(default=None, ge=1990, le=2035)
-    skills: List[str] = Field(default_factory=list)
-    interests: List[str] = Field(default_factory=list)
-    target_roles: List[str] = Field(default_factory=list)
-    projects: List[ProjectItem] = Field(default_factory=list)
-    past_experience: List[str] = Field(default_factory=list)
-    preferred_cities: List[str] = Field(default_factory=list)
-    raw_summary: Optional[str] = None
+    skills: List[str] = Field(default_factory=list, max_length=80)
+    interests: List[str] = Field(default_factory=list, max_length=20)
+    target_roles: List[str] = Field(default_factory=list, max_length=15)
+    projects: List[ProjectItem] = Field(default_factory=list, max_length=10)
+    past_experience: List[str] = Field(default_factory=list, max_length=15)
+    preferred_cities: List[str] = Field(default_factory=list, max_length=15)
+    raw_summary: Optional[str] = Field(default=None, max_length=2000)
     persist_opt_in: bool = False
 
 
@@ -132,11 +132,11 @@ def _validate_iso_date_str(v: Optional[str]) -> Optional[str]:
 
 
 class OutreachCreateRequest(BaseModel):
-    founder_id: str
-    email_subject: Optional[str] = None
-    email_body: Optional[str] = None
+    founder_id: str = Field(..., min_length=1, max_length=64)
+    email_subject: Optional[str] = Field(default=None, max_length=300)
+    email_body: Optional[str] = Field(default=None, max_length=5000)
     status: Literal["Drafted", "Sent", "Replied", "Follow-up due", "Closed"] = "Drafted"
-    notes: str = ""
+    notes: str = Field(default="", max_length=2000)
     last_contacted_date: Optional[str] = None
     next_followup_date: Optional[str] = None
     match_score: Optional[float] = None
@@ -149,11 +149,11 @@ class OutreachCreateRequest(BaseModel):
 
 class OutreachUpdateRequest(BaseModel):
     status: Optional[Literal["Drafted", "Sent", "Replied", "Follow-up due", "Closed"]] = None
-    notes: Optional[str] = None
+    notes: Optional[str] = Field(default=None, max_length=2000)
     last_contacted_date: Optional[str] = None
     next_followup_date: Optional[str] = None
-    email_subject: Optional[str] = None
-    email_body: Optional[str] = None
+    email_subject: Optional[str] = Field(default=None, max_length=300)
+    email_body: Optional[str] = Field(default=None, max_length=5000)
 
     @field_validator("last_contacted_date", "next_followup_date")
     @classmethod
