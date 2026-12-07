@@ -13,9 +13,10 @@ Real sending to founders is permanently disabled. My `email_finder` runs a cheap
 ## (b) Tally Form Links & Readiness Checklist
 - **GitHub Repository Link:** `https://github.com/avinashr925/FoundrPing`
 - **Hosted Application URL:** `https://foundrping.onrender.com` *(Render Docker Web Service, Singapore, Free plan; Health: `https://foundrping.onrender.com/api/health`)*
-- **Google Docs Methodology Link:** `<paste public Google Docs URL containing METHODOLOGY.md with your personal hours/notes added>`
+- **Methodology Link (GitHub):** `https://github.com/avinashr925/FoundrPing/blob/main/METHODOLOGY.md` *(Google Docs copy not created; paste `METHODOLOGY.md` into Google Docs with Viewer sharing if a separate Google Docs URL is required)*
 - [x] GitHub repository live & clean (`0` committed secrets, `.env.example` present, CI workflow passing)
-- [ ] Add your personal hours & decision notes at the bottom of `## Tools and AI used` in `METHODOLOGY.md`, then paste into Google Docs (viewer sharing enabled)
+- [x] Added approximately 24 hours of self-reported development estimates, personal technical decisions, honest AI-use disclosure, and Docker/SQLite `UID 1000` debugging lesson to `METHODOLOGY.md`
+- [ ] Optional: paste `METHODOLOGY.md` into a Google Doc with `Anyone with the link — Viewer` sharing if a Google Docs URL is needed
 - [x] `<150-word` database + founder-email summary verified in section `(a)` (**126 words**)
 - [x] `REVIEW_ME.md` shows `0` unresolved `verified=false` rows (all `82` startups / `135` founders verified in `docs/VERIFICATION_LOG.md`)
 - [x] Live production deployment verified end-to-end at `https://foundrping.onrender.com` and in local non-root UID 1000 Docker containers (`foundrping:tfidf` and `foundrping:full`)
@@ -33,7 +34,7 @@ Real sending to founders is permanently disabled. My `email_finder` runs a cheap
 
 ### Likely Interview Questions & Crisp Answers
 1. **Why not use GPT/Gemini API for email generation?**
-   - Hard constraint forbids paid APIs/keys, and free-tier HF Spaces CPU cannot interactively run large local LLMs fast enough. Deterministic template-and-facts + strict entity grounding gives sub-50ms latency, zero hallucinations, and still supports optional local Ollama behind the exact same validator.
+   - Hard constraint forbids paid APIs/keys, and free-tier Render CPU instances (512 MB RAM) cannot interactively run large local LLMs fast enough. Deterministic template-and-facts + strict entity grounding gives sub-50ms latency, zero hallucinations, and still supports optional local Ollama behind the exact same validator.
 2. **Why does `email_finder` label most results `pattern+MX-ok` instead of verified?**
    - In our 20-founder live test, 19/20 startups use Google Workspace and 1/20 uses Microsoft 365. Both commonly act as catch-alls or throttle port 25 `RCPT TO` probes, and cloud hosts block port 25 anyway. Pretending a guessed pattern is "verified" causes hard bounces that hurt student Gmail domains.
 3. **Why 82 startups instead of scraping hundreds from LinkedIn?**

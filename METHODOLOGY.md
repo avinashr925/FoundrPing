@@ -52,7 +52,7 @@ Ranking weights live in `backend/config/matching_weights.yaml` so they can be tu
 - Role fit (14%): overlap between student target roles and startup hiring roles.
 - Startup quality signals (10%): verified flag, engineering-led indicator, public hiring URL, and traction signal.
 
-Evaluating the ranker across three distinct student profiles (`docs/MATCHING_EVAL.md`) surfaced domain-relevant founders cleanly:
+Evaluating the ranker across five synthetic student profiles (`docs/MATCHING_EVAL.md`) surfaced domain-relevant founders cleanly (top-3 highlights):
 - Backend/Systems (BITS Pilani, Go/ClickHouse/K8s): SigNoz (70.8), Factors.ai (60.2), Atlan (58.3).
 - ML/AI (IIT Madras, PyTorch/Speech/CV): Sarvam AI with IIT Madras alma mater boost (76.2), Qure.ai (69.9), Smallest.ai (67.8).
 - Frontend/Product (DTU, React/TS/Extensions): Requestly (68.6), Toddle (67.5), Zeda.io (60.7).
@@ -61,17 +61,44 @@ For personalisation, I built a deterministic template-and-facts generator (`frie
 
 ## Tools and AI used
 
-This project was built using Antigravity (AI coding assistant) alongside standard open-source tools (Python, FastAPI, React, Vite, SQLite, PyTorch/MiniLM, scikit-learn, dnspython, pytest, Docker). AI assistance accelerated FastAPI endpoint wiring, React/Tailwind UI scaffolding, pytest test expansion, concurrent public-page verification scripts, and documentation alignment.
+I used Antigravity as an AI coding assistant throughout development. It helped accelerate implementation, including FastAPI endpoint wiring, React and Tailwind UI scaffolding, test writing and expansion, debugging, public-page verification scripts, and documentation improvements.
 
-Concrete technical issues uncovered and resolved during engineering & security review included:
-- Non-root container permissions: PaaS Docker runtimes (such as Render / Hugging Face Spaces) execute containers as non-root `UID 1000`, which would fail SQLite writes with `readonly database`; resolved by configuring UID 1000 ownership in `Dockerfile` (`/app` and `/app/data`) and adding `tests/test_nonroot_writes.py` + `scripts/smoke_e2e.sh`.
-- Data verification audit: Automated HTTP 200 verification against opened public pages exposed incorrect or uncited founder rows (`HyperVerge`, `TrueFoundry`, `Akto` spelling typo) and 32 bot-blocked or JS-SPA sites lacking static founder listings; resolved via `data_pipeline/verify_sources.py` + `data_pipeline/write_verification_log.py` (`82/82` verified startups, `135/135` verified founders).
-- Validation & security hardening: Patched `email_validator.py` to scan subject lines and sentence-initial entities cleanly, removed the silent sample-profile fallback on `PUT /api/emails/{id}`, added CSV formula-injection neutralization on exports, ISO date validation on tracker updates, and loopback/private-IP SSRF guards on URL checks.
+However, I reviewed the generated changes, tested the application, made decisions about the product requirements and technical trade-offs, and iterated on the implementation when problems appeared. I treated AI as a development assistant rather than relying on it to make every engineering decision.
 
-Personal details reserved for the author to add directly before pasting into Google Docs (not fabricated here):
-- Exact personal hours spent across planning, manual data checks, coding, debugging, and writing.
-- Which architecture and trade-off decisions the author initiated directly vs iterated on with AI assistance.
-- Any personal debugging story or product lesson from the author's own workflow.
+- **Product requirements and priorities:** Driven by me.
+- **Architecture and trade-off decisions:** Driven by me, with AI-assisted exploration where appropriate.
+- **Implementation:** A combination of my work and AI-assisted coding (using Python, FastAPI, React, Vite, SQLite, PyTorch/MiniLM, scikit-learn, dnspython, pytest, and Docker).
+- **Testing and debugging:** Iterative work involving code review, execution, investigation, and fixes—such as tightening `email_validator.py` entity grounding, removing silent sample-profile fallbacks, adding CSV formula-injection and SSRF guards, and auditing all founder/startup records (`82` verified startups, `135` verified founders) against opened HTTP 200 public pages.
+
+### Personal Contribution and Development Experience
+
+I spent approximately **24 hours** planning, developing, testing, debugging, deploying, and documenting FoundrPing. The time was distributed across understanding the problem, verifying startup and founder data, implementing the backend and frontend, developing the matching and email-generation workflows, and preparing the application for deployment.
+
+*(Self-reported estimates, not automatically tracked time logs:)*
+
+| Activity | Estimated hours |
+|---|---:|
+| Planning and architecture | 2 hours |
+| Dataset research and founder verification | 4 hours |
+| Backend and database development | 5 hours |
+| Frontend development | 4 hours |
+| Matching and email-generation implementation | 3 hours |
+| Debugging, testing and security improvements | 4 hours |
+| Deployment and documentation | 2 hours |
+| **Total** | **24 hours** |
+
+#### Key Decisions I Personally Drove
+
+1. **Verified information over dataset size:** I decided to prioritize verified founder and startup information rather than collecting a large number of potentially inaccurate records.
+2. **Explainable matching:** I wanted the application to explain why a founder was recommended rather than simply displaying a matching score.
+3. **Honest email confidence:** I decided to distinguish between publicly verified founder emails and generated email-pattern guesses. I did not want users to mistake a guessed email address for a confirmed inbox.
+4. **Safe email workflow:** I decided to keep real email sending to founders disabled. The application helps students prepare personalized emails and send them intentionally through their own mail clients.
+5. **Free hosting trade-offs:** I considered the memory limitations of Render Free and used TF-IDF as a lightweight fallback instead of requiring the larger MiniLM model in the production environment.
+6. **Student-first workflow:** I wanted the platform to combine CV review, founder discovery, personalized email drafting, and outreach tracking in one simple workflow.
+
+#### Engineering & Debugging Lesson
+
+One important lesson I learned was that an application working on my local machine does not guarantee that it will work in a deployment environment. During deployment, I encountered SQLite write-permission issues because the Docker container was running as a non-root user. Initially, the application worked locally, but the deployment environment exposed a problem I had not considered. I investigated the container permissions, updated the Docker configuration (`chown` / permissions for `/app/data` under `UID 1000`), and added `tests/test_nonroot_writes.py` along with the E2E smoke test (`scripts/smoke_e2e.sh`) to verify that the application could write to SQLite as `UID 1000`. This taught me to test applications under deployment-like conditions instead of relying only on local testing.
 
 ## Tech stack and architecture
 
