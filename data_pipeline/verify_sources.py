@@ -24,7 +24,7 @@ FOUNDERS_CSV = PIPELINE_DIR / "seed_founders.csv"
 CACHE_PATH = PIPELINE_DIR / "verification_evidence.json"
 
 HEADERS = {
-    "User-Agent": "Mozilla/5.0 (compatible; FoundrPingVerifier/1.0; +https://huggingface.co)"
+    "User-Agent": "Mozilla/5.0 (compatible; FoundrPingVerifier/1.0; +https://github.com/avinashr925/FoundrPing)"
 }
 
 

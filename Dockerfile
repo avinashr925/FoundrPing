@@ -1,4 +1,4 @@
-# Multi-stage Dockerfile for FoundrPing (Hugging Face Spaces compatible, non-root UID 1000 on port 7860)
+# Multi-stage Dockerfile for FoundrPing (Render & Docker PaaS compatible, non-root UID 1000)
 FROM node:20-alpine AS frontend-builder
 WORKDIR /app/frontend
 COPY frontend/package*.json ./
@@ -15,7 +15,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HOME=/home/user \
     HF_HOME=/home/user/.cache/huggingface
 
-# Create non-root UID 1000 user required by Hugging Face Spaces
+# Create non-root UID 1000 user for least-privilege container runtime
 RUN groupadd -g 1000 user && useradd -m -u 1000 -g 1000 user
 
 ARG INSTALL_MINILM=true

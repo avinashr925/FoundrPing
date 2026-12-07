@@ -334,7 +334,7 @@ export const Step1Profile: React.FC<Props> = ({ profile, onConfirmed, notify }) 
           <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
           <span>
             <strong>Privacy note:</strong> Uploaded CVs are parsed in memory and never saved to disk. Only the
-            structured facts you confirm below are stored for your browser session ID (ephemeral on free Hugging Face Spaces restarts).
+            structured facts you confirm below are stored for your browser session ID (ephemeral on free container restarts).
           </span>
         </div>
       </div>

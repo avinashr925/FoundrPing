@@ -327,12 +327,17 @@ def test_session_header_validation_and_security_headers():
         assert ok.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
         assert "no-store" in ok.headers.get("cache-control", "")
 
-        # CORS allows localhost dev origin and never reflects arbitrary evil origin
+        # CORS allows localhost dev & production origins and never reflects arbitrary evil origin
         preflight_ok = client.options(
             "/api/health",
             headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "GET"},
         )
         assert preflight_ok.headers.get("access-control-allow-origin") == "http://localhost:5173"
+        preflight_prod = client.options(
+            "/api/health",
+            headers={"Origin": "https://foundrping.onrender.com", "Access-Control-Request-Method": "GET"},
+        )
+        assert preflight_prod.headers.get("access-control-allow-origin") == "https://foundrping.onrender.com"
         preflight_evil = client.options(
             "/api/health",
             headers={"Origin": "https://evil-attacker.example", "Access-Control-Request-Method": "GET"},

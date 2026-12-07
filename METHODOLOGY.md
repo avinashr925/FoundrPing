@@ -46,7 +46,7 @@ In `docs/EMAIL_COST.md`, the hit-rate and catch-all ranges shown for 1,000 found
 ## Matching and personalisation
 
 Ranking weights live in `backend/config/matching_weights.yaml` so they can be tuned without changing Python code:
-- Semantic similarity (32%): cosine similarity between student profile text and founder/startup text. The deployed Hugging Face Docker image bundles CPU-only PyTorch and `sentence-transformers` (`all-MiniLM-L6-v2`) by default (`Scorer backend: minilm-l6-v2`). On minimal builds (`INSTALL_MINILM=false`) or Python 3.14 local environments without PyTorch wheels, it falls back automatically to `scikit-learn` bigram TF-IDF (`tfidf-fallback`).
+- Semantic similarity (32%): cosine similarity between student profile text and founder/startup text. The live Render Free deployment (`INSTALL_MINILM=false`, 512 MB RAM) and local Python 3.14 environments use the automatic `scikit-learn` bigram TF-IDF fallback (`tfidf-fallback`), while full Docker builds (`INSTALL_MINILM=true`, `~2.42 GB`) bundle CPU-only PyTorch and `sentence-transformers` (`all-MiniLM-L6-v2`, `Scorer backend: minilm-l6-v2`).
 - Skill and stack overlap (28%): normalized match between extracted CV/project skills and startup `stack_tags`.
 - Warm path overlap (16%): shared college/alma mater (45% of warm subscore), preferred city/remote alignment (30%), and sector-interest match (25%).
 - Role fit (14%): overlap between student target roles and startup hiring roles.
@@ -64,7 +64,7 @@ For personalisation, I built a deterministic template-and-facts generator (`frie
 This project was built using Antigravity (AI coding assistant) alongside standard open-source tools (Python, FastAPI, React, Vite, SQLite, PyTorch/MiniLM, scikit-learn, dnspython, pytest, Docker). AI assistance accelerated FastAPI endpoint wiring, React/Tailwind UI scaffolding, pytest test expansion, concurrent public-page verification scripts, and documentation alignment.
 
 Concrete technical issues uncovered and resolved during engineering & security review included:
-- Non-root container permissions: Hugging Face Spaces executes containers as UID 1000, which would fail SQLite writes with `readonly database`; resolved by configuring UID 1000 ownership in `Dockerfile` (`/app` and `/app/data`) and adding `tests/test_nonroot_writes.py` + `scripts/smoke_e2e.sh`.
+- Non-root container permissions: PaaS Docker runtimes (such as Render / Hugging Face Spaces) execute containers as non-root `UID 1000`, which would fail SQLite writes with `readonly database`; resolved by configuring UID 1000 ownership in `Dockerfile` (`/app` and `/app/data`) and adding `tests/test_nonroot_writes.py` + `scripts/smoke_e2e.sh`.
 - Data verification audit: Automated HTTP 200 verification against opened public pages exposed incorrect or uncited founder rows (`HyperVerge`, `TrueFoundry`, `Akto` spelling typo) and 32 bot-blocked or JS-SPA sites lacking static founder listings; resolved via `data_pipeline/verify_sources.py` + `data_pipeline/write_verification_log.py` (`82/82` verified startups, `135/135` verified founders).
 - Validation & security hardening: Patched `email_validator.py` to scan subject lines and sentence-initial entities cleanly, removed the silent sample-profile fallback on `PUT /api/emails/{id}`, added CSV formula-injection neutralization on exports, ISO date validation on tracker updates, and loopback/private-IP SSRF guards on URL checks.
 
@@ -78,14 +78,14 @@ Personal details reserved for the author to add directly before pasting into Goo
 - Backend: Python 3.11 (Docker), FastAPI, SQLAlchemy + SQLite, Pydantic v2.
 - CV Parsing: `pypdf` and `python-docx` running purely in memory (5 MB cap, `.pdf`/`.docx` only) with regex section detection and a curated 319-skill taxonomy with aliases.
 - Matching & Email Finder: CPU-only PyTorch + `sentence-transformers` (`all-MiniLM-L6-v2` default in Docker) with `scikit-learn` TF-IDF fallback, `dnspython` for DNS MX lookups, `httpx` + `urllib.robotparser` for polite page checks.
-- Frontend: React 18, Vite, TypeScript, Tailwind CSS, `lucide-react`, built into `frontend/dist` and served by FastAPI as one container on port 7860 (Hugging Face Spaces / Docker) or port 8000 locally.
+- Frontend: React 18, Vite, TypeScript, Tailwind CSS, `lucide-react`, built into `frontend/dist` and served by FastAPI as one container on `PORT=10000` (Render production at `https://foundrping.onrender.com`), `7860` (container default), or `8000` locally.
 - Tests & CI: 29 `pytest` unit, security/session-isolation, connection-pinned SSRF, CV upload/ZIP-bomb, and API smoke tests, 7 frontend Node unit tests (`npm --prefix frontend test`), plus `scripts/smoke_e2e.sh` end-to-end verification and GitHub Actions Python + Frontend + Docker UID 1000 CI workflow (`.github/workflows/ci.yml`).
 - HTTP client stability: `requirements.txt` pins `httpx>=0.28.1,<0.30.0` and `httpcore>=1.0.7,<1.1.0` so `_SafePublicTransport` uses `httpcore.ConnectionPool(..., network_backend=...)` safely (`Starlette 1.10` emits a test-only `httpx2` warning in `TestClient`).
 
 ## Costs
 
 Current build & runtime cost:
-- Direct dollar cost to build, host (Hugging Face Spaces free CPU), and run: **$0** (zero paid APIs, zero API keys required).
+- Direct dollar cost to build, host (Render Free Docker Web Service at `https://foundrping.onrender.com`), and run: **$0** (zero paid APIs, zero API keys required).
 - Optional user-brought add-ons (`OLLAMA_URL`, personal preview `SMTP_*` env vars) remain off by default.
 
 Cost at scale (~10,000 active students/month, rough order-of-magnitude assumptions):
@@ -99,7 +99,7 @@ Cost at scale (~10,000 active students/month, rough order-of-magnitude assumptio
 ## Limitations and trade-offs
 
 - Recall vs. verification precision: Pruning 32 startups whose websites blocked bots (403/429) or rendered founder names solely inside client-side JavaScript shrank the dataset from 114 to 82, trading breadth for zero-hallucination evidence (`100%` of retained records verifiable via `docs/VERIFICATION_LOG.md`).
-- Container footprint for MiniLM: Bundling CPU PyTorch + `all-MiniLM-L6-v2` increases the Docker image from `747 MB` (`tfidf-fallback` build in 67s) to `2.42 GB` (~150s build), though it still fits comfortably inside Hugging Face Spaces free CPU limits and works out of the box as UID 1000.
+- Container footprint for MiniLM vs. TF-IDF: Bundling CPU PyTorch + `all-MiniLM-L6-v2` increases the Docker image from `747 MB` (`INSTALL_MINILM=false`, `tfidf-fallback`) to `2.42 GB` (`INSTALL_MINILM=true`), exceeding the 512 MB RAM ceiling of Render Free instances. Deploying Render Free with `INSTALL_MINILM=false` keeps the live service fast and within free-tier memory, while `INSTALL_MINILM=true` works on >=2 GB RAM hosts.
 - Ephemeral storage on free containers: Free-tier container disks reset on restart. FastAPI automatically re-seeds the 82 startups / 135 founders on boot, while user session profiles and tracker rows only persist during uptime unless backed by Postgres or exported via CSV. Also note `X-Session-Id` is a bearer-style random token for workflow isolation rather than full user authentication; public multi-user production deployments should add auth and rate limiting.
 - Email confidence ceiling: Because 19/20 sampled domains use Google Workspace and 1/20 uses Microsoft 365, `pattern+MX-ok` only confirms the domain accepts mail, not that an individual founder inbox won't bounce.
 

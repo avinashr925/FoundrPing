@@ -79,6 +79,7 @@ _DEFAULT_CORS = ",".join([
     "http://127.0.0.1:8000",
     "http://localhost:7860",
     "http://127.0.0.1:7860",
+    "https://foundrping.onrender.com",
 ])
 CORS_ORIGINS = [
     o.strip()
@@ -294,7 +295,7 @@ def health(db: Session = Depends(get_db)):
         "smtp_test_send_enabled": smtp_is_configured(),
         "real_founder_send_enabled": False,
         "ollama_enabled": bool(OLLAMA_URL),
-        "storage_note": "SQLite DB is seeded on startup; session profiles and outreach tracking are keyed by browser session ID (ephemeral on free Hugging Face Spaces restarts).",
+        "storage_note": "SQLite DB is seeded on startup; session profiles and outreach tracking are keyed by browser session ID (ephemeral on free container restarts).",
     }
 
 

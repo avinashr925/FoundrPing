@@ -42,11 +42,11 @@ This document records key engineering, data, and product trade-offs made while b
 ## 8. Single-Container Deployment (FastAPI serving Vite React Build)
 - **Decision:** Build the React + Vite + TypeScript + Tailwind frontend into static assets (`frontend/dist`) and mount it inside FastAPI (`app.mount("/", StaticFiles(...))`).
 - **Alternatives Considered:** Separate Vercel frontend + Render backend (rejected: cold starts, CORS complexity, two deployment targets for reviewers).
-- **Why:** One Docker container (`port 7860` for Hugging Face Spaces, `port 8000` locally) means reviewers run one command (`docker compose up` or `uvicorn`) with zero CORS issues.
+- **Why:** One Docker container (`PORT=10000` on Render, `7860` container default, `8000` locally) means reviewers run one command (`docker compose up` or `uvicorn`) or visit `https://foundrping.onrender.com` with zero CORS issues.
 
-## 9. Non-Root UID 1000 Runtime & Default CPU MiniLM in Docker
-- **Decision:** Configure `Dockerfile` to run as UID/GID `1000` (`chown -R 1000:1000 /app /home/user` and `chmod -R a+rwX /app/data`), and enable `INSTALL_MINILM=true` by default using CPU-only PyTorch wheels (`https://download.pytorch.org/whl/cpu`) + pre-cached `all-MiniLM-L6-v2` (`2.42 GB` image, ~150s build), while preserving `INSTALL_MINILM=false` (`747 MB`, ~67s build) and TF-IDF fallback locally.
-- **Why:** Hugging Face Spaces runs containers as non-root UID 1000; building SQLite solely as root causes `readonly database` errors on profile/tracker writes. Pre-downloading CPU MiniLM makes semantic embeddings work immediately offline inside the container with zero network dependency at request time.
+## 9. Non-Root UID 1000 Runtime & Dual ML / TF-IDF Build Modes
+- **Decision:** Configure `Dockerfile` to run as UID/GID `1000` (`chown -R 1000:1000 /app /home/user` and `chmod -R a+rwX /app/data`), supporting both `INSTALL_MINILM=true` (`2.42 GB` image with CPU-only PyTorch + pre-cached `all-MiniLM-L6-v2`) and `INSTALL_MINILM=false` (`747 MB` TF-IDF-only build, active on the 512 MB Render Free deployment at `https://foundrping.onrender.com`).
+- **Why:** PaaS Docker runtimes execute containers as non-root UID 1000; building SQLite solely as root causes `readonly database` errors on profile/tracker writes. Separating `INSTALL_MINILM` lets 512 MB free-tier hosts boot in TF-IDF mode while >=2 GB hosts use dense embeddings offline at request time.
 
 ## 10. Strict Public-Page Verification & Pruning Standard
 - **Decision:** Require `verified=true` records to have BOTH an HTTP 2xx/3xx resolving company domain AND an opened HTTP 200 public page confirming the founder's exact name and role (`docs/VERIFICATION_LOG.md`), and strip any `education`/`past_companies` claims absent from cited pages. Pruned 32 unconfirmable startups (bot-blocked 403/429 or JS-SPA sites without static public founder listings) and 12 unconfirmed/misattributed founder rows, bringing the final dataset from 114/185 to **82 verified startups and 135 verified founders**.
