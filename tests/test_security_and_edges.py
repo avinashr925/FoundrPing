@@ -276,12 +276,77 @@ def test_ssrf_connection_pinning_and_redirect_blocking(monkeypatch):
 
 def test_session_header_validation_and_security_headers():
     with TestClient(app) as client:
-        for bad_sid in ("short", "../admin", "bad session!", "a;drop table"):
-            r = client.get("/api/profile", headers={"X-Session-Id": bad_sid})
-            assert r.status_code == 400
+        # Missing X-Session-Id must be rejected on all session-scoped routes (no default-session fallback)
+        assert client.get("/api/profile").status_code == 400
+        assert client.post("/api/profile/confirm", json=client.get("/api/profile/sample").json()).status_code == 400
+        assert client.delete("/api/profile").status_code == 400
+        assert client.get("/api/emails").status_code == 400
+        assert client.post("/api/emails/generate", json={"founder_ids": ["pranay-prateek"], "tone": "friendly"}).status_code == 400
+        assert client.get("/api/outreach").status_code == 400
+        assert client.post("/api/outreach", json={"founder_id": "pranay-prateek", "status": "Drafted"}).status_code == 400
+        assert client.get("/api/outreach/export.csv").status_code == 400
+
+        # Genuinely public routes work without X-Session-Id
+        assert client.get("/api/health").status_code == 200
+        assert client.get("/api/profile/sample").status_code == 200
+        assert client.get("/api/filters").status_code == 200
+        assert client.get("/api/founders?limit=2").json()["has_profile"] is False
+        assert client.get("/api/founders/pranay-prateek").status_code == 200
+
+        # Invalid X-Session-Id values must be rejected everywhere
+        for bad_sid in ("short", "../admin", "bad session!", "a;drop table", "   "):
+            assert client.get("/api/profile", headers={"X-Session-Id": bad_sid}).status_code == 400
+            if bad_sid.strip():
+                assert client.get("/api/founders", headers={"X-Session-Id": bad_sid}).status_code == 400
 
         ok = client.get("/api/health")
         assert ok.status_code == 200
         assert ok.headers.get("x-content-type-options") == "nosniff"
         assert ok.headers.get("referrer-policy") == "strict-origin-when-cross-origin"
         assert "no-store" in ok.headers.get("cache-control", "")
+
+        # CORS allows localhost dev origin and never reflects arbitrary evil origin
+        preflight_ok = client.options(
+            "/api/health",
+            headers={"Origin": "http://localhost:5173", "Access-Control-Request-Method": "GET"},
+        )
+        assert preflight_ok.headers.get("access-control-allow-origin") == "http://localhost:5173"
+        preflight_evil = client.options(
+            "/api/health",
+            headers={"Origin": "https://evil-attacker.example", "Access-Control-Request-Method": "GET"},
+        )
+        assert "access-control-allow-origin" not in preflight_evil.headers
+
+
+def test_real_httpx_client_ssrf_integration_and_upload_magic_bytes(monkeypatch):
+    import httpcore
+    import socket
+    from email_finder import finder
+
+    # Verify real httpx.Client from _make_safe_http_client uses SafePublicNetworkBackend & follow_redirects=False
+    real_client = finder._make_safe_http_client()
+    assert real_client.follow_redirects is False
+    assert real_client.trust_env is False
+    assert isinstance(real_client._transport._pool._network_backend, finder._SafePublicNetworkBackend)
+
+    # DNS resolving to private IP inside real httpx.Client.stream fails cleanly at network backend connect_tcp
+    monkeypatch.setattr(
+        socket,
+        "getaddrinfo",
+        lambda h, p, type=0: [(socket.AF_INET, socket.SOCK_STREAM, 6, "", ("169.254.169.254", p))],
+    )
+    import pytest
+    with real_client:
+        with pytest.raises(Exception):
+            finder._safe_fetch_text(real_client, "http://metadata-rebind.example.com/latest", allowed_domain="metadata-rebind.example.com")
+
+    # Magic-byte validation rejects disguised PDF/DOCX uploads & oversized JSON body
+    with TestClient(app) as client:
+        assert client.post("/api/profile/parse", files={"file": ("fake.pdf", b"not a real pdf binary", "application/pdf")}).status_code == 400
+        assert client.post("/api/profile/parse", files={"file": ("fake.docx", b"not a zip archive", "application/vnd.openxmlformats-officedocument.wordprocessingml.document")}).status_code == 400
+        huge = client.post(
+            "/api/profile/parse-text",
+            content=b'{"raw_text":"' + (b"a" * (1024 * 1024 + 64)) + b'"}',
+            headers={"Content-Type": "application/json"},
+        )
+        assert huge.status_code == 413

@@ -12,7 +12,7 @@ pinned: false
 
 **FoundrPing** is a zero-budget, end-to-end founder cold-outreach platform built for software engineering students targeting Seed to Series C startups in India.
 
-> **Zero Paid APIs & No Keys Required:** Runs completely offline/locally with zero API keys, zero paid LLM subscriptions, and zero external SaaS dependencies.
+> **Zero Paid APIs & No Keys Required:** Runs locally without paid APIs or mandatory API keys. Internet access is required for public-source checks, DNS verification, and model downloads.
 > **Safe-Send Guarantee:** Real email sending to founders is **permanently disabled**. Sending uses your own mail client (`mailto:`), clipboard copy, or an optional SMTP test preview sent exclusively to your own address.
 
 ---
@@ -101,14 +101,22 @@ Copy `.env.example` to `.env` only if you want optional features:
 - `DATABASE_URL` — SQLite path (default: `sqlite:///./data/foundrping.db`)
 - `OLLAMA_URL` / `OLLAMA_MODEL` — optional local Ollama endpoint (default: disabled)
 - `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM_EMAIL`, `SMTP_TEST_TO_EMAIL` — optional SMTP for **"Test send to myself"** (disabled gracefully if unset; never sends to founders)
+- `CORS_ORIGINS` — optional comma-separated allowed origins (defaults to local Vite/FastAPI/container origins; wildcard `*` is rejected)
 - `EMAIL_FINDER_ENABLE_SMTP_PROBE` — keep `false` (default) on cloud hosts
 
 ---
 
 ## Running Tests & CLI Tools
 ```bash
-# Run full unit, security, SSRF/DNS-pinning, CV upload, non-root SQLite, and E2E API test suite (24 tests)
+# Run full Python unit, security, SSRF/DNS-pinning, upload, non-root SQLite, and API test suite (25 tests)
 pytest -v
+
+# Run frontend TypeScript compilation, session unit tests (4 tests), and production Vite build
+npm --prefix frontend test
+npm --prefix frontend run build
+
+# Audit frontend production runtime dependencies (0 production vulnerabilities)
+npm --prefix frontend audit --omit=dev
 
 # Re-run startup database validation (add --check-links for polite live HTTP checks)
 python -m data_pipeline.validate
@@ -129,14 +137,17 @@ python -m backend.scripts.eval_matching
 ---
 
 ## Deployment Notes
-- **GitHub Repository:** `https://github.com/avinashr925/FoundrPing` (with GitHub Actions CI in `.github/workflows/ci.yml`).
+- **GitHub Repository:** `https://github.com/avinashr925/FoundrPing` (with GitHub Actions Python + Frontend + Docker UID 1000 E2E CI in `.github/workflows/ci.yml`).
 - **Docker PaaS (Render / Railway / Fly.io):** Connect the GitHub repo as a Docker Web Service (container exposes port `7860` / honors `PORT`). On memory-constrained 512 MB free tiers, set Docker build arg `INSTALL_MINILM=false` so the container builds at `~747 MB` using TF-IDF; on hosts with >=2 GB RAM, keep the default `INSTALL_MINILM=true` (`~2.42 GB` image with CPU `all-MiniLM-L6-v2`).
 - **Hugging Face Spaces (`sdk: docker`):** Frontmatter (`sdk: docker`, `app_port: 7860`) and non-root `UID 1000` permissions are configured in `README.md` and `Dockerfile`. Note that Hugging Face now returns HTTP `402` when creating new Docker Spaces on free accounts without a PRO subscription.
+- **Persistent Database for Public Production:** Free container platforms often have ephemeral local disks (SQLite resets on restart/redeploy). For a multi-user public deployment, point `DATABASE_URL` to a managed PostgreSQL database (plus `pgvector` as detailed in `docs/BEYOND.md`).
 
 ---
 
-## Limitations & Hosting Notes
-- **Ephemeral Hugging Face Spaces Disk:** On HF Spaces free CPU tier, local SQLite disk resets when the container restarts. On every boot, FastAPI automatically re-seeds the 82 startups and 135 founders from `data_pipeline/seed_*.csv`, while per-user session state (`X-Session-Id`) is ephemeral unless exported via CSV or backed by an external database.
+## Limitations & Security Notes
+- **Session Isolation vs. Full Auth:** Client sessions use a 128-bit Web Crypto random `X-Session-Id` header (never a shared default; missing/malformed headers return HTTP `400`, and resetting rotates the token). This is a bearer-style session isolation token for the demo workflow—not full authentication. Public multi-user deployments should add real user authentication and rate limiting before storing sensitive data.
+- **Ephemeral Container SQLite Disk:** On free container tiers without a persistent volume, SQLite resets on container restart. FastAPI automatically re-seeds the 82 startups and 135 founders from `data_pipeline/seed_*.csv`, while session state is ephemeral unless exported via CSV or backed by Postgres.
+- **Dependency Notes:** `email_finder/finder.py` pins `httpx>=0.28.1,<0.30.0` and `httpcore>=1.0.7,<1.1.0` for `_SafePublicTransport` connection-level SSRF IP pinning (`Starlette 1.10` emits a test-only `httpx2` deprecation warning in `TestClient`). `npm audit --omit=dev` shows 0 production dependency vulnerabilities; dev-only `esbuild <=0.24.2` (moderate) and `vite <=6.4.3` (high) advisories affect local dev tooling only (fixing requires a breaking major upgrade to Vite 8).
 - **Email Verification Honesty:** Because 19/20 sampled startup domains use Google Workspace and 1/20 uses Microsoft 365 (see `docs/EMAIL_SAMPLE_RESULTS.md`), which often act as catch-alls or rate-limit port 25 probes, candidates without a public website listing are honestly marked `pattern+MX-ok` or `unverified`.
 - **Precision Over Padding:** 32 startups whose pages blocked bots (`403`/`429`) or rendered founder rosters solely inside client-side JS were removed during auditing so `100%` of retained rows (`82` startups / `135` founders) carry cited public-page evidence in `docs/VERIFICATION_LOG.md`.
 

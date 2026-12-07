@@ -182,6 +182,7 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
 
                   <td className="px-4 py-3">
                     <select
+                      aria-label={`Status for ${item.founder_name}`}
                       value={item.status}
                       onChange={(e) =>
                         handleUpdate(item.id, { status: e.target.value as OutreachItem["status"] })
@@ -200,6 +201,7 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
 
                   <td className="px-4 py-3">
                     <input
+                      aria-label={`Sent date for ${item.founder_name}`}
                       type="date"
                       value={item.last_contacted_date || ""}
                       onChange={(e) =>
@@ -211,6 +213,7 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
 
                   <td className="px-4 py-3">
                     <input
+                      aria-label={`Follow-up date for ${item.founder_name}`}
                       type="date"
                       value={item.next_followup_date || ""}
                       onChange={(e) =>
@@ -222,6 +225,7 @@ export const Step4Tracker: React.FC<Props> = ({ notify }) => {
 
                   <td className="px-4 py-3">
                     <input
+                      aria-label={`Notes for ${item.founder_name}`}
                       defaultValue={item.notes}
                       onBlur={(e) => {
                         if (e.target.value !== item.notes) {

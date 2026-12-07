@@ -79,7 +79,8 @@ Personal details reserved for the author to add directly before pasting into Goo
 - CV Parsing: `pypdf` and `python-docx` running purely in memory (5 MB cap, `.pdf`/`.docx` only) with regex section detection and a curated 319-skill taxonomy with aliases.
 - Matching & Email Finder: CPU-only PyTorch + `sentence-transformers` (`all-MiniLM-L6-v2` default in Docker) with `scikit-learn` TF-IDF fallback, `dnspython` for DNS MX lookups, `httpx` + `urllib.robotparser` for polite page checks.
 - Frontend: React 18, Vite, TypeScript, Tailwind CSS, `lucide-react`, built into `frontend/dist` and served by FastAPI as one container on port 7860 (Hugging Face Spaces / Docker) or port 8000 locally.
-- Tests & CI: 24 `pytest` unit, security/session-isolation, connection-pinned SSRF, CV upload, and API smoke tests plus `scripts/smoke_e2e.sh` end-to-end container verification and GitHub Actions workflow (`.github/workflows/ci.yml`).
+- Tests & CI: 25 `pytest` unit, security/session-isolation, connection-pinned SSRF, CV upload, and API smoke tests, 4 frontend Node unit tests (`npm --prefix frontend test`), plus `scripts/smoke_e2e.sh` end-to-end verification and GitHub Actions Python + Docker UID 1000 CI workflow (`.github/workflows/ci.yml`).
+- HTTP client stability: `requirements.txt` pins `httpx>=0.28.1,<0.30.0` and `httpcore>=1.0.7,<1.1.0` so `_SafePublicTransport` uses `httpcore.ConnectionPool(..., network_backend=...)` safely (`Starlette 1.10` emits a test-only `httpx2` warning in `TestClient`).
 
 ## Costs
 
@@ -99,7 +100,7 @@ Cost at scale (~10,000 active students/month, rough order-of-magnitude assumptio
 
 - Recall vs. verification precision: Pruning 32 startups whose websites blocked bots (403/429) or rendered founder names solely inside client-side JavaScript shrank the dataset from 114 to 82, trading breadth for zero-hallucination evidence (`100%` of retained records verifiable via `docs/VERIFICATION_LOG.md`).
 - Container footprint for MiniLM: Bundling CPU PyTorch + `all-MiniLM-L6-v2` increases the Docker image from `747 MB` (`tfidf-fallback` build in 67s) to `2.42 GB` (~150s build), though it still fits comfortably inside Hugging Face Spaces free CPU limits and works out of the box as UID 1000.
-- Ephemeral storage on free Hugging Face Spaces: Container disk resets on Space sleep/restart. FastAPI automatically re-seeds the 82 startups / 135 founders on boot, while user session profiles and tracker rows only persist during uptime unless exported via CSV.
+- Ephemeral storage on free containers: Free-tier container disks reset on restart. FastAPI automatically re-seeds the 82 startups / 135 founders on boot, while user session profiles and tracker rows only persist during uptime unless backed by Postgres or exported via CSV. Also note `X-Session-Id` is a bearer-style random token for workflow isolation rather than full user authentication; public multi-user production deployments should add auth and rate limiting.
 - Email confidence ceiling: Because 19/20 sampled domains use Google Workspace and 1/20 uses Microsoft 365, `pattern+MX-ok` only confirms the domain accepts mail, not that an individual founder inbox won't bounce.
 
 ## Beyond the product

@@ -251,12 +251,22 @@ class _SafePublicNetworkBackend(httpcore.SyncBackend):
         )
 
 
+class _SafePublicTransport(httpx.HTTPTransport):
+    """HTTPTransport backed by httpcore.ConnectionPool with our SSRF network_backend."""
+
+    def __init__(self) -> None:
+        super().__init__(trust_env=False, http2=False)
+        ssl_context = httpx.create_ssl_context(verify=True, trust_env=False)
+        self._pool = httpcore.ConnectionPool(
+            ssl_context=ssl_context,
+            network_backend=_SafePublicNetworkBackend(),
+        )
+
+
 def _make_safe_http_client() -> httpx.Client:
     """Creates a connection-pinned, no-env-proxy, no-auto-redirect HTTP client."""
-    transport = httpx.HTTPTransport(trust_env=False)
-    transport._pool._network_backend = _SafePublicNetworkBackend()
     return httpx.Client(
-        transport=transport,
+        transport=_SafePublicTransport(),
         timeout=SAFE_TIMEOUT,
         follow_redirects=False,
         trust_env=False,

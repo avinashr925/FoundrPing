@@ -10,11 +10,11 @@ from datetime import date, datetime, timedelta
 from pathlib import Path
 from typing import Optional
 
-from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, UploadFile
+from fastapi import Depends, FastAPI, File, Header, HTTPException, Query, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session, joinedload
 
 from backend.config import (
@@ -80,7 +80,13 @@ _DEFAULT_CORS = ",".join([
     "http://localhost:7860",
     "http://127.0.0.1:7860",
 ])
-CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", _DEFAULT_CORS).split(",") if o.strip()]
+CORS_ORIGINS = [
+    o.strip()
+    for o in os.getenv("CORS_ORIGINS", _DEFAULT_CORS).split(",")
+    if o.strip() and o.strip() != "*"
+]
+if not CORS_ORIGINS:
+    CORS_ORIGINS = [o.strip() for o in _DEFAULT_CORS.split(",")]
 
 app.add_middleware(
     CORSMiddleware,
@@ -89,28 +95,53 @@ app.add_middleware(
     allow_headers=["Content-Type", "X-Session-Id"],
 )
 
+_MAX_JSON_BODY_BYTES = 1 * 1024 * 1024  # 1 MB max for non-multipart JSON requests
+
 
 @app.middleware("http")
-async def security_headers_middleware(request, call_next):
+async def security_headers_middleware(request: Request, call_next):
+    if request.method in ("POST", "PUT", "PATCH") and request.url.path != "/api/profile/parse":
+        cl_raw = request.headers.get("content-length")
+        if cl_raw and cl_raw.isdigit() and int(cl_raw) > _MAX_JSON_BODY_BYTES:
+            return JSONResponse({"detail": "Request payload too large."}, status_code=413)
+
     response = await call_next(request)
     response.headers.setdefault("X-Content-Type-Options", "nosniff")
     response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
     response.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
     if request.url.path.startswith("/api/"):
         response.headers["Cache-Control"] = "no-store"
+    elif not request.url.path.startswith(("/docs", "/redoc", "/openapi.json")):
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+            "img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; "
+            "base-uri 'self'; frame-ancestors 'self' https://huggingface.co https://*.hf.space",
+        )
     return response
 
 
 _SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_.-]{6,64}$")
 
 
-def _get_session_id(x_session_id: Optional[str] = Header(default=None)) -> str:
+def _validate_session_header(x_session_id: Optional[str]) -> Optional[str]:
     if x_session_id is None or not x_session_id.strip():
-        return "default-session"
+        return None
     candidate = x_session_id.strip()
     if not _SESSION_ID_RE.fullmatch(candidate) or ".." in candidate:
         raise HTTPException(status_code=400, detail="Invalid X-Session-Id header format.")
     return candidate
+
+
+def _get_session_id(x_session_id: Optional[str] = Header(default=None)) -> str:
+    validated = _validate_session_header(x_session_id)
+    if validated is None:
+        raise HTTPException(status_code=400, detail="Missing required X-Session-Id header.")
+    return validated
+
+
+def _get_optional_session_id(x_session_id: Optional[str] = Header(default=None)) -> Optional[str]:
+    return _validate_session_header(x_session_id)
 
 
 def _csv_safe(val: object) -> str:
@@ -200,18 +231,18 @@ def _to_outreach_out(item: OutreachItem) -> OutreachItemOut:
 
 
 class TextParseRequest(BaseModel):
-    raw_text: str
+    raw_text: str = Field(..., min_length=1, max_length=100_000)
 
 
 class RegenerateRequest(BaseModel):
-    tone: str = "friendly"
+    tone: str = Field(default="friendly", pattern="^(friendly|formal|concise)$")
     use_ollama: bool = False
 
 
 class EmailFinderRequest(BaseModel):
-    founder_id: Optional[str] = None
-    founder_name: str
-    website: str
+    founder_id: Optional[str] = Field(default=None, max_length=64)
+    founder_name: str = Field(..., min_length=1, max_length=200)
+    website: str = Field(..., min_length=1, max_length=500)
     check_public_page: bool = True
 
 
@@ -247,16 +278,33 @@ async def parse_cv(
     if file is not None:
         ext = Path(file.filename or "").suffix.lower()
         if ext not in ALLOWED_CV_EXTENSIONS:
+            await file.close()
             raise HTTPException(status_code=400, detail="Only .pdf and .docx CV files are supported.")
-        content = await file.read()
+        try:
+            content = await file.read()
+        finally:
+            await file.close()
+
         if len(content) > MAX_CV_UPLOAD_BYTES:
             raise HTTPException(status_code=400, detail="CV file exceeds 5 MB limit.")
         if not content:
             raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+
+        # Validate actual file magic bytes, not just filename extension
+        if ext == ".pdf" and not content.lstrip().startswith(b"%PDF-"):
+            raise HTTPException(status_code=400, detail="Invalid PDF file header.")
+        if ext == ".docx" and not content.startswith(b"PK\x03\x04"):
+            raise HTTPException(status_code=400, detail="Invalid DOCX file header.")
+
         try:
             text = extract_text_from_bytes(content, file.filename or f"resume{ext}")
-        except Exception as exc:
-            raise HTTPException(status_code=400, detail=f"Could not parse file: {exc}")
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc))
+        except Exception:
+            raise HTTPException(
+                status_code=400,
+                detail="Could not extract text from uploaded CV. Ensure it is a valid, unencrypted PDF or DOCX.",
+            )
         extracted, notes = parse_cv_text(text)
         return ParsedCVResponse(extracted=extracted, extraction_notes=notes, filename=file.filename)
 
@@ -352,10 +400,10 @@ def list_founders(
     limit: int = Query(default=100, ge=1, le=250),
     offset: int = Query(default=0, ge=0),
     db: Session = Depends(get_db),
-    session_id: str = Depends(_get_session_id),
+    session_id: Optional[str] = Depends(_get_optional_session_id),
 ):
     founders = db.query(Founder).options(joinedload(Founder.startup)).all()
-    profile = _get_confirmed_profile(db, session_id)
+    profile = _get_confirmed_profile(db, session_id) if session_id else None
 
     if profile is not None:
         ranked = rank_founders(profile, founders, include_unverified=include_unverified)
@@ -426,13 +474,13 @@ def list_founders(
 def get_founder_detail(
     founder_id: str,
     db: Session = Depends(get_db),
-    session_id: str = Depends(_get_session_id),
+    session_id: Optional[str] = Depends(_get_optional_session_id),
 ):
     founder = db.query(Founder).options(joinedload(Founder.startup)).filter(Founder.id == founder_id).first()
     if not founder:
         raise HTTPException(status_code=404, detail="Founder not found.")
 
-    profile = _get_confirmed_profile(db, session_id)
+    profile = _get_confirmed_profile(db, session_id) if session_id else None
     if profile is not None:
         ranked = rank_founders(profile, [founder], include_unverified=True)
         if ranked:

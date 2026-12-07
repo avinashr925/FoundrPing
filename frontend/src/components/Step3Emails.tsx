@@ -41,12 +41,23 @@ export const Step3Emails: React.FC<Props> = ({
     const init = async () => {
       setLoading(true);
       try {
+        const existing = await api.listEmails();
+        if (!active) return;
         if (selectedFounderIds.length > 0) {
-          const generated = await api.generateEmails(selectedFounderIds, tone, useOllama);
-          if (active) setEmails(generated);
+          const existingByFounder = new Map(existing.map((e) => [e.founder_id, e]));
+          const missingIds = selectedFounderIds.filter((id) => !existingByFounder.has(id));
+          let combined = existing.filter((e) => selectedFounderIds.includes(e.founder_id));
+          if (missingIds.length > 0) {
+            const generated = await api.generateEmails(missingIds, tone, useOllama);
+            if (!active) return;
+            const genMap = new Map(generated.map((e) => [e.founder_id, e]));
+            combined = selectedFounderIds
+              .map((id) => existingByFounder.get(id) || genMap.get(id))
+              .filter((e): e is GeneratedEmail => Boolean(e));
+          }
+          setEmails(combined);
         } else {
-          const existing = await api.listEmails();
-          if (active) setEmails(existing);
+          setEmails(existing);
         }
       } catch (e: any) {
         if (active) notify(e.message || "Could not generate emails", "err");

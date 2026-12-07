@@ -51,3 +51,11 @@ This document records key engineering, data, and product trade-offs made while b
 ## 10. Strict Public-Page Verification & Pruning Standard
 - **Decision:** Require `verified=true` records to have BOTH an HTTP 2xx/3xx resolving company domain AND an opened HTTP 200 public page confirming the founder's exact name and role (`docs/VERIFICATION_LOG.md`), and strip any `education`/`past_companies` claims absent from cited pages. Pruned 32 unconfirmable startups (bot-blocked 403/429 or JS-SPA sites without static public founder listings) and 12 unconfirmed/misattributed founder rows, bringing the final dataset from 114/185 to **82 verified startups and 135 verified founders**.
 - **Why:** A smaller, 100%-verifiable database beats padded or unverified rows in credibility and prevents the email generator from ever referencing an uncited fact.
+
+## 11. Connection-Pinned SSRF Protection & Dependency Pinning
+- **Decision:** Subclass `httpx.HTTPTransport` (`_SafePublicTransport`) passing a custom `_SafePublicNetworkBackend(httpcore.SyncBackend)` directly into `httpcore.ConnectionPool(..., network_backend=...)`, disable automatic redirects (`follow_redirects=False`), follow up to 3 same-domain redirects manually, pin `httpx>=0.28.1,<0.30.0` and `httpcore>=1.0.7,<1.1.0` in `requirements.txt`, and retain `vite` 5 dev tooling (0 prod npm vulnerabilities on `npm audit --omit=dev`; avoiding breaking Vite 8 upgrade).
+- **Why:** Prevents DNS rebinding / TOCTOU and redirect-based SSRF deterministically at socket connect time without breaking Node 20 container builds. Starlette 1.10 emits a test-only `httpx2` warning in `TestClient`; migrating TestClient awaits Starlette/httpx2 stabilization.
+
+## 12. Strict Session Header Requirement (No Shared Default Session)
+- **Decision:** Remove `"default-session"` fallback in `_get_session_id` so missing/invalid `X-Session-Id` returns HTTP `400` on all profile/email/outreach endpoints, require Web Crypto (`getRandomValues` / `randomUUID`) in `frontend/src/session.ts` with fail-closed error handling, and rotate session IDs on reset.
+- **Why:** Prevents unauthenticated requests without `X-Session-Id` from sharing a single global session bucket. Still documented honestly as demo session isolation (not full user auth).
